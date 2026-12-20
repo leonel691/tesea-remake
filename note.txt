@@ -1,0 +1,2 @@
+searchnavbarpanel et burgermenu panel, il faut revoir les logo utiliser,
+modifier et variabiliser toutes les couleurs
