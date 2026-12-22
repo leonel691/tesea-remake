@@ -22,7 +22,7 @@ export default function Navbar() {
   const [isBurgerMenuOpen,setIsBurgerMenuOpen]=useState<boolean>(false)
 
   return (
-    <div className="w-screen h-14 flex items-center justify-between px-4 border-b border-white/10">
+    <div className="fixed inset-x-0 top-0 z-50 flex h-14 w-full items-center justify-between border-b border-white/10 bg-[#070a14] px-4">
       <Logo />
       <div className="flex gap-1 items-center">
         <SearchNavbar onClick={() => setIsSearchOpen(true)} />

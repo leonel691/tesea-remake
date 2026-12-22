@@ -26,7 +26,7 @@ export default function SearchNavbarPanel({
         if (e.target === e.currentTarget) onClose();
         e.stopPropagation();
       }}
-      className="bg-white/10 w-screen h-full z-10 inset-0 absolute flex flex-col items-center justify-end"
+      className="fixed inset-0 z-10 flex w-full flex-col items-center justify-end bg-white/10"
     >
       <div className="rounded-3xl border border-white/20 w-screen bg-[#070a14] flex flex-col items-center">
         <div className="p-4 flex items-center justify-between w-full gap-4">
