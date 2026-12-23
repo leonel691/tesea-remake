@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
-import { ChevronsUpDown, Globe } from "lucide-react";
 import BurgerMenuNavigation from "./BurgerMenuNavigation";
+import LanguageSelector from "./LanguageSelector";
 
 export default function BurgerMenuPanel({ onClose }: { onClose: () => void }) {
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function BurgerMenuPanel({ onClose }: { onClose: () => void }) {
       }}
       className="fixed inset-0 z-10 flex w-full flex-col items-center justify-end bg-white/10"
     >
-      <div className="rounded-3xl border border-white/20 w-screen bg-[#070a14] flex flex-col items-center">
+      <div className="max-h-[calc(100dvh-4rem)] w-screen overflow-y-auto rounded-3xl border border-white/20 bg-[#070a14]">
         <div className="p-4 flex flex-col w-full gap-4 text-white">
           <div className="flex justify-between px-1">
             {/* <Logo /> */}
@@ -50,10 +50,8 @@ export default function BurgerMenuPanel({ onClose }: { onClose: () => void }) {
             </svg>
           </div>
           <BurgerMenuNavigation onClose={onClose} />
-          <div className="flex justify-between px-1 text-gray-400/90">
-            <Globe aria-hidden="true" className="h-5 w-5 shrink-0" />
-            <span className="">Francais</span>
-            <ChevronsUpDown aria-hidden="true" className="h-5 w-5 shrink-0" />
+          <div className="flex justify-end">
+            <LanguageSelector />
           </div>
         </div>
       </div>
