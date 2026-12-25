@@ -4,6 +4,7 @@ import { Globe, Users, Cloud, Code2 } from 'lucide-react';
 export const poles = [
   {
     id: 'innovation',
+    href: '/poles/pole1',
     titre: 'Innovation & solution informatique',
     description:
       'Solutions informatiques responsables et innovantes : analyse, structuration de l’information et décision data-driven.',
@@ -16,6 +17,7 @@ export const poles = [
   },
   {
     id: 'talent',
+    href: '/poles/pole2',
     titre: 'Direction Talent & placement',
     description:
       'Mise en relation, recrutement et placement de talents qualifiés selon les besoins techniques et métiers des entreprises.',
@@ -28,6 +30,7 @@ export const poles = [
   },
   {
     id: 'incubateur',
+    href: '/poles/pole3',
     titre: 'Incubateur de projets',
     description:
       'Accompagnement des idées vers des projets viables : cadrage, prototypage, validation marché et lancement.',
@@ -40,6 +43,7 @@ export const poles = [
   },
   {
     id: 'soln',
+    href: '/poles/pole4',
     titre: 'Direct-Développement (Soln)',
     description:
       'Conception et livraison directe de solutions digitales : développement web/mobile, intégration et maintenance.',

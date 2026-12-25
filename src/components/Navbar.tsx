@@ -1,7 +1,5 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { ChevronDown, X } from "lucide-react";
 import Logo from "./Logo";
 import SearchNavbar from "./SearchNavbar";
@@ -106,14 +104,14 @@ export default function Navbar() {
                 />
               </button>
             ) : (
-              <Link
+              <a
                 key={onglet.id}
                 href={onglet.href}
                 onClick={() => setActiveDropdown(null)}
                 className="whitespace-nowrap text-sm font-medium text-gray-300 transition-colors hover:text-[#F28837]"
               >
                 {onglet.label}
-              </Link>
+              </a>
             )
           )}
         </nav>
@@ -150,19 +148,17 @@ export default function Navbar() {
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {activeMenu.children.map((item) => (
-                <Link
+                <a
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveDropdown(null)}
                   className="group overflow-hidden rounded-xl border border-white/10 bg-white/3 transition-colors hover:border-[#8AE856]/50 hover:bg-white/6"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-[#101C2C]">
-                    <Image
+                    <img
                       src={item.image}
                       alt=""
-                      fill
-                      sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 22vw"
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-3">
@@ -173,7 +169,7 @@ export default function Navbar() {
                       {item.description}
                     </p>
                   </div>
-                </Link>
+                </a>
               ))}
             </div>
           </div>

@@ -84,7 +84,7 @@ export const polesPages: MenuPage[] = [
     titre: "Pôle 01 • Innovation",
     description:
       "Solutions informatiques, analyse de données, API & intégrations, IA.",
-    href: "/poles/innovation",
+    href: "/poles/pole1",
     image: "/illustrations/innovation.svg",
   },
   {
@@ -92,7 +92,7 @@ export const polesPages: MenuPage[] = [
     titre: "Pôle 02 • Talents",
     description:
       "Direction talents, matching profils, réseau d'experts, formation.",
-    href: "/poles/talents",
+    href: "/poles/pole2",
     image: "/illustrations/talents.svg",
   },
   {
@@ -100,7 +100,7 @@ export const polesPages: MenuPage[] = [
     titre: "Pôle 03 • Incubation",
     description:
       "Accompagnement, idéation & cadrage, prototypage rapide, hébergement.",
-    href: "/poles/incubation",
+    href: "/poles/pole3",
     image: "/illustrations/incubation.svg",
   },
   {
@@ -108,7 +108,7 @@ export const polesPages: MenuPage[] = [
     titre: "Pôle 04 • Solutions",
     description:
       "Développement web & mobile, maintenance évolutive, orientation pro.",
-    href: "/poles/solutions",
+    href: "/poles/pole4",
     image: "/illustrations/solutions.svg",
   },
 ];

@@ -58,7 +58,7 @@ export async function GET(
     <path d="M0 460 260 320l170 92 200-145 330 206v67H0Z" fill="${accent}" fill-opacity=".13"/>
     <rect x="64" y="64" width="52" height="6" rx="3" fill="${accent}"/>
     <text x="64" y="126" fill="#ffffff" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="5">${label}</text>
-    <text x="64" y="484" fill="#ffffff" fill-opacity=".78" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">TE-SEA  •  INNOVATION</text>
+    <text x="64" y="484" fill="#ffffff" fill-opacity=".78" font-family="Arial, sans-serif" font-size="13" letter-spacing="3">PAPO  •  INNOVATION</text>
     <circle cx="820" cy="405" r="9" fill="${accent}"/>
     <circle cx="851" cy="405" r="5" fill="#ffffff" fill-opacity=".6"/>
   </svg>`;

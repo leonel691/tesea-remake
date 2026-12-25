@@ -84,6 +84,7 @@ export default function Home() {
             {poles.map(
               ({
                 id,
+                href,
                 titre,
                 description,
                 icon: Icon,
@@ -118,7 +119,7 @@ export default function Home() {
                   {/* Bouton pilule détaché */}
                   <div className="mt-3.5">
                     <a
-                      href={`#${id}`}
+                      href={href}
                       className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-all ${btnBg}`}
                     >
                       <span>En savoir plus</span>
@@ -255,7 +256,7 @@ export default function Home() {
             <div className="w-full h-64 sm:h-72 rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
               <img
                 src="/images/robot-hand.jpg"
-                alt="Technologie et intelligence artificielle Te-Sea"
+                alt="Technologie et intelligence artificielle PAPO"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -278,7 +279,7 @@ export default function Home() {
               <div className="w-full h-52 sm:h-auto min-h-[210px] rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
                 <img
                   src="/images/innovation-hub.jpg"
-                  alt="Innovation Hub Te-Sea"
+                  alt="Innovation Hub PAPO"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -295,7 +296,7 @@ export default function Home() {
               </div>
 
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15] mb-5">
-                Te-Sea, votre partenaire de bout en bout.
+                PAPO, votre partenaire de bout en bout.
               </h2>
 
               <p className="text-sm sm:text-[15px] text-gray-400 leading-relaxed mb-8 max-w-xl">
@@ -325,7 +326,7 @@ export default function Home() {
                     <p className="text-sm font-bold text-white leading-tight">
                       NKouandou Aboubakar
                     </p>
-                    <p className="text-xs text-gray-400 mt-0.5">CEO - Te-Sea</p>
+                    <p className="text-xs text-gray-400 mt-0.5">CEO - PAPO</p>
                   </div>
                 </div>
               </div>
@@ -896,7 +897,7 @@ export default function Home() {
               <div className="lg:col-span-4 bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
                 <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex flex-col items-center justify-center">
                   <span className="px-3.5 py-1 rounded-full bg-[#8AE856] text-[#111827] text-[11px] font-extrabold mb-3">
-                    Te-Sea Academy
+                    PAPO Academy
                   </span>
                   <div className="w-44 bg-[#101C2C] border border-white/10 rounded-xl p-3 space-y-2">
                     <div className="w-3/4 h-1.5 bg-white/25 rounded" />
@@ -1074,7 +1075,7 @@ export default function Home() {
               <div className="w-full h-64 sm:h-80 lg:h-[340px] rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
                 <img
                   src="/images/mission-vision.jpg"
-                  alt="Infrastructure et vision industrielle Te-Sea"
+                  alt="Infrastructure et vision industrielle PAPO"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -1462,7 +1463,7 @@ export default function Home() {
                 <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
                   <img
                     src="/images/blog-attestations.jpg"
-                    alt="Cérémonie officielle de remise des attestations aux incubés de Te-Sea"
+                    alt="Cérémonie officielle de remise des attestations aux incubés de PAPO"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -1475,7 +1476,7 @@ export default function Home() {
 
                   <h3 className="text-base sm:text-lg font-bold text-white leading-snug mb-2.5">
                     Cérémonie officielle de remise des attestations aux incubés
-                    de Te-Sea
+                    de PAPO
                   </h3>
 
                   <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed line-clamp-3">
@@ -1488,7 +1489,7 @@ export default function Home() {
               </div>
 
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-gray-400">Équipe Te-Sea</span>
+                <span className="text-gray-400">Équipe PAPO</span>
                 <a
                   href="#article-1"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
@@ -1520,7 +1521,7 @@ export default function Home() {
                   </h3>
 
                   <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed line-clamp-3">
-                    Te-Sea ouvre les inscriptions pour sa nouvelle cohorte
+                    PAPO ouvre les inscriptions pour sa nouvelle cohorte
                     intensive de formation pratique aux technologies modernes du
                     web et de l&apos;intelligence artificielle.
                   </p>
@@ -1543,7 +1544,7 @@ export default function Home() {
                 <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
                   <img
                     src="/images/blog-incubation.jpg"
-                    alt="Incubation Te-Sea 5 nouvelles startups"
+                    alt="Incubation PAPO 5 nouvelles startups"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
@@ -1555,20 +1556,20 @@ export default function Home() {
                   </div>
 
                   <h3 className="text-base sm:text-lg font-bold text-white leading-snug mb-2.5">
-                    Incubation Te-Sea : 5 nouvelles startups intègrent notre
+                    Incubation PAPO : 5 nouvelles startups intègrent notre
                     studio de projets
                   </h3>
 
                   <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed line-clamp-3">
                     Découvrez les 5 pépites sélectionnées pour la cohorte
-                    d&apos;incubation Te-Sea, allant de la Fintech à
+                    d&apos;incubation PAPO, allant de la Fintech à
                     l&apos;AgriTech et la logistique connectée.
                   </p>
                 </div>
               </div>
 
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-gray-400">Équipe Direction Te-Sea</span>
+                <span className="text-gray-400">Équipe Direction PAPO</span>
                 <a
                   href="#article-3"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
@@ -1632,7 +1633,7 @@ export default function Home() {
                     </div>
 
                     <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-8">
-                      &quot;La collaboration avec Te-Sea a été exemplaire. Leur
+                      &quot;La collaboration avec PAPO a été exemplaire. Leur
                       expertise technique et leur rigueur opérationnelle nous
                       ont permis de franchir un cap majeur.&quot;
                     </p>
@@ -1685,7 +1686,7 @@ export default function Home() {
                     </div>
 
                     <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-8">
-                      &quot;La collaboration avec Te-Sea a été exemplaire. Leur
+                      &quot;La collaboration avec PAPO a été exemplaire. Leur
                       expertise technique et leur rigueur opérationnelle nous
                       ont permis de franchir un cap majeur.&quot;
                     </p>
@@ -1738,7 +1739,7 @@ export default function Home() {
                     </div>
 
                     <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-8">
-                      &quot;Travailler avec Te-Sea a été une expérience
+                      &quot;Travailler avec PAPO a été une expérience
                       formidable. L&apos;équipe est réactive, professionnelle et
                       les résultats parlent d&apos;eux-mêmes. Je recommande
                       vivement.&quot;
@@ -1786,7 +1787,7 @@ export default function Home() {
                     </div>
 
                     <p className="text-sm sm:text-base text-gray-300 leading-relaxed mb-8">
-                      &quot;Grâce à l&apos;équipe Te-Sea, nous avons déployé
+                      &quot;Grâce à l&apos;équipe PAPO, nous avons déployé
                       notre passerelle Mobile Money en un temps record avec une
                       disponibilité irréprochable.&quot;
                     </p>
