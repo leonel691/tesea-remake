@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { onglets } from "../data/onglets";
 
@@ -44,16 +42,16 @@ export default function BurgerMenuNavigation({
                 <ul className="grid gap-2 pb-3">
                   {onglet.children.map((item) => (
                     <li key={item.id}>
-                      <Link
+                      <a
                         href={item.href}
                         onClick={onClose}
                         className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/3 p-2"
                       >
-                        <Image
+                        <img
                           src={item.image}
                           alt=""
-                          width={80}
-                          height={48}
+                          width="80"
+                          height="48"
                           className="h-12 w-20 shrink-0 rounded-md object-cover"
                         />
                         <span className="min-w-0">
@@ -64,21 +62,21 @@ export default function BurgerMenuNavigation({
                             {item.description}
                           </span>
                         </span>
-                      </Link>
+                      </a>
                     </li>
                   ))}
                 </ul>
               )}
             </>
           ) : (
-            <Link
+            <a
               href={onglet.href}
               onClick={onClose}
               className="flex items-center gap-2 py-3 text-sm font-medium text-white"
             >
               <onglet.icon aria-hidden="true" className="h-5 w-5 shrink-0" />
               {onglet.label}
-            </Link>
+            </a>
           )}
         </li>
       ))}

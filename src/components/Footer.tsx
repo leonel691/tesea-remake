@@ -6,6 +6,7 @@ import {
   Send,
   Users,
 } from "lucide-react";
+import Logo from "./Logo";
 
 export default function Footer() {
   const [langue, setLangue] = useState("FR");
@@ -15,20 +16,10 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-14 border-b border-white/5">
           <div className="flex flex-col gap-3 max-w-sm">
-            <a href="#" className="inline-flex items-center gap-3 group">
-              <div className="flex flex-col gap-1">
-                <span className="w-6 h-1.5 rounded-full bg-[#8AE856] -skew-x-12" />
-                <span className="w-6 h-1.5 rounded-full bg-sky-400 skew-x-12" />
-                <span className="w-6 h-1.5 rounded-full bg-[#F28837] -skew-x-12" />
-              </div>
-              <span className="text-lg font-extrabold tracking-wide text-white">
-                Te-Sea
-              </span>
-            </a>
+            <Logo />
 
             <p className="text-xs sm:text-[13px] text-gray-400 leading-relaxed">
-              T.E.-S.E.A. : Technology, Engineering &amp; Software Excellence for
-              Africa
+              PAPO : Smart FinTech &amp; Wallet
             </p>
           </div>
 
@@ -129,25 +120,25 @@ export default function Footer() {
               Pôles d&apos;expertise
             </h3>
             <a
-              href="#innovation"
+              href="/poles/pole1"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Innovation IT &amp; Data Analysis
             </a>
             <a
-              href="#talent"
+              href="/poles/pole2"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Gestion des Talents &amp; Placement
             </a>
             <a
-              href="#incubateur"
+              href="/poles/pole3"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Incubation &amp; Accompagnement Startup
             </a>
             <a
-              href="#soln"
+              href="/poles/pole4"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Développement Software &amp; Mobile
@@ -157,7 +148,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <p className="text-xs text-gray-500">
-            Copyright ©Te-Sea 2026 • Tous droits réservés
+            Copyright ©PAPO 2026 • Tous droits réservés
           </p>
 
           <div className="flex items-center gap-4 text-gray-400">
@@ -194,7 +185,7 @@ export default function Footer() {
             </a>
             <a
               href="#communaute"
-              aria-label="Communauté Te-Sea"
+              aria-label="Communauté PAPO"
               className="hover:text-[#8AE856] transition-colors"
             >
               <Users className="w-4 h-4" />

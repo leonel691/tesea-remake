@@ -19,7 +19,7 @@ export default function PillButton({
       onClick={onClick}
       aria-expanded={expanded}
       aria-controls={controls}
-      className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#F28837]/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#F28837]/50 hover:bg-[#F28837]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28837] ${className}`}
+      className={`hidden lg:inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#F28837]/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:border-[#F28837]/50 hover:bg-[#F28837]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28837] ${className}`}
     >
       <svg
         aria-hidden="true"
