@@ -28,6 +28,8 @@ import {
   Users,
 } from "lucide-react";
 import { poles } from "../data/poles";
+import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   const [ouvert, setOuvert] = useState<number | null>(null);
@@ -118,7 +120,7 @@ export default function Home() {
 
                   {/* Bouton pilule détaché */}
                   <div className="mt-3.5">
-                    <a
+                    <Link
                       href={href}
                       className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-semibold transition-all ${btnBg}`}
                     >
@@ -126,7 +128,7 @@ export default function Home() {
                       <span aria-hidden="true" className="text-sm leading-none">
                         »
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               ),
@@ -253,16 +255,16 @@ export default function Home() {
       <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col gap-4">
-            <div className="w-full h-64 sm:h-72 rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
-              <img
+            <div className="w-full h-64 sm:h-72 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+              <Image
                 src="/images/robot-hand.jpg"
                 alt="Technologie et intelligence artificielle PAPO"
                 className="w-full h-full object-cover"
-              />
+               width={800} height={600} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#8AE856] rounded-[24px] p-7 min-h-[210px] flex flex-col items-center justify-center text-center">
+              <div className="bg-[#8AE856] rounded-3xl p-7 min-h-52.5 flex flex-col items-center justify-center text-center">
                 <div className="w-10 h-10 rounded-full bg-[#070a14]/80 flex items-center justify-center mb-3">
                   <Rocket className="w-5 h-5 text-white" />
                 </div>
@@ -276,12 +278,12 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="w-full h-52 sm:h-auto min-h-[210px] rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
-                <img
+              <div className="w-full h-52 sm:h-auto min-h-52.5 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+                <Image
                   src="/images/innovation-hub.jpg"
                   alt="Innovation Hub PAPO"
                   className="w-full h-full object-cover"
-                />
+                 width={800} height={600} />
               </div>
             </div>
           </div>
@@ -306,7 +308,7 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap items-center gap-6 mb-10">
-                <a
+                <Link
                   href="/apropos/quisommesnous"
                   className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 border border-[#f28837] ring-1 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
                 >
@@ -314,14 +316,14 @@ export default function Home() {
                   <span className="w-7 h-7 rounded-full bg-[#f28837] text-white flex items-center justify-center font-bold text-sm">
                     »
                   </span>
-                </a>
+                </Link>
 
                 <div className="flex items-center gap-3">
-                  <img
+                  <Image
                     src="/images/ceo-avatar.jpg"
                     alt="NKouandou Aboubakar"
                     className="w-11 h-11 rounded-full object-cover border border-white/20 bg-[#101C2C]"
-                  />
+                   width={800} height={600} />
                   <div>
                     <p className="text-sm font-bold text-white leading-tight">
                       NKouandou Aboubakar
@@ -400,7 +402,7 @@ export default function Home() {
             </div>
 
             <div className="lg:pb-1">
-              <a
+              <Link
                 href="#tous-les-services"
                 className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 ring-2 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
               >
@@ -408,17 +410,17 @@ export default function Home() {
                 <span className="w-7 h-7 rounded-full bg-[#f28837] text-[#111827] flex items-center justify-center font-bold text-sm">
                   »
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-4 flex flex-col gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <Briefcase className="w-5 h-5 text-[#8AE856] stroke-[2]" />
+                      <Briefcase className="w-5 h-5 text-[#8AE856] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Conseil IT &amp;
@@ -440,21 +442,21 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href="#conseil-it"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <Code2 className="w-5 h-5 text-[#F28837] stroke-[2]" />
+                      <Code2 className="w-5 h-5 text-[#F28837] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Développement
@@ -476,43 +478,43 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href="#developpement"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-[28px] overflow-hidden border border-white/10 bg-[#101C2C] flex flex-col min-h-[420px]">
-              <div className="relative flex-1 min-h-[280px] overflow-hidden">
-                <img
+            <div className="lg:col-span-4 rounded-[28px] overflow-hidden border border-white/10 bg-[#101C2C] flex flex-col min-h-105">
+              <div className="relative flex-1 min-h-70 overflow-hidden">
+                <Image
                   src="/images/innovation-hub-lab.jpg"
                   alt="Innovation Hub Advanced Incubation Lab"
                   className="w-full h-full object-cover"
-                />
+                 width={800} height={600} />
               </div>
               <div className="bg-[#8AE856] px-6 py-7 text-center">
                 <p className="text-sm font-bold text-gray-800 mb-1">
                   Besoin de services sur mesure ?
                 </p>
-                <a
+                <Link
                   href="/contact"
                   className="inline-block text-sm font-extrabold text-[#f28837] underline decoration-[#f28837] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
                 >
                   Contactez-nous
-                </a>
+                </Link>
               </div>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <Server className="w-5 h-5 text-sky-400 stroke-[2]" />
+                      <Server className="w-5 h-5 text-sky-400 stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Infrastructure
@@ -534,20 +536,20 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href="#infrastructure"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <GraduationCap className="w-5 h-5 text-[#8AE856] stroke-[2]" />
+                      <GraduationCap className="w-5 h-5 text-[#8AE856] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Formation
@@ -568,13 +570,13 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href="#formation"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -586,7 +588,7 @@ export default function Home() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
               <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-[2px] bg-[#F28837] rounded-full" />
+                <span className="w-5 h-0.5 bg-[#F28837] rounded-full" />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#F28837]">
                   6 services disponibles
                 </span>
@@ -608,7 +610,7 @@ export default function Home() {
 
           <div className="flex flex-col gap-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
+              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div className="relative h-56 sm:h-64 bg-[#0b151e] border-b border-white/10 p-6 overflow-hidden">
                   <div
                     className="absolute inset-0 opacity-20"
@@ -651,7 +653,7 @@ export default function Home() {
                 <div className="p-6 sm:p-8 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 01
                       </span>
@@ -697,7 +699,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="lg:col-span-4 bg-gradient-to-b from-[#132a24] to-[#0d1c1d] border border-[#8AE856]/25 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-4 bg-linear-to-b from-[#132a24] to-[#0d1c1d] border border-[#8AE856]/25 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
                 <div>
                   <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#8AE856] mb-4">
                     • Multi-services
@@ -717,19 +719,19 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <a
+                  <Link
                     href="#catalogue"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
                   >
                     <span>Voir le catalogue</span>
                     <span>→</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex items-center justify-center gap-3">
                   <div className="w-24 bg-[#101C2C] border border-white/10 rounded-xl p-3 flex flex-col items-center">
                     <div className="w-8 h-8 rounded-full bg-[#8AE856]/20 text-[#8AE856] flex items-center justify-center mb-2">
@@ -750,7 +752,7 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 02
                       </span>
@@ -781,7 +783,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex items-center justify-center gap-3">
                   <div className="w-28 bg-[#101C2C] border border-white/10 rounded-xl p-3">
                     <div className="flex items-center gap-1 mb-2.5">
@@ -803,7 +805,7 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 03
                       </span>
@@ -835,7 +837,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
+              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex flex-col items-center justify-center gap-2.5">
                   <div className="w-48 bg-[#101C2C] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
                     <div className="flex items-center gap-2">
@@ -865,7 +867,7 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 04
                       </span>
@@ -898,7 +900,7 @@ export default function Home() {
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-4 bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between">
+              <div className="lg:col-span-4 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex flex-col items-center justify-center">
                   <span className="px-3.5 py-1 rounded-full bg-[#8AE856] text-[#111827] text-[11px] font-extrabold mb-3">
                     PAPO Academy
@@ -912,7 +914,7 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 05
                       </span>
@@ -943,7 +945,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
                 <div className="md:col-span-6 bg-[#0b151e] border-b md:border-b-0 md:border-r border-white/10 p-6 flex flex-col justify-between font-mono text-xs">
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
@@ -996,7 +998,7 @@ export default function Home() {
                 <div className="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-[2px] bg-[#F28837]" />
+                      <span className="w-3 h-0.5 bg-[#F28837]" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
                         Service 06
                       </span>
@@ -1070,7 +1072,7 @@ export default function Home() {
                 atteindre une croissance à long terme dans un monde digital.
               </p>
 
-              <a
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
@@ -1078,25 +1080,25 @@ export default function Home() {
                 <span aria-hidden="true" className="text-base leading-none">
                   »
                 </span>
-              </a>
+              </Link>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="w-full h-64 sm:h-80 lg:h-[340px] rounded-[24px] overflow-hidden border border-white/10 bg-[#101C2C]">
-                <img
+              <div className="w-full h-64 sm:h-80 lg:h-85 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+                <Image
                   src="/images/mission-vision.jpg"
                   alt="Infrastructure et vision industrielle PAPO"
                   className="w-full h-full object-cover"
-                />
+                 width={800} height={600} />
               </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Crosshair className="w-6 h-6 text-[#8AE856] stroke-[2]" />
+                  <Crosshair className="w-6 h-6 text-[#8AE856] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1121,10 +1123,10 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Eye className="w-6 h-6 text-[#F28837] stroke-[2]" />
+                  <Eye className="w-6 h-6 text-[#F28837] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1149,10 +1151,10 @@ export default function Home() {
               </ul>
             </div>
 
-            <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Target className="w-6 h-6 text-[#8AE856] stroke-[2]" />
+                  <Target className="w-6 h-6 text-[#8AE856] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1207,7 +1209,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-[2px] bg-[#f28837] rounded-full" />
+                <span className="w-5 h-0.5 bg-[#f28837] rounded-full" />
                 <span className="text-xs font-bold uppercase tracking-wider text-[#f28837]">
                   Questions fréquentes
                 </span>
@@ -1374,7 +1376,7 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[210px] transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
                     FINTECH · DOUALA
@@ -1394,7 +1396,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[210px] transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
                     LOGISTIQUE · YAOUNDÉ
@@ -1414,7 +1416,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-[210px] transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
                     E-COMMERCE · CAMEROUN
@@ -1457,25 +1459,25 @@ export default function Home() {
             </div>
 
             <div className="lg:pb-1">
-              <a
+              <Link
                 href="/actualites"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
               >
                 <span>Voir tout le blog</span>
                 <span>→</span>
-              </a>
+              </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <article className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
-                  <img
+                  <Image
                     src="/images/blog-attestations.jpg"
                     alt="Cérémonie officielle de remise des attestations aux incubés de PAPO"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
+                   width={800} height={600} />
                 </div>
 
                 <div className="p-6">
@@ -1500,23 +1502,23 @@ export default function Home() {
 
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Équipe PAPO</span>
-                <a
+                <Link
                   href="/blog/ceremonie-officielle-remise-attestations-incubes-papo"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →
-                </a>
+                </Link>
               </div>
             </article>
 
-            <article className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
-                  <img
+                  <Image
                     src="/images/blog-bootcamps.jpg"
                     alt="Lancement des Bootcamps 2026 Fullstack et IA"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
+                   width={800} height={600} />
                 </div>
 
                 <div className="p-6">
@@ -1540,23 +1542,23 @@ export default function Home() {
 
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Samba Nkouam</span>
-                <a
+                <Link
                   href="/blog/lancement-bootcamps-2026-fullstack-ia"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →
-                </a>
+                </Link>
               </div>
             </article>
 
-            <article className="bg-[#101C2C] border border-white/10 rounded-[24px] overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
                 <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
-                  <img
+                  <Image
                     src="/images/blog-incubation.jpg"
                     alt="Incubation PAPO 5 nouvelles startups"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
+                   width={800} height={600} />
                 </div>
 
                 <div className="p-6">
@@ -1580,12 +1582,12 @@ export default function Home() {
 
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Équipe Direction PAPO</span>
-                <a
+                <Link
                   href="/blog/incubation-papo-5-nouvelles-startups-studio"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →
-                </a>
+                </Link>
               </div>
             </article>
           </div>
@@ -1622,7 +1624,7 @@ export default function Home() {
               style={{ transform: `translateX(-${indexActif * 100}%)` }}
             >
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-[270px]">
+                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
                       <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
@@ -1630,11 +1632,11 @@ export default function Home() {
                       </span>
                       <div className="flex items-center gap-2.5">
                         <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
-                          <img
+                          <Image
                             src="/images/logo-afriland.png"
                             alt="Afriland First Bank"
                             className="w-full h-full object-contain"
-                          />
+                           width={800} height={600} />
                         </div>
                         <span className="text-xs font-extrabold uppercase tracking-wide text-[#F28837] leading-tight">
                           AFRILAND FIRST BANK
@@ -1651,11 +1653,11 @@ export default function Home() {
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src="/images/client-fetouop.jpg"
                         alt="Fetouop Aminatou"
                         className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
-                      />
+                       width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
                           Fetouop Aminatou
@@ -1675,7 +1677,7 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-[270px]">
+                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
                       <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
@@ -1683,11 +1685,11 @@ export default function Home() {
                       </span>
                       <div className="flex items-center gap-2.5">
                         <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
-                          <img
+                          <Image
                             src="/images/logo-njoya.png"
                             alt="Njoya global holdings"
                             className="w-full h-full object-contain"
-                          />
+                           width={800} height={600} />
                         </div>
                         <span className="text-xs font-bold text-[#F28837] leading-tight">
                           Njoya global holdings
@@ -1704,11 +1706,11 @@ export default function Home() {
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src="/images/client-njoya.jpg"
                         alt="Njoya"
                         className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
-                      />
+                       width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
                           Njoya
@@ -1728,7 +1730,7 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-[270px]">
+                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
                       <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
@@ -1736,11 +1738,11 @@ export default function Home() {
                       </span>
                       <div className="flex items-center gap-2">
                         <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
-                          <img
+                          <Image
                             src="/images/logo-upowa.png"
                             alt="Upowa"
                             className="w-full h-full object-contain"
-                          />
+                           width={800} height={600} />
                         </div>
                         <span className="text-sm font-extrabold tracking-tight text-sky-400">
                           upowa
@@ -1758,11 +1760,11 @@ export default function Home() {
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
-                      <img
+                      <Image
                         src="/images/client-nsangou.jpg"
                         alt="Nsangou Oudou"
                         className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
-                      />
+                       width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
                           nsangou oudou
@@ -1780,7 +1782,7 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-[24px] p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-[270px]">
+                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
                       <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
@@ -1879,7 +1881,7 @@ export default function Home() {
                 aria-label="Témoignage précédent"
                 className="w-10 h-10 rounded-full bg-white/5 border border-white/15 text-white flex items-center justify-center hover:bg-white/10 transition-colors"
               >
-                <ArrowLeft className="w-4 h-4 stroke-[2]" />
+                <ArrowLeft className="w-4 h-4 stroke-2" />
               </button>
 
               <button
@@ -1898,7 +1900,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col items-start">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-[2px] bg-[#8AE856] rounded-full" />
+              <span className="w-5 h-0.5 bg-[#8AE856] rounded-full" />
               <span className="text-xs font-bold uppercase tracking-wider text-[#8AE856]">
                 Commençons maintenant
               </span>
@@ -1914,19 +1916,19 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
-              <a
+              <Link
                 href="#appel-gratuit"
                 className="px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
                 Réserver un appel gratuit
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="#soumettre-projet"
                 className="px-6 py-3 rounded-full bg-white/5 border border-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
               >
                 Soumettre un projet
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -1936,13 +1938,13 @@ export default function Home() {
             </span>
 
             <div className="flex flex-col gap-3">
-              <a
+              <Link
                 href="#devis"
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <Zap className="w-5 h-5 text-[#8AE856] stroke-[2]" />
+                    <Zap className="w-5 h-5 text-[#8AE856] stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#8AE856] transition-colors">
@@ -1956,15 +1958,15 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="#formation-bootcamp"
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#F28837]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <BookOpen className="w-5 h-5 text-[#F28837] stroke-[2]" />
+                    <BookOpen className="w-5 h-5 text-[#F28837] stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#F28837] transition-colors">
@@ -1978,15 +1980,15 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#F28837] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="#stage-professionnel"
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <UserCheck className="w-5 h-5 text-[#8AE856] stroke-[2]" />
+                    <UserCheck className="w-5 h-5 text-[#8AE856] stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#8AE856] transition-colors">
@@ -2000,15 +2002,15 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="#recruter-talent"
                 className="group bg-[#101C2C] border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
                   <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <Users className="w-5 h-5 text-sky-400 stroke-[2]" />
+                    <Users className="w-5 h-5 text-sky-400 stroke-2" />
                   </div>
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-sky-400 transition-colors">
@@ -2023,7 +2025,7 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-sky-400 group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

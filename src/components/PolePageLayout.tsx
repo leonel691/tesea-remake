@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import type { PoleContent } from "../data/poles-content";
@@ -73,11 +74,12 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-2">
-              <img
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-2">
+              <Image
+                fill
                 src={pole.image}
                 alt=""
-                className="h-56 w-full rounded-2xl object-cover sm:h-64"
+                className="rounded-2xl object-cover"
               />
             </div>
           </div>

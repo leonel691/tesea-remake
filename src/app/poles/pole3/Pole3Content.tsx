@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const methodologyPhases = [
   {
@@ -303,24 +305,24 @@ export default function Pole3Content() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
+<Link 
               href="/contact"
               className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
             >
               DÉMARRER MON PROJET
-            </a>
+            </Link>
 
-            <a
+<Link 
               href="/talents"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
             >
               <span>Découvrir nos incubés</span>
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
 
           <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-5 text-left md:grid-cols-3">
-            <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-gray-400 uppercase">
@@ -379,7 +381,7 @@ export default function Pole3Content() {
               </div>
             </article>
 
-            <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-[#F28837] uppercase">
@@ -407,7 +409,7 @@ export default function Pole3Content() {
               </div>
             </article>
 
-            <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-sky-400 uppercase">
@@ -533,12 +535,12 @@ export default function Pole3Content() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-3">
-                <a
+    <Link 
                   href="/contact"
                   className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-6 py-3 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
                 >
                   {activePhase.ctaLabel}
-                </a>
+                </Link>
                 <span className="text-xs font-medium text-gray-400">
                   {activePhase.footerNote}
                 </span>
@@ -548,10 +550,11 @@ export default function Pole3Content() {
             <div className="lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14]">
                 <picture>
-                  <img
+                  <Image
+                    fill
                     src={activePhase.image}
                     alt={activePhase.imageTitle}
-                    className="h-64 w-full object-cover opacity-75 sm:h-80"
+                    className="object-cover opacity-75"
                   />
                 </picture>
                 <div
@@ -602,7 +605,7 @@ export default function Pole3Content() {
 
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stackPillars.map((item) => (
-              <article
+  <article
                 key={item.title}
                 className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl transition hover:border-[#F28837]/40"
               >
@@ -662,7 +665,7 @@ export default function Pole3Content() {
 
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {timelineSteps.map((step) => (
-              <article
+  <article
                 key={step.number}
                 className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl transition hover:border-[#F28837]/40"
               >
@@ -720,7 +723,7 @@ export default function Pole3Content() {
 
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
             {caseStudies.map((study) => (
-              <article
+  <article
                 key={study.author}
                 className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl transition hover:border-[#F28837]/40"
               >
@@ -759,13 +762,13 @@ export default function Pole3Content() {
           </div>
 
           <div className="mt-12 text-center">
-            <a
+<Link 
               href="/talents"
               className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
             >
               <span>DÉCOUVRIR L&apos;ENSEMBLE DE NOS STARTUPS INCUBÉES</span>
               <span aria-hidden="true">→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -884,24 +887,24 @@ export default function Pole3Content() {
               </div>
 
               <div className="relative z-10 mt-8 flex flex-wrap items-center gap-4">
-                <a
+    <Link 
                   href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
                 >
                   <span>SOUMETTRE UN PROJET</span>
                   <span aria-hidden="true">→</span>
-                </a>
+                </Link>
 
-                <a
+    <Link 
                   href="/contact"
                   className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
                 >
                   Prendre un rendez-vous
-                </a>
+                </Link>
               </div>
             </div>
 
-            <aside className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl lg:col-span-4">
+<aside className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl lg:col-span-4">
               <div>
                 <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#F28837] uppercase">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
@@ -928,7 +931,7 @@ export default function Pole3Content() {
                 <ul className="mt-4 space-y-2.5">
                   {otherPoles.map((pole) => (
                     <li key={pole.label}>
-                      <a
+          <Link 
                         href={pole.href}
                         className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-semibold text-gray-200 transition hover:border-[#F28837]/40 hover:text-white"
                       >
@@ -939,7 +942,7 @@ export default function Pole3Content() {
                         >
                           →
                         </span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>

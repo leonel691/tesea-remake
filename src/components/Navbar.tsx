@@ -1,6 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { ChevronDown, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import Logo from "./Logo";
 import SearchNavbar from "./SearchNavbar";
 import SearchNavbarPanel from "./SearchNavbarPanel";
@@ -149,14 +151,14 @@ export default function Navbar() {
                 />
               </button>
             ) : (
-              <a
+              <Link
                 key={onglet.id}
                 href={onglet.href}
                 onClick={() => setActiveDropdown(null)}
                 className="whitespace-nowrap text-sm font-medium text-gray-300 transition-colors hover:text-[#F28837]"
               >
                 {onglet.label}
-              </a>
+              </Link>
             )
           )}
         </nav>
@@ -193,17 +195,18 @@ export default function Navbar() {
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {activeMenu.children.map((item) => (
-                <a
+                <Link
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveDropdown(null)}
                   className="group overflow-hidden rounded-xl border border-white/10 bg-white/3 transition-colors hover:border-[#8AE856]/50 hover:bg-white/6"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-[#101C2C]">
-                    <img
+                    <Image
+                      fill
                       src={item.image}
                       alt=""
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-3">
@@ -214,7 +217,7 @@ export default function Navbar() {
                       {item.description}
                     </p>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -223,7 +226,7 @@ export default function Navbar() {
       {!isSearchOpen && (
         <div
           ref={helpPopoverRef}
-          className="fixed bottom-5 right-5 z-[60]"
+          className="fixed bottom-5 right-5 z-60"
         >
           {isHelpOpen && (
             <section

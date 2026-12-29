@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Rocket } from "lucide-react";
 
 const coreServices = [
@@ -250,14 +252,13 @@ export default function Pole4Content() {
         aria-labelledby="pole04-hero-title"
         className="relative border-b border-white/10 pt-20 pb-16 sm:pt-24 sm:pb-20"
       >
-        <div className="absolute inset-0">
-          <picture>
-            <img
-              src="/images/pole04/hero-bg.jpg"
-              alt="Architecture logicielle et flux de données"
-              className="h-full w-full object-cover opacity-35"
-            />
-          </picture>
+        <div className="relative absolute inset-0">
+          <Image
+            fill
+            src="/images/pole04/hero-bg.jpg"
+            alt="Architecture logicielle et flux de données"
+            className="object-cover opacity-35"
+          />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-[#070a14] via-[#070a14]/90 to-[#070a14]/50"
@@ -284,7 +285,7 @@ export default function Pole4Content() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
-              <a
+<Link 
                 href="#devis-projet"
                 className="inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-gray-100"
               >
@@ -292,9 +293,9 @@ export default function Pole4Content() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F28837] text-[#070a14]">
                   »
                 </span>
-              </a>
+              </Link>
 
-              <a
+<Link 
                 href="#demo-apps"
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
               >
@@ -302,7 +303,7 @@ export default function Pole4Content() {
                   ▶
                 </span>
                 <span>Voir la Démo</span>
-              </a>
+              </Link>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] font-medium text-gray-300">
@@ -367,12 +368,12 @@ export default function Pole4Content() {
               </div>
 
               <div className="sm:col-span-3">
-                <a
+  <Link 
                   href="#devis-projet"
                   className="flex w-full items-center justify-center rounded-full bg-[#F28837] px-5 py-3 text-xs font-bold text-[#070a14] transition hover:bg-[#ff9b50]"
                 >
                   Obtenir un Devis
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -395,7 +396,7 @@ export default function Pole4Content() {
               </h2>
             </div>
 
-            <a
+            <Link
               href="#domaines-expertise"
               className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
             >
@@ -403,24 +404,23 @@ export default function Pole4Content() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
                 »
               </span>
-            </a>
+            </Link>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
             {coreServices.map((service) =>
               service.featured ? (
-                <article
+  <article
                   key={service.title}
                   className="flex flex-col justify-between overflow-hidden rounded-3xl bg-[#F28837] text-[#070a14] shadow-2xl"
                 >
-                  <div className="overflow-hidden">
-                    <picture>
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="h-44 w-full object-cover"
-                      />
-                    </picture>
+                  <div className="relative overflow-hidden h-44">
+                    <Image
+                      fill
+                      src={service.image}
+                      alt={service.title}
+                      className="object-cover"
+                    />
                   </div>
 
                   <div className="flex flex-1 flex-col justify-between p-6">
@@ -433,17 +433,17 @@ export default function Pole4Content() {
                       </p>
                     </div>
 
-                    <a
+      <Link 
                       href="#devis-projet"
                       aria-label={`En savoir plus sur ${service.title}`}
                       className="mt-5 inline-flex items-center text-base font-extrabold text-[#070a14] transition hover:translate-x-1"
                     >
                       →
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ) : (
-                <article
+  <article
                   key={service.title}
                   className="flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-xl transition hover:border-[#F28837]/40"
                 >
@@ -459,14 +459,13 @@ export default function Pole4Content() {
                     </p>
                   </div>
 
-                  <div className="px-4 pb-4">
-                    <picture>
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        className="h-40 w-full rounded-2xl object-cover"
-                      />
-                    </picture>
+                  <div className="px-4 pb-4 relative h-40">
+                    <Image
+                      fill
+                      src={service.image}
+                      alt={service.title}
+                      className="rounded-2xl object-cover"
+                    />
                   </div>
                 </article>
               )
@@ -503,19 +502,18 @@ export default function Pole4Content() {
 
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {engineeringDomains.map((domain) => (
-              <article
+<article
                 key={domain.title}
                 className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-4 shadow-xl transition hover:border-[#F28837]/40"
               >
                 <div>
-                  <div className="relative overflow-hidden rounded-2xl">
-                    <picture>
-                      <img
-                        src={domain.image}
-                        alt={domain.title}
-                        className="h-36 w-full object-cover"
-                      />
-                    </picture>
+                  <div className="relative overflow-hidden rounded-2xl h-36">
+                    <Image
+                      fill
+                      src={domain.image}
+                      alt={domain.title}
+                      className="object-cover"
+                    />
                     <span className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[#F28837] text-xs font-extrabold text-[#070a14] shadow">
                       {domain.icon}
                     </span>
@@ -545,7 +543,7 @@ export default function Pole4Content() {
           </div>
 
           <div className="mt-12 text-center">
-            <a
+            <Link
               href="#devis-projet"
               className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
             >
@@ -553,7 +551,7 @@ export default function Pole4Content() {
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
                 »
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -640,14 +638,13 @@ export default function Pole4Content() {
         className="pb-20 sm:pb-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-2xl">
-            <picture>
-              <img
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-2xl h-72 sm:h-96">
+              <Image
+                fill
                 src="/images/pole04/apercu-applications.jpg"
                 alt="Aperçu de nos Applications et architecture cloud"
-                className="h-72 w-full object-cover opacity-80 sm:h-96"
+                className="object-cover opacity-80"
               />
-            </picture>
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#070a14] via-transparent to-[#070a14]/70"
@@ -666,13 +663,13 @@ export default function Pole4Content() {
             </div>
 
             <div className="absolute right-6 bottom-6 sm:right-8 sm:bottom-8">
-              <a
+<Link 
                 href="#devis-projet"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-5 py-2.5 text-xs font-extrabold text-[#070a14] shadow-lg transition hover:bg-[#ff9b50]"
               >
                 <span>▶</span>
                 <span>Démo Système en Direct</span>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -892,7 +889,7 @@ export default function Pole4Content() {
               </div>
 
               <div className="pt-2">
-                <a
+  <Link 
                   href="#devis-projet"
                   className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#070a14] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
                 >
@@ -900,7 +897,7 @@ export default function Pole4Content() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
                     »
                   </span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -963,13 +960,13 @@ export default function Pole4Content() {
               </div>
 
               <div className="mt-8">
-                <a
+  <Link 
                   href="#devis-projet"
                   className="inline-flex items-center gap-2 rounded-full bg-[#070a14] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#131a33]"
                 >
                   <span>Démarrer Maintenant</span>
                   <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -1155,14 +1152,13 @@ export default function Pole4Content() {
             </div>
 
             <div className="space-y-6 lg:col-span-6">
-              <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#070a14] p-2.5 shadow-2xl">
-                <picture>
-                  <img
-                    src="/images/pole04/devis-illustration.jpg"
-                    alt="Architecture logicielle sur-mesure Te-Sea"
-                    className="h-72 w-full rounded-2xl object-cover sm:h-96"
-                  />
-                </picture>
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070a14] p-2.5 shadow-2xl h-72 sm:h-96">
+                <Image
+                  fill
+                  src="/images/pole04/devis-illustration.jpg"
+                  alt="Architecture logicielle sur-mesure Te-Sea"
+                  className="rounded-2xl object-cover"
+                />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -1181,18 +1177,18 @@ export default function Pole4Content() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                  <a
+    <Link 
                     href="/sourcing"
                     className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
                   >
                     Pôle 02 — Talents
-                  </a>
-                  <a
+                  </Link>
+    <Link 
                     href="/studio"
                     className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
                   >
                     Pôle 03 — Incubation
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

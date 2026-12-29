@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { onglets } from "../data/onglets";
 
 export default function BurgerMenuNavigation({
@@ -42,16 +44,16 @@ export default function BurgerMenuNavigation({
                 <ul className="grid gap-2 pb-3">
                   {onglet.children.map((item) => (
                     <li key={item.id}>
-                      <a
+                      <Link
                         href={item.href}
                         onClick={onClose}
                         className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/3 p-2"
                       >
-                        <img
+                        <Image
                           src={item.image}
                           alt=""
-                          width="80"
-                          height="48"
+                          width={80}
+                          height={48}
                           className="h-12 w-20 shrink-0 rounded-md object-cover"
                         />
                         <span className="min-w-0">
@@ -62,21 +64,21 @@ export default function BurgerMenuNavigation({
                             {item.description}
                           </span>
                         </span>
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
               )}
             </>
           ) : (
-            <a
+            <Link
               href={onglet.href}
               onClick={onClose}
               className="flex items-center gap-2 py-3 text-sm font-medium text-white"
             >
               <onglet.icon aria-hidden="true" className="h-5 w-5 shrink-0" />
               {onglet.label}
-            </a>
+            </Link>
           )}
         </li>
       ))}

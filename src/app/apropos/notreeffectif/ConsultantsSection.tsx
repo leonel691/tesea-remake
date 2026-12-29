@@ -1,114 +1,111 @@
 "use client";
 
 import Link from "next/link";
-import {
-  ExternalLink,
-  Mail,
-  User as UserIcon,
-} from "lucide-react";
+import { ArrowUpRight, Mail, User as UserIcon } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
+import Image from "next/image";
 
 const teamMembers = [
   {
-    slug: "alex-diallo",
-    name: "Alex Diallo",
-    role: "Tech Lead",
-    image: "/images/team/alex.jpg",
+    slug: "aboubakar-nkouandou",
+    name: "Aboubakar NKOUANDOU",
+    role: "Tech Lead / Lead Developer",
+    image: "/public/images/equipes/anoubakar-nkouandou.webp",
     socials: {
       linkedin: "https://linkedin.com/in/alexdiallo",
       github: "https://github.com/alexdiallo",
-      mail: "mailto:alex@te-sea.sn",
+      mail: "mailto:aboubakar-nkouandou@te-sea.com",
     },
     isTechLead: true,
   },
   {
-    slug: "samba-ndiaye",
-    name: "Samba Ndiaye",
-    role: "Développeur Fullstack",
-    image: "/images/team/samba.jpg",
+    slug: "yan-gongang",
+    name: "YAN GONGANG",
+    role: "Fullstack Developer",
+    image: "/images/yan-gongang.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/sambandiaye",
-      github: "https://github.com/sambandiaye",
-      mail: "mailto:samba@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:yan-gongang@te-sea.com",
     },
   },
   {
-    slug: "marie-kone",
-    name: "Marie Kone",
-    role: "Lead Frontend",
-    image: "/images/team/marie.jpg",
+    slug: "harlette-denebeye",
+    name: "Harlette DENEBEYE",
+    role: "AI Specialist & Data Scientist",
+    image: "/images/harlette-denebeye.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/mariekone",
-      github: "https://github.com/mariekone",
-      mail: "mailto:marie@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:harlette-denebeye@te-sea.com",
     },
   },
   {
-    slug: "ibrahima-toure",
-    name: "Ibrahima Touré",
-    role: "Développeur Backend",
-    image: "/images/team/ibrahima.jpg",
+    slug: "pafing-djine",
+    name: "Pafing DJINE",
+    role: "Senior Fullstack Developer",
+    image: "/images/pafing-djine.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/ibrahimatoure",
-      github: "https://github.com/ibrahimatoure",
-      mail: "mailto:ibrahima@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:pafing-djine@te-sea.com",
     },
   },
   {
-    slug: "fatou-diop",
-    name: "Fatou Diop",
-    role: "Designer UX/UI",
-    image: "/images/team/fatou.jpg",
+    slug: "vianney-kengne",
+    name: "Vianney KENGNE",
+    role: "Frontend Engineer",
+    image: "/images/vianney-kengne.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/fatoudiop",
-      github: "https://github.com/fatoudiop",
-      mail: "mailto:fatou@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:vianney-kengne@te-sea.com",
     },
   },
   {
-    slug: "cheikh-ba",
-    name: "Cheikh Ba",
-    role: "DevOps Engineer",
-    image: "/images/team/cheikh.jpg",
+    slug: "ruxel-djeutchou",
+    name: "Ruxel DJEUTCHOU",
+    role: "Fullstack Developer",
+    image: "/images/ruxel-djeutchou.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/cheikhba",
-      github: "https://github.com/cheikhba",
-      mail: "mailto:cheikh@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:ruxel-djeutchou@te-sea.com",
     },
   },
   {
-    slug: "ame-diallo",
-    name: "Aïme Diallo",
-    role: "Ingénieur Mobile",
-    image: "/images/team/aime.jpg",
+    slug: "rachelle-momo",
+    name: "Rachelle MOMO",
+    role: "Brand Designer",
+    image: "/images/rachelle-momo.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/aimediallo",
-      github: "https://github.com/aimediallo",
-      mail: "mailto:aime@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:rachelle-momo@te-sea.com",
     },
   },
   {
-    slug: "papa-sow",
-    name: "Papa Sow",
-    role: "Data Engineer",
-    image: "/images/team/papa.jpg",
+    slug: "ravel-nghomsi",
+    name: "Ravel NGHOMSI",
+    role: "DevOps & Cloud Engineer",
+    image: "/images/ravel-nghomsi.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/papasow",
-      github: "https://github.com/papasow",
-      mail: "mailto:papa@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:ravel-nghomsi@te-sea.com",
     },
   },
-  {
-    slug: "ndeye-fall",
-    name: "Ndeye Fall",
-    role: "QA & Testeuse",
-    image: "/images/team/ndeye.jpg",
+    {
+    slug: "roslyne-chella",
+    name: "Roslyne CHELLA",
+    role: "Mobile App Developer",
+    image: "/images/roslyne-chella.jpg",
     socials: {
-      linkedin: "https://linkedin.com/in/ndeyefall",
-      github: "https://github.com/ndeyefall",
-      mail: "mailto:ndeye@te-sea.sn",
+      linkedin: "https://linkedin.com",
+      github: "https://github.com",
+      mail: "mailto:roslyne-chella@te-sea.com",
     },
-  },
+  }
 ];
 
 const SocialLink = ({
@@ -122,7 +119,7 @@ const SocialLink = ({
   icon: React.ElementType;
   external?: boolean;
 }) => (
-  <a
+  <Link
     href={href}
     target={external ? "_blank" : undefined}
     rel={external ? "noopener noreferrer" : undefined}
@@ -130,7 +127,7 @@ const SocialLink = ({
     aria-label={label}
   >
     <Icon className="h-4 w-4" aria-hidden="true" />
-  </a>
+  </Link>
 );
 
 export const ConsultantsSection = () => {
@@ -141,12 +138,12 @@ export const ConsultantsSection = () => {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-gray-300 shadow-sm">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/4 px-4 py-1.5 text-xs font-medium text-gray-300 shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#8AE856]" />
             <span>Découvrez notre équipe</span>
           </div>
@@ -160,8 +157,8 @@ export const ConsultantsSection = () => {
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
-            Notre équipe réunit les meilleurs profils tech pour accompagner
-            vos projets de A à Z.
+            Notre équipe réunit les meilleurs profils tech pour accompagner vos
+            projets de A à Z.
           </p>
         </div>
 
@@ -176,19 +173,20 @@ export const ConsultantsSection = () => {
                 className={`relative flex flex-col h-full rounded-3xl border p-1 shadow-xl transition duration-300 ${
                   member.isTechLead
                     ? "border-[#8AE856] bg-[#070a14]/60"
-                    : "border-white/10 bg-white/[0.02]"
+                    : "border-white/10 bg-white/2"
                 } group-hover:${
                   member.isTechLead
                     ? "border-[#8AE856]/60 bg-[#070a14]/80"
-                    : "border-[#F28837]/50 bg-white/[0.05]"
+                    : "border-[#F28837]/50 bg-white/5"
                 }`}
               >
                 <div className="relative h-60 overflow-hidden rounded-3xl">
                   {member.image ? (
-                    <img
+                    <Image
+                      fill
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
                     <div className="h-full w-full flex items-center justify-center rounded-3xl bg-[#101C2C]">
@@ -197,18 +195,17 @@ export const ConsultantsSection = () => {
                   )}
                   <div
                     className={`absolute inset-0 ${
-                      member.isTechLead
-                        ? "bg-[#8AE856]/20"
-                        : "bg-black/30"
-                    }`} />
+                      member.isTechLead ? "bg-[#8AE856]/20" : "bg-black/30"
+                    }`}
+                  />
                   {/* Flèche de redirection bio (top-right) */}
-                  <a
+                  <Link
                     href={`/equipe/${member.slug}`}
                     className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] shadow-lg transition-colors hover:bg-[#ff9b50] opacity-0 group-hover:opacity-100"
                     aria-label={`Voir la bio de ${member.name}`}
                   >
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
                 </div>
 
                 <div className="flex-1 flex flex-col items-center justify-between p-6 pt-4">
@@ -223,7 +220,7 @@ export const ConsultantsSection = () => {
                 </div>
 
                 {/* Icônes sociales au survol (bas de carte) */}
-                <div className="absolute inset-x-0 bottom-22 rounded-3xl p-3 bg-gradient-to-t from-[#070a14] via-[#070a14]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center gap-3">
+                <div className="absolute inset-x-0 bottom-24 rounded-3xl p-3 bg-linear-to-t from-[#070a14] via-[#070a14]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center gap-3">
                   <SocialLink
                     href={member.socials.linkedin}
                     label="LinkedIn"

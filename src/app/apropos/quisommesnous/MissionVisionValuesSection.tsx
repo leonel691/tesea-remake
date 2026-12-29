@@ -117,7 +117,7 @@ export const MissionVisionValuesSection = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-[#8AE856]/20 bg-white/[0.03] p-2 shadow-2xl">
+            <div className="overflow-hidden rounded-3xl border border-[#8AE856]/20 bg-white/3 p-2 shadow-2xl">
               <Image
                 src="/images/mission-infrastructure.jpg"
                 alt="Infrastructure technique et industrielle Te-Sea"

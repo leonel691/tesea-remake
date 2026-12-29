@@ -79,7 +79,7 @@ export const WhyChooseAndCtaSection = () => {
   return (
     <div className="w-full bg-[#070a14] text-white">
       <section aria-labelledby="why-choose-title" className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -117,7 +117,7 @@ export const WhyChooseAndCtaSection = () => {
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-[#F28837]/30 bg-gradient-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] px-6 py-5 text-center shadow-lg">
+          <div className="mt-12 rounded-2xl border border-[#F28837]/30 bg-linear-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] px-6 py-5 text-center shadow-lg">
             <p className="mx-auto max-w-3xl text-xs font-semibold leading-relaxed text-gray-200 sm:text-sm">
               <span className="text-[#F28837]">En résumé :</span> Te-Sea associe
               puissance d&apos;ingénierie, vision stratégique et souveraineté
@@ -146,7 +146,7 @@ export const WhyChooseAndCtaSection = () => {
             <button type="button" onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))} className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50] sm:text-sm">
               DÉMARRER UN PROJET
             </button>
-            <Link href="/apropos/notreeffectif" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837] sm:text-sm">
+            <Link href="/apropos/notreeffectif" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837] sm:text-sm">
               Découvrir l&apos;équipe
             </Link>
           </div>

@@ -3,6 +3,8 @@ import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import { articles } from "../../data/articles";
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const categoryLabels = [
   "Tous",
@@ -178,12 +180,13 @@ export default function ActualitesPage() {
 
         {featuredArticle && (
           <article className="mb-14 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#8AE856]/40 sm:p-7 lg:grid-cols-12 lg:gap-10">
-            <div className="overflow-hidden rounded-2xl border border-white/10 lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 lg:col-span-6">
               <picture>
-                <img
+                <Image
+                  fill
                   src={featuredArticle.image}
                   alt={featuredArticle.title}
-                  className="h-64 w-full object-cover transition duration-300 hover:scale-105 sm:h-80"
+                  className="object-cover transition duration-300 hover:scale-105"
                 />
               </picture>
             </div>
@@ -197,12 +200,12 @@ export default function ActualitesPage() {
               </div>
 
               <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-snug">
-                <a
+                <Link
                   href={`/blog/${featuredArticle.slug}`}
                   className="transition hover:text-[#F28837]"
                 >
                   {featuredArticle.title}
-                </a>
+                </Link>
               </h2>
 
               <p className="text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -219,13 +222,13 @@ export default function ActualitesPage() {
                   </span>
                 </div>
 
-                <a
+                <Link
                   href={`/blog/${featuredArticle.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F28837] transition hover:text-[#8AE856]"
                 >
                   Lire l’article
                   <span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </div>
             </div>
           </article>
@@ -265,12 +268,13 @@ export default function ActualitesPage() {
                   className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-[#8AE856]/40"
                 >
                   <div>
-                    <div className="overflow-hidden rounded-2xl border border-white/10">
+                    <div className="relative overflow-hidden rounded-2xl border border-white/10">
                       <picture>
-                        <img
+                        <Image
+                          fill
                           src={article.image}
                           alt={article.title}
-                          className="h-48 w-full object-cover transition duration-300 group-hover:scale-105"
+                          className="object-cover transition duration-300 group-hover:scale-105"
                         />
                       </picture>
                     </div>
@@ -281,12 +285,12 @@ export default function ActualitesPage() {
                     </div>
 
                     <h3 className="mt-2 text-lg font-semibold leading-snug text-white">
-                      <a
+                      <Link
                         href={`/blog/${article.slug}`}
                         className="transition group-hover:text-[#F28837]"
                       >
                         {article.title}
-                      </a>
+                      </Link>
                     </h3>
 
                     <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-gray-400">
@@ -296,13 +300,13 @@ export default function ActualitesPage() {
 
                   <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
                     <span className="text-gray-400">{article.author}</span>
-                    <a
+                    <Link
                       href={`/blog/${article.slug}`}
                       className="inline-flex items-center gap-1 font-semibold text-[#F28837] transition hover:text-[#8AE856]"
                     >
                       Lire
                       <span aria-hidden="true">→</span>
-                    </a>
+                    </Link>
                   </div>
                 </article>
               ))}

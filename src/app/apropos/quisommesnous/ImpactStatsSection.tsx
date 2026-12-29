@@ -23,7 +23,7 @@ export const ImpactStatsSection = () => {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
           <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
             <div>
-              <div className="flex h-44 flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] px-5">
+              <div className="flex h-44 flex-col justify-center rounded-2xl border border-white/10 bg-white/3 px-5">
                 <div className="flex h-9 w-full overflow-hidden rounded-full bg-white/10 text-xs font-bold">
                   <div className="flex w-[87%] items-center justify-center bg-[#1e293b] text-white">
                     87%
@@ -57,7 +57,7 @@ export const ImpactStatsSection = () => {
 
           <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
             <div>
-              <div className="relative flex h-44 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="relative flex h-44 items-center justify-center rounded-2xl border border-white/10 bg-white/3">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 120"
@@ -110,7 +110,7 @@ export const ImpactStatsSection = () => {
 
           <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
             <div>
-              <div className="flex h-44 flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03]">
+              <div className="flex h-44 flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/3">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 72"

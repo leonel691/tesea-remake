@@ -348,14 +348,14 @@ export default function ContactPage() {
           <p className="mt-3 text-sm text-gray-300 sm:text-base">
             Université de Yaoundé I, Yaoundé, Cameroun
           </p>
-          <a
+          <Link
             href="https://www.google.com/maps?q=3.85876,11.50048"
             target="_blank"
             rel="noreferrer"
             className="mt-3 inline-flex text-sm font-semibold text-[#8AE856] underline underline-offset-4 transition-colors hover:text-white"
           >
             Ouvrir dans Google Maps
-          </a>
+          </Link>
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-[#101C2C] sm:aspect-video">
           <iframe
@@ -386,7 +386,7 @@ export default function ContactPage() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a
+          <Link
             href="mailto:support@papo.com"
             className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[#F28837]/50 hover:bg-white/5"
           >
@@ -402,9 +402,9 @@ export default function ContactPage() {
                 support@papo.com
               </span>
             </span>
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="mailto:contact@papo.com"
             className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[#F28837]/50 hover:bg-white/5"
           >
@@ -420,9 +420,9 @@ export default function ContactPage() {
                 contact@papo.com
               </span>
             </span>
-          </a>
+          </Link>
 
-          <a
+          <Link
             href="https://wa.me/237691161721"
             target="_blank"
             rel="noreferrer"
@@ -440,7 +440,7 @@ export default function ContactPage() {
                 +237 691 161 721
               </span>
             </span>
-          </a>
+          </Link>
         </div>
       </section>
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import {
   BrainCircuit,
   ChartColumnIncreasing,
@@ -212,11 +214,12 @@ function ArrowIcon() {
 
 function ImageFrame({ alt }: { alt: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2">
-      <img
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2">
+      <Image
+        fill
         src="/announcement-visual.svg"
         alt={alt}
-        className="h-60 w-full rounded-xl object-contain p-6 sm:h-72"
+        className="rounded-xl object-contain"
       />
     </div>
   );
@@ -233,7 +236,7 @@ export default function Pole2Content() {
         aria-labelledby="sourcing-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
             Incubation &amp; Sourcing IT
@@ -248,9 +251,9 @@ export default function Pole2Content() {
             <button type="button" onClick={openTalentPanel} className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
               Demander des talents
             </button>
-            <a href="#reseau-talents" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">
+            <Link href="#reseau-talents" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">
               Explorer le réseau
-            </a>
+            </Link>
           </div>
           <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/10 bg-[#0b1021] px-5 py-4">
@@ -345,7 +348,7 @@ export default function Pole2Content() {
             </div>
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-3xl border border-[#F28837]/40 bg-gradient-to-br from-[#F28837]/25 via-[#131a33] to-[#070a14] p-6 text-white shadow-xl">
+              <div className="flex flex-col justify-between rounded-3xl border border-[#F28837]/40 bg-linear-to-br from-[#F28837]/25 via-[#131a33] to-[#070a14] p-6 text-white shadow-xl">
                 <div>
                   <h3 className="text-xl font-extrabold tracking-tight text-white">Notre force majeure ?</h3>
                   <p className="mt-2 text-xs font-medium text-gray-300">L&apos;accompagnement post-sourcing :</p>
@@ -390,9 +393,9 @@ export default function Pole2Content() {
                 ))}
               </ul>
               <div className="pt-2">
-                <a href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
                   <span>Rejoindre notre vivier</span><ArrowIcon />
-                </a>
+                </Link>
               </div>
             </div>
             <div className="lg:col-span-6">
@@ -499,12 +502,17 @@ export default function Pole2Content() {
                 <li className="flex items-start gap-3"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F28837]/20 text-xs font-bold text-[#F28837]">✓</span><span>Rejoignez un réseau de solidarité avec d&apos;autres DSI et professionnels de l&apos;IT.</span></li>
               </ul>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"><span>Te-Sea Collaboration</span><ArrowIcon /></a>
-                <a href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"><span>Être rappelé par un expert</span></a>
+                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"><span>Te-Sea Collaboration</span><ArrowIcon /></Link>
+                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"><span>Être rappelé par un expert</span></Link>
               </div>
             </div>
-            <div className="lg:col-span-5">
-              <img src="/announcement-visual.svg" alt="Illustration du partenariat avec l'incubateur Te-Sea" className="mx-auto h-56 w-full object-contain p-6 sm:h-64" />
+            <div className="relative lg:col-span-5">
+              <Image
+                fill
+                src="/announcement-visual.svg"
+                alt="Illustration du partenariat avec l'incubateur Te-Sea"
+                className="object-contain"
+              />
             </div>
           </div>
         </div>
@@ -547,7 +555,7 @@ export default function Pole2Content() {
                 <div key={faq.question} className="overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] transition hover:border-white/20">
                   <button type="button" aria-expanded={isOpen} aria-controls={answerId} onClick={() => setOpenFaqIndex(isOpen ? null : idx)} className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
                     <span className="text-sm font-bold text-white sm:text-base"><span className="mr-2 text-[#F28837]">Q.</span>{faq.question}</span>
-                    <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-sm font-bold text-[#F28837]">{isOpen ? "−" : "+"}</span>
+                    <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/4 text-sm font-bold text-[#F28837]">{isOpen ? "−" : "+"}</span>
                   </button>
                   {isOpen && <div id={answerId} className="border-t border-white/10 px-6 py-4 text-xs leading-relaxed text-gray-300 sm:text-sm">{faq.answer}</div>}
                 </div>
@@ -559,15 +567,15 @@ export default function Pole2Content() {
 
       <section aria-labelledby="cta-sourcing-title" className="border-t border-white/10 py-20 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl border border-[#F28837]/30 bg-gradient-to-br from-[#0b1021] via-[#131a33] to-[#070a14] px-6 py-14 text-center shadow-2xl sm:px-12 sm:py-16">
-            <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[36rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/15 blur-3xl" />
+          <div className="relative overflow-hidden rounded-3xl border border-[#F28837]/30 bg-linear-to-br from-[#0b1021] via-[#131a33] to-[#070a14] px-6 py-14 text-center shadow-2xl sm:px-12 sm:py-16">
+            <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/15 blur-3xl" />
             <div className="relative z-10 mx-auto max-w-2xl">
               <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">Recrutement &amp; Placement IT</span>
               <h2 id="cta-sourcing-title" className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">Prêt à recruter ou à développer vos talents ?</h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">Parlons de vos besoins. Notre équipe vous répond sous 24h avec une première analyse gratuite.</p>
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <button type="button" onClick={openTalentPanel} className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">Soumettre une demande</button>
-                <a href="/contact" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">Déposer une candidature</a>
+                <Link href="/contact" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">Déposer une candidature</Link>
               </div>
             </div>
           </div>

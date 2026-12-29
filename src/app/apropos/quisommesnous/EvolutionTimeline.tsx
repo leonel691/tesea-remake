@@ -65,7 +65,7 @@ export const EvolutionTimeline = () => {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-96 w-xl -translate-x-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -104,7 +104,7 @@ export const EvolutionTimeline = () => {
         <div className="relative mt-16">
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-5 w-px bg-gradient-to-b from-transparent via-white/20 to-transparent lg:left-1/2 lg:-translate-x-1/2"
+            className="absolute top-0 bottom-0 left-5 w-px bg-linear-to-b from-transparent via-white/20 to-transparent lg:left-1/2 lg:-translate-x-1/2"
           />
 
           <div className="space-y-8 lg:space-y-10">
@@ -130,7 +130,7 @@ export const EvolutionTimeline = () => {
                         : "lg:col-start-8 lg:pl-10"
                     }`}
                   >
-                    <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-xl transition hover:border-[#8AE856]/40 hover:bg-white/[0.05]">
+                    <article className="rounded-3xl border border-white/10 bg-white/3 p-6 shadow-xl transition hover:border-[#8AE856]/40 hover:bg-white/5">
                       <span className="inline-block rounded-full bg-[#8AE856] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#070a14]">
                         {item.year}
                       </span>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
@@ -100,13 +101,14 @@ export default function EquipeBioPage({ params }: { params: { slug: string } }) 
 
         <article className="rounded-3xl border border-white/10 bg-[#0b1021] p-8 sm:p-12 shadow-2xl">
           <div className="relative h-64 sm:h-80 overflow-hidden rounded-2xl mb-6">
-            {member.image ? (
-              <img
-                src={member.image}
-                alt={member.name}
-                className="h-full w-full object-cover"
-              />
-            ) : (
+              {member.image ? (
+                <Image
+                  fill
+                  src={member.image}
+                  alt={member.name}
+                  className="object-cover"
+                />
+              ) : (
               <div className="h-full w-full flex items-center justify-center rounded-2xl bg-[#101C2C]">
                 <span className="text-6xl">👤</span>
               </div>

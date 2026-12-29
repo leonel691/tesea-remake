@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import {
@@ -171,7 +172,7 @@ const academicObjectiveOptions = [
 ];
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#8AE856] focus:ring-1 focus:ring-[#8AE856]";
+  "mt-2 w-full rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#8AE856] focus:ring-1 focus:ring-[#8AE856]";
 const errorClass = "mt-1.5 text-xs text-red-400";
 
 function DropdownField({
@@ -285,14 +286,7 @@ export default function SearchHelpActions({
       ? actions.find((action) => action.label === initialAction) ?? null
       : null,
   );
-  useEffect(() => {
-    if (!initialAction) return;
-    const action =
-      actions.find((item) => item.label === initialAction) ?? null;
-    if (!action) return;
-    setSelectedAction(action);
-    setStep(1);
-  }, [initialAction]);
+
   const [step, setStep] = useState(1);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [internshipType, setInternshipType] = useState<InternshipType>("professional");
@@ -350,7 +344,7 @@ export default function SearchHelpActions({
   const [expertContactEmail, setExpertContactEmail] = useState("");
   const [expertContactPhone, setExpertContactPhone] = useState("");
   const [shareNotice, setShareNotice] = useState("");
-
+  
   const isInternship = selectedAction?.label === "Demander un stage";
   const isProject = selectedAction?.label === "Lancer un projet";
   const isTraining = selectedAction?.label === "Formation";
@@ -763,7 +757,7 @@ export default function SearchHelpActions({
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 top-5 z-[120] -translate-x-1/2 rounded-xl border border-white/10 bg-[#101c2c] px-4 py-3 text-center text-sm text-white shadow-xl"
+          className="fixed left-1/2 top-5 z-120 -translate-x-1/2 rounded-xl border border-white/10 bg-[#101c2c] px-4 py-3 text-center text-sm text-white shadow-xl"
         >
           {shareNotice}
         </div>
@@ -862,12 +856,12 @@ export default function SearchHelpActions({
                         onClick={() => setProjectSolution(title)}
                         className={`flex min-h-32 items-start gap-4 rounded-2xl border p-4 text-left transition ${
                           projectSolution === title
-                            ? "border-[#8AE856] bg-[#8AE856]/[0.06] ring-1 ring-[#8AE856]/60"
-                            : "border-white/10 bg-white/[0.02] hover:border-[#8AE856]/40"
+                            ? "border-[#8AE856] bg-[#8AE856]/6 ring-1 ring-[#8AE856]/60"
+                            : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
                         }`}
                       >
                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                          projectSolution === title ? "bg-[#8AE856]/15 text-[#8AE856]" : "bg-white/[0.06] text-gray-300"
+                          projectSolution === title ? "bg-[#8AE856]/15 text-[#8AE856]" : "bg-white/6 text-gray-300"
                         }`}>
                           <Icon className="h-5 w-5" />
                         </span>
@@ -900,8 +894,8 @@ export default function SearchHelpActions({
                           onClick={() => setProjectBudget(title)}
                           className={`rounded-xl border p-4 text-left transition ${
                             projectBudget === title
-                              ? "border-[#8AE856] bg-[#8AE856]/[0.06]"
-                              : "border-white/10 bg-white/[0.02] hover:border-[#8AE856]/40"
+                              ? "border-[#8AE856] bg-[#8AE856]/6"
+                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
                           }`}
                         >
                           <span className={`block text-sm font-semibold ${projectBudget === title ? "text-[#8AE856]" : "text-white"}`}>{title}</span>
@@ -923,8 +917,8 @@ export default function SearchHelpActions({
                           onClick={() => setProjectTimeline(title)}
                           className={`rounded-xl border p-4 text-left transition ${
                             projectTimeline === title
-                              ? "border-[#8AE856] bg-[#8AE856]/[0.06]"
-                              : "border-white/10 bg-white/[0.02] hover:border-[#8AE856]/40"
+                              ? "border-[#8AE856] bg-[#8AE856]/6"
+                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
                           }`}
                         >
                           <span className={`block text-sm font-semibold ${projectTimeline === title ? "text-[#8AE856]" : "text-white"}`}>{title}</span>
@@ -979,7 +973,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                         <input
                           value={projectContactPhone}
@@ -1007,8 +1001,8 @@ export default function SearchHelpActions({
                           onClick={() => setProjectPackageId(item.id)}
                           className={`rounded-2xl border p-4 text-left transition ${
                             projectPackageId === item.id
-                              ? "border-[#8AE856] bg-[#8AE856]/[0.06] ring-1 ring-[#8AE856]/40"
-                              : "border-white/10 bg-white/[0.02] hover:border-[#8AE856]/40"
+                              ? "border-[#8AE856] bg-[#8AE856]/6 ring-1 ring-[#8AE856]/40"
+                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
                           }`}
                         >
                           <span className={`block text-sm font-semibold ${projectPackageId === item.id ? "text-[#8AE856]" : "text-white"}`}>{item.title}</span>
@@ -1024,7 +1018,7 @@ export default function SearchHelpActions({
 
               {isProject && step === 4 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
                     <h3 className="text-sm font-semibold text-[#8AE856]">Récapitulatif du projet</h3>
                     <dl className="mt-3 space-y-2 text-sm">
                       <div className="flex justify-between gap-4"><dt className="text-gray-400">Solution</dt><dd className="text-right text-white">{projectSolution}</dd></div>
@@ -1035,7 +1029,7 @@ export default function SearchHelpActions({
                     </dl>
                   </div>
 
-                  <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                  <div className="mt-4 rounded-2xl border border-white/10 bg-white/25 p-5">
                     <p className="text-xs text-gray-400">Frais de dossier / pack</p>
                     <p className="mt-1 text-sm font-medium text-white">{selectedProjectPackage.paymentTitle}</p>
                     <p className="mt-2 text-2xl font-bold text-white">{selectedProjectPackage.price} <span className="text-sm text-gray-400">XAF</span></p>
@@ -1062,7 +1056,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                       <input
                         value={paymentPhone}
@@ -1081,12 +1075,12 @@ export default function SearchHelpActions({
                   </label>
 
                   {paymentError && (
-                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-sm text-red-300">
+                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/6 px-4 py-3 text-sm text-red-300">
                       {paymentError}
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4">
+                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro +237 {paymentPhone}.
@@ -1095,7 +1089,7 @@ export default function SearchHelpActions({
                         <button type="button" onClick={confirmProjectPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
                           Confirmer le paiement
                         </button>
-                        <button type="button" onClick={refuseProjectPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/[0.06]">
+                        <button type="button" onClick={refuseProjectPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
                           Paiement refusé ou annulé
                         </button>
                       </div>
@@ -1141,7 +1135,7 @@ export default function SearchHelpActions({
                     Votre demande de développement a été enregistrée. La confirmation et les prochaines étapes seront envoyées à{" "}
                     <span className="text-white">{projectContactEmail}</span>.
                   </p>
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-sm">
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence du projet</p>
                     <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
                   </div>
@@ -1179,8 +1173,8 @@ export default function SearchHelpActions({
                           onClick={() => setTrainingDuration(label)}
                           className={`rounded-xl border p-4 text-left transition ${
                             trainingDuration === label
-                              ? "border-[#8AE856] bg-[#8AE856]/[0.06]"
-                              : "border-white/10 bg-white/[0.02] hover:border-[#8AE856]/40"
+                              ? "border-[#8AE856] bg-[#8AE856]/6"
+                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
                           }`}
                         >
                           <span className={`block text-sm font-semibold ${trainingDuration === label ? "text-[#8AE856]" : "text-white"}`}>{label}</span>
@@ -1244,7 +1238,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                         <input
                           value={trainingContactPhone}
@@ -1266,7 +1260,7 @@ export default function SearchHelpActions({
 
               {isTraining && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Formation</p>
                     <p className="mt-1 font-semibold text-white">{trainingProgram} ({trainingDuration})</p>
                     <p className="mt-4 text-xs text-gray-400">Frais d&apos;inscription au programme choisi (tarif administrable)</p>
@@ -1293,7 +1287,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input
                         value={paymentPhone}
@@ -1312,12 +1306,12 @@ export default function SearchHelpActions({
                   </label>
 
                   {paymentError && (
-                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-sm text-red-300">
+                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/6 px-4 py-3 text-sm text-red-300">
                       {paymentError}
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4">
+                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro {paymentPhone}.
@@ -1326,7 +1320,7 @@ export default function SearchHelpActions({
                         <button type="button" onClick={confirmTrainingPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
                           Confirmer le paiement
                         </button>
-                        <button type="button" onClick={refuseTrainingPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/[0.06]">
+                        <button type="button" onClick={refuseTrainingPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
                           Paiement refusé ou annulé
                         </button>
                       </div>
@@ -1369,7 +1363,7 @@ export default function SearchHelpActions({
                     Votre inscription à la formation est enregistrée. La confirmation et les prochaines étapes seront envoyées à{" "}
                     <span className="text-white">{trainingContactEmail}</span>.
                   </p>
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-sm">
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence d&apos;inscription</p>
                     <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
                   </div>
@@ -1445,7 +1439,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                         <input
                           value={talentContactPhone}
@@ -1467,7 +1461,7 @@ export default function SearchHelpActions({
 
               {isTalent && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Recherche &amp; Sourcing de Talent</p>
                     <p className="mt-2 text-sm text-gray-300">{talentRole}</p>
                     <p className="mt-4 text-xs text-gray-400">Frais de recherche et mise en relation (tarif administrable)</p>
@@ -1494,7 +1488,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                       <input
                         value={paymentPhone}
@@ -1513,12 +1507,12 @@ export default function SearchHelpActions({
                   </label>
 
                   {paymentError && (
-                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-4 py-3 text-sm text-red-300">
+                    <p role="alert" className="mt-3 rounded-xl border border-red-400/20 bg-red-400/6 px-4 py-3 text-sm text-red-300">
                       {paymentError}
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4">
+                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro +237 {paymentPhone}.
@@ -1527,7 +1521,7 @@ export default function SearchHelpActions({
                         <button type="button" onClick={confirmTalentPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
                           Confirmer le paiement
                         </button>
-                        <button type="button" onClick={refuseTalentPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/[0.06]">
+                        <button type="button" onClick={refuseTalentPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
                           Paiement refusé ou annulé
                         </button>
                       </div>
@@ -1570,7 +1564,7 @@ export default function SearchHelpActions({
                     Votre demande de recherche de talent est enregistrée. La confirmation et les prochaines étapes seront envoyées à{" "}
                     <span className="text-white">{talentContactEmail}</span>.
                   </p>
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-sm">
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence de recherche</p>
                     <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
                   </div>
@@ -1650,7 +1644,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                         <input
                           value={expertContactPhone}
@@ -1672,7 +1666,7 @@ export default function SearchHelpActions({
 
               {isExpert && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/[0.04] p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Consultation Expert</p>
                     <p className="mt-4 text-xs text-gray-400">Frais de consultation (tarif officiel administrable)</p>
                     <p className="mt-1 text-2xl font-bold text-white">Gratuit <span className="text-sm text-gray-400">(0 XAF)</span></p>
@@ -1842,7 +1836,7 @@ export default function SearchHelpActions({
                     <DropdownField id="duration" label="Durée souhaitée" value={duration} onChange={setDuration} isOpen={openDropdown === "duration"} onToggle={toggleDropdown} placeholder="Choisir une durée..." options={["1 mois", "2 mois", "3 mois", "6 mois"]} />
                   </div>
                   <label className="block text-sm text-gray-300">Date de début / Disponibilité *
-                    <input type="date" value={startDate} min={new Date().toISOString().split("T")[0]} onChange={(event) => setStartDate(event.target.value)} className={`${inputClass} [color-scheme:dark]`} />
+                    <input type="date" value={startDate} min={new Date().toISOString().split("T")[0]} onChange={(event) => setStartDate(event.target.value)} className={`${inputClass} scheme-dark`} />
                     {errors.startDate && <p className={errorClass}>{errors.startDate}</p>}
                   </label>
                   <label className="block text-sm text-gray-300">Lieu de résidence actuel *
@@ -1871,7 +1865,7 @@ export default function SearchHelpActions({
                     {errors.email && <p className={errorClass}>{errors.email}</p>}
                   </label>
                   <label className="block text-sm text-gray-300">Téléphone *
-                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input value={phone} onChange={(event) => setPhone(event.target.value)} type="tel" inputMode="tel" placeholder="6XX XXX XXX" className="w-full bg-transparent px-3 py-3 text-sm outline-none" />
                     </div>
@@ -1882,7 +1876,7 @@ export default function SearchHelpActions({
                     {errors.gender && <p className={errorClass}>{errors.gender}</p>}
                   </div>
                   <label className="block text-sm text-gray-300 sm:col-span-2">Photo d’identité ou photo de profil (optionnel)
-                    <span className="mt-2 flex h-[50px] items-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/[0.02] px-3 text-xs text-gray-400">
+                    <span className="mt-2 flex h-12.5 items-center gap-3 rounded-xl border border-dashed border-white/15 bg-white/2 px-3 text-xs text-gray-400">
                       <Upload className="h-4 w-4 shrink-0" />
                       <span className="truncate">{photoName || "Aucun fichier choisi"}</span>
                       <input type="file" accept="image/*" onChange={(event: ChangeEvent<HTMLInputElement>) => setPhotoName(event.target.files?.[0]?.name ?? "")} className="absolute h-px w-px opacity-0" />
@@ -1894,7 +1888,7 @@ export default function SearchHelpActions({
 
               {isInternship && step === 5 && (
                 <div className="mt-5">
-                  <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.025] px-5 text-sm">
+                  <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/25 px-5 text-sm">
                     {[
                       ["Formule choisie", internshipTypes.find((item) => item.id === internshipType)?.title],
                       ["Frais de dossier", `${applicationFee} XAF`],
@@ -1938,7 +1932,7 @@ export default function SearchHelpActions({
 
               {isInternship && step === 6 && (
                 <div className="mt-5">
-                  <div className="rounded-2xl border border-white/10 bg-white/[0.025] p-5">
+                  <div className="rounded-2xl border border-white/10 bg-white/25 p-5">
                     <p className="text-xs text-gray-400">Frais de dossier {internshipType === "academic" ? "Stage Académique" : "Stage Professionnel"}</p>
                     <p className="mt-2 text-2xl font-bold text-white">{applicationFee} <span className="text-sm text-gray-400">XAF</span></p>
                   </div>
@@ -1951,7 +1945,7 @@ export default function SearchHelpActions({
                     </div>
                   </fieldset>
                   <label className="mt-5 block text-sm text-gray-300">Numéro de téléphone de paiement *
-                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/[0.04] focus-within:border-[#8AE856]">
+                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input value={paymentPhone} onChange={(event) => { setPaymentPhone(event.target.value); setPaymentError(""); }} type="tel" inputMode="tel" placeholder="6XX XXX XXX" className="w-full bg-transparent px-3 py-3 text-sm outline-none" />
                     </div>
@@ -1992,7 +1986,7 @@ export default function SearchHelpActions({
                   <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-400">
                     Votre candidature pour le stage professionnel a été enregistrée. La confirmation et les prochaines étapes seront envoyées à <span className="text-white">{email}</span>.
                   </p>
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.025] p-4 text-sm">
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence de dossier</p>
                     <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
                   </div>
@@ -2023,7 +2017,7 @@ export default function SearchHelpActions({
               {!isInternship && !isProject && !isTraining && !isTalent && !isExpert && step === 3 && (
                 <div className="mt-6 text-sm">
                   <p className="rounded-2xl border border-white/10 bg-white/5 p-4 text-gray-300"><span className="font-semibold text-[#F28837]">{selectedAction.label}</span><br /><br />{request}<br /><br />{name} · {email}</p>
-                  <a href={`mailto:contact@te-sea.com?subject=${encodeURIComponent(selectedAction.label)}&body=${encodeURIComponent(`${request}\n\nNom : ${name}\nE-mail : ${email}`)}`} onClick={closeModal} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 font-semibold text-[#070a14]"><Check className="h-4 w-4" /> Envoyer par e-mail</a>
+                  <Link href={`mailto:contact@te-sea.com?subject=${encodeURIComponent(selectedAction.label)}&body=${encodeURIComponent(`${request}\n\nNom : ${name}\nE-mail : ${email}`)}`} onClick={closeModal} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 font-semibold text-[#070a14]"><Check className="h-4 w-4" /> Envoyer par e-mail</Link>
                 </div>
               )}
             </div>

@@ -80,7 +80,7 @@ export const PartnersAndLeadershipSection = () => {
   return (
     <div className="w-full bg-[#070a14] text-white">
       <section id="ecosystem" aria-labelledby="partners-section-title" className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -101,13 +101,13 @@ export const PartnersAndLeadershipSection = () => {
 
           <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {partners.map((partner) => (
-              <article key={partner.name} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl transition hover:border-[#F28837]/40 hover:bg-white/[0.04]">
+              <article key={partner.name} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl transition hover:border-[#F28837]/40 hover:bg-white/4">
                 <div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">
                       {partner.icon}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-gray-300">
+                    <span className="rounded-full border border-white/10 bg-white/3 px-3 py-1 text-[11px] font-medium text-gray-300">
                       {partner.category}
                     </span>
                   </div>
@@ -118,21 +118,21 @@ export const PartnersAndLeadershipSection = () => {
 
                 {partner.websiteUrl && (
                   <div className="mt-5 pt-2">
-                    <a href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F28837] transition hover:text-[#ff9b50]">
+                    <Link href={partner.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F28837] transition hover:text-[#ff9b50]">
                       <span>Visiter le site</span>
                       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-3.5 w-3.5">
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                         <polyline points="15 3 21 3 21 9" />
                         <line x1="10" y1="14" x2="21" y2="3" />
                       </svg>
-                    </a>
+                    </Link>
                   </div>
                 )}
               </article>
             ))}
           </div>
 
-          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-gradient-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] p-7 shadow-2xl sm:p-10 lg:flex-row lg:items-center">
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-linear-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] p-7 shadow-2xl sm:p-10 lg:flex-row lg:items-center">
             <div className="max-w-xl space-y-2.5">
               <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
@@ -174,7 +174,7 @@ export const PartnersAndLeadershipSection = () => {
             <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="flex flex-col items-center text-center lg:col-span-4">
                 <div className="relative">
-                  <div className="h-32 w-32 overflow-hidden rounded-full border-2 border-[#F28837] bg-white/[0.04] p-1 shadow-lg sm:h-36 sm:w-36">
+                  <div className="h-32 w-32 overflow-hidden rounded-full border-2 border-[#F28837] bg-white/4 p-1 shadow-lg sm:h-36 sm:w-36">
                     <Image
                       src="/images/team/nkouandou-aboubakar.jpg"
                       alt="NKouandou Aboubakar - CEO & Fondateur de Te-Sea"
@@ -215,7 +215,7 @@ export const PartnersAndLeadershipSection = () => {
                   référence alliant ingénierie logicielle d&apos;élite,
                   formation tech et accompagnement opérationnel des startups.
                 </p>
-                <blockquote className="mt-4 rounded-r-2xl border-l-4 border-[#F28837] bg-white/[0.03] py-3.5 pr-4 pl-5 text-xs font-semibold leading-relaxed text-white italic sm:text-sm">
+                <blockquote className="mt-4 rounded-r-2xl border-l-4 border-[#F28837] bg-white/3 py-3.5 pr-4 pl-5 text-xs font-semibold leading-relaxed text-white italic sm:text-sm">
                   « Nous ne nous contentons pas de coder. Nous concevons des
                   écosystèmes complets qui génèrent une valeur durable et
                   redonnent aux entreprises le contrôle de leur souveraineté

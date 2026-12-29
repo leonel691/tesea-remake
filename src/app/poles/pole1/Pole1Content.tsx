@@ -1,5 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+
 const teseaPillars = [
   {
     badge: "TECHNOLOGIE & DATA (T)",
@@ -263,7 +266,7 @@ export default function Pole1Content() {
         aria-labelledby="innovation-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
       >
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 id="innovation-hero-title" className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
             Innovation et solution informatique
@@ -274,16 +277,16 @@ export default function Pole1Content() {
             et en opportunités concrètes pour nos clients.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="#sourcing-pole-title" className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+            <Link href="#sourcing-pole-title" className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
               Découvrir le pôle
-            </a>
-            <button type="button" onClick={openProjectPanel} className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">
+            </Link>
+            <button type="button" onClick={openProjectPanel} className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">
               Soumettre un projet
             </button>
           </div>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-gray-300">
             {["Analytics Data-Driven", "APIs High Performance", "Business Intelligence 360°"].map((item) => (
-              <span key={item} className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1">
+              <span key={item} className="rounded-full border border-white/10 bg-white/4 px-3.5 py-1">
                 ✓ {item}
               </span>
             ))}
@@ -336,7 +339,7 @@ export default function Pole1Content() {
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-[#8AE856]/40 bg-gradient-to-br from-[#102018] via-[#162819] to-[#0b1021] p-7 shadow-2xl sm:p-10">
+          <div className="mt-12 rounded-3xl border border-[#8AE856]/40 bg-linear-to-br from-[#102018] via-[#162819] to-[#0b1021] p-7 shadow-2xl sm:p-10">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#8AE856] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#8AE856]" />
@@ -444,7 +447,7 @@ export default function Pole1Content() {
               ))}
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-3xl border border-[#F28837]/40 bg-gradient-to-br from-[#F28837]/25 via-[#131a33] to-[#0b1021] p-6 text-white shadow-xl">
+              <div className="flex flex-col justify-between rounded-3xl border border-[#F28837]/40 bg-linear-to-br from-[#F28837]/25 via-[#131a33] to-[#0b1021] p-6 text-white shadow-xl">
                 <div>
                   <h3 className="text-xl font-extrabold tracking-tight text-white">Notre force majeure ?</h3>
                   <p className="mt-2 text-xs font-medium text-gray-300">L&apos;accompagnement post-sourcing :</p>
@@ -487,7 +490,7 @@ export default function Pole1Content() {
               </article>
             ))}
           </div>
-          <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#070a14] via-[#121933] to-[#070a14] p-7 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-linear-to-br from-[#070a14] via-[#121933] to-[#070a14] p-7 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-7">
               <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-tight">
                 Devenez partenaire à part entière de l&apos;incubateur Te-Sea :
@@ -503,14 +506,19 @@ export default function Pole1Content() {
                 </li>
               </ul>
               <div className="pt-2">
-                <a href="/contact" className="inline-flex items-center gap-2.5 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+                <Link href="/contact" className="inline-flex items-center gap-2.5 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
                   <span>Te-Sea Collaboration</span><span aria-hidden="true">→</span>
-                </a>
+                </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2 shadow-xl">
-                <img src="/announcement-visual.svg" alt="Illustration d'innovation Te-Sea" className="h-60 w-full rounded-xl object-contain p-6 sm:h-72" />
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2 shadow-xl">
+                <Image
+                  fill
+                  src="/announcement-visual.svg"
+                  alt="Illustration d'innovation Te-Sea"
+                  className="rounded-xl object-contain"
+                />
               </div>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import EntrepriseSubpageLayout from "../../../components/EntrepriseSubpageLayout";
@@ -50,7 +51,7 @@ export default function NosRealisationsPage() {
                 WhatsApp, appel ou notification, au bon moment, où que vous
                 soyez.
               </p>
-              <a
+              <Link
                 href="https://takymed.com"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -58,7 +59,7 @@ export default function NosRealisationsPage() {
               >
                 Voir le projet
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </article>
         </div>

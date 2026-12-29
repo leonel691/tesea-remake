@@ -80,7 +80,7 @@ export const EcosystemVisionPhilosophy = () => {
 
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {features.map((feature) => (
-              <article key={feature.title} className="flex flex-col items-center rounded-3xl border border-white/10 bg-white/[0.03] p-6 text-center shadow-xl transition hover:border-[#F28837]/40 hover:bg-white/[0.05]">
+              <article key={feature.title} className="flex flex-col items-center rounded-3xl border border-white/10 bg-white/3 p-6 text-center shadow-xl transition hover:border-[#F28837]/40 hover:bg-white/5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">
                   {feature.icon}
                 </div>
@@ -153,7 +153,7 @@ export const EcosystemVisionPhilosophy = () => {
       </section>
 
       <section id="philosophie" aria-labelledby="philosophy-title" className="relative overflow-hidden border-t border-white/10 bg-[#0b1021] py-20 sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8AE856]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8AE856]/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
