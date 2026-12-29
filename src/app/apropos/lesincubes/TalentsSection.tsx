@@ -64,14 +64,14 @@ export const TalentsSection = () => {
   });
 
   return (
-    <section className="w-full bg-[#070a14] py-16 text-white sm:py-20">
+    <section id="talents" className="w-full bg-[#070a14] py-16 text-white sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
             ÉCOSYSTÈME &amp; TALENTS FORMÉS
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Les incubés &amp; talents Te-Sea
+            Les incubés &amp; talents PAPO
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
             Des profils techniques d&apos;excellence accompagnés, formés et
@@ -213,8 +213,15 @@ export const TalentsSection = () => {
                 <div className="mt-6">
                   <div className="mb-3 flex items-center justify-end gap-2">
                     <Link
-                      href={talent.linkedinUrl}
+                      href={
+                        talent.linkedinUrl !== "#"
+                          ? talent.linkedinUrl
+                          : `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(talent.name)}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={`LinkedIn de ${talent.name}`}
+                      title={`Rechercher ${talent.name} sur LinkedIn`}
                       className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-400 transition hover:border-white/25 hover:text-white"
                     >
                       <span aria-hidden="true" className="text-xs font-bold">
@@ -222,8 +229,15 @@ export const TalentsSection = () => {
                       </span>
                     </Link>
                     <Link
-                      href={talent.githubUrl}
+                      href={
+                        talent.githubUrl !== "#"
+                          ? talent.githubUrl
+                          : `https://github.com/search?q=${encodeURIComponent(talent.name)}&type=users`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
                       aria-label={`GitHub de ${talent.name}`}
+                      title={`Rechercher ${talent.name} sur GitHub`}
                       className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-400 transition hover:border-white/25 hover:text-white"
                     >
                       <svg
@@ -245,16 +259,17 @@ export const TalentsSection = () => {
                   <div className="flex items-center justify-between border-t border-white/10 pt-4">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-300">
                       <span className="h-2 w-2 rounded-full bg-[#F28837]" />
-                      Certifié Te-Sea
+                      Certifié PAPO
                     </span>
 
-                    <Link
-                      href="/contact"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#F28837] px-4 py-2 text-xs font-semibold text-[#070a14] transition hover:bg-[#ff9b50]"
                     >
                       <span>Demander ce profil</span>
                       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </article>
@@ -270,21 +285,23 @@ export const TalentsSection = () => {
         )}
 
         <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            href="/contact"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("te-sea:open-training-help"))}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50] sm:text-sm"
           >
             <span>POSTULER POUR UN STAGE OU UNE FORMATION</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </Link>
+          </button>
 
-          <Link
-            href="/contact"
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837] hover:text-[#F28837] sm:text-sm"
           >
             <Users aria-hidden="true" className="h-4 w-4 text-[#F28837]" />
             <span>RECRUTER UN TALENT INCUBÉ</span>
-          </Link>
+          </button>
         </div>
       </div>
     </section>

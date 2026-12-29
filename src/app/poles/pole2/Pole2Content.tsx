@@ -15,6 +15,7 @@ import {
   UsersRound,
   Workflow,
 } from "lucide-react";
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
 
 const horizonsCards = [
   {
@@ -149,7 +150,7 @@ const bastionItems = [
   {
     title: "Intégrez une communauté engagée (et protégée)",
     description:
-      "Ici, nous cultivons une approche intégrative de l'IT, fondée sur la complémentarité des profils. Te-Sea ouvre un espace protégé pour l'autonomie et la synergie technique.",
+      "Ici, nous cultivons une approche intégrative de l'IT, fondée sur la complémentarité des profils. PAPO ouvre un espace protégé pour l'autonomie et la synergie technique.",
     icon: UsersRound,
   },
   {
@@ -161,7 +162,7 @@ const bastionItems = [
   {
     title: "Bénéficiez d'un soutien managérial sans équivalent",
     description:
-      "Réservé aux bâtisseurs, Te-Sea vous offre un suivi RH continu en partenariat exclusif avec vos managers pour garantir la rétention de vos talents.",
+      "Réservé aux bâtisseurs, PAPO vous offre un suivi RH continu en partenariat exclusif avec vos managers pour garantir la rétention de vos talents.",
     icon: Handshake,
   },
 ];
@@ -172,14 +173,14 @@ const testimonials = [
     name: "Sarah L.",
     role: "Développeuse Full-stack — Fintech Solutions",
     quote:
-      "Te-Sea m'a accompagné dans ma reconversion vers le développement web. Aujourd'hui je suis full-stack dans une startup innovante.",
+      "PAPO m'a accompagné dans ma reconversion vers le développement web. Aujourd'hui je suis full-stack dans une startup innovante.",
   },
   {
     initials: "MB",
     name: "Marc B.",
     role: "Directeur Data — HealthTech Hub",
     quote:
-      "Nous avons recruté deux data analysts en moins de 3 semaines grâce au matching précis de Te-Sea. Un gain de temps énorme.",
+      "Nous avons recruté deux data analysts en moins de 3 semaines grâce au matching précis de PAPO. Un gain de temps énorme.",
   },
   {
     initials: "EK",
@@ -212,14 +213,22 @@ function ArrowIcon() {
   return <span aria-hidden="true">→</span>;
 }
 
-function ImageFrame({ alt }: { alt: string }) {
+function ImageFrame({
+  alt,
+  src = "/announcement-visual.svg",
+  objectFit = "contain",
+}: {
+  alt: string;
+  src?: string;
+  objectFit?: "cover" | "contain";
+}) {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2">
       <Image
         fill
-        src="/announcement-visual.svg"
+        src={src}
         alt={alt}
-        className="rounded-xl object-contain"
+        className={`rounded-xl ${objectFit === "cover" ? "object-cover" : "object-contain"}`}
       />
     </div>
   );
@@ -236,6 +245,10 @@ export default function Pole2Content() {
         aria-labelledby="sourcing-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
       >
+        <HeroBackgroundImage
+          src="/images/herosections/poles/talent-pole2.jpg"
+          alt="Pôle 2 PAPO : talents et sourcing"
+        />
         <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
@@ -287,7 +300,11 @@ export default function Pole2Content() {
               </p>
             </div>
             <div className="lg:col-span-6">
-              <ImageFrame alt="Illustration du réseau de talents Te-Sea" />
+              <ImageFrame
+                src="/images/herosections/notreeffectif.jpg"
+                objectFit="cover"
+                alt="Équipe et talents PAPO"
+              />
             </div>
           </div>
 
@@ -323,7 +340,7 @@ export default function Pole2Content() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase sm:text-sm">Il y a les plateformes de freelances que vous connaissez déjà</p>
             <h2 id="sourcing-network-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              Et il y a Te-Sea Incubator : <span className="text-[#F28837]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[#F28837]">suivi de vos talents</span>
+              Et il y a PAPO Incubator : <span className="text-[#F28837]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[#F28837]">suivi de vos talents</span>
             </h2>
           </div>
 
@@ -400,7 +417,11 @@ export default function Pole2Content() {
             </div>
             <div className="lg:col-span-6">
               <div className="rounded-3xl border border-white/10 bg-[#0b1021] p-2.5 shadow-2xl">
-                <ImageFrame alt="Illustration de l'accompagnement des talents Te-Sea" />
+                <ImageFrame
+                  src="/images/herosections/poles/talent-pole2.jpg"
+                  objectFit="cover"
+                  alt="Talent au cœur de la stratégie PAPO"
+                />
                 <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-[#070a14] p-4">
                     <p className="text-xs font-bold text-white">Réseau d&apos;experts</p>
@@ -478,7 +499,7 @@ export default function Pole2Content() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase sm:text-sm">Vous connaissez déjà les plateformes de freelances génériques ?</p>
             <h2 id="bastion-sourcing-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              Te-Sea Incubator se dresse en véritable <span className="text-[#F28837]">bastion de la croissance pérenne</span>, et voit bien plus loin !
+              PAPO Incubator se dresse en véritable <span className="text-[#F28837]">bastion de la croissance pérenne</span>, et voit bien plus loin !
             </h2>
           </div>
           <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
@@ -496,13 +517,13 @@ export default function Pole2Content() {
           </div>
           <div className="mt-16 grid grid-cols-1 items-center gap-8 border-t border-white/10 pt-12 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-7">
-              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-tight">Devenez partenaire à part entière de l&apos;incubateur Te-Sea :</h3>
+              <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-tight">Devenez partenaire à part entière de l&apos;incubateur PAPO :</h3>
               <ul className="space-y-3 text-xs leading-relaxed text-gray-300 sm:text-sm">
                 <li className="flex items-start gap-3"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F28837]/20 text-xs font-bold text-[#F28837]">✓</span><span>Accédez à un vivier exclusif d&apos;experts certifiés en résonance avec vos valeurs techniques.</span></li>
                 <li className="flex items-start gap-3"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F28837]/20 text-xs font-bold text-[#F28837]">✓</span><span>Rejoignez un réseau de solidarité avec d&apos;autres DSI et professionnels de l&apos;IT.</span></li>
               </ul>
               <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"><span>Te-Sea Collaboration</span><ArrowIcon /></Link>
+                <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"><span>PAPO Collaboration</span><ArrowIcon /></Link>
                 <Link href="/contact" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/4 px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"><span>Être rappelé par un expert</span></Link>
               </div>
             </div>
@@ -510,7 +531,7 @@ export default function Pole2Content() {
               <Image
                 fill
                 src="/announcement-visual.svg"
-                alt="Illustration du partenariat avec l'incubateur Te-Sea"
+                alt="Illustration du partenariat avec l'incubateur PAPO"
                 className="object-contain"
               />
             </div>

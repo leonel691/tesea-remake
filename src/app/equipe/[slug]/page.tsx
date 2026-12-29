@@ -74,7 +74,7 @@ const members: Record<
 };
 
 export const metadata: Metadata = {
-  title: "Biographie | Équipe Te-Sea",
+  title: "Biographie | Équipe PAPO",
 };
 
 export default function EquipeBioPage({ params }: { params: { slug: string } }) {

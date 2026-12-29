@@ -13,16 +13,19 @@ import PillButton from "./PillButton";
 import SearchHelpActions from "./SearchHelpActions";
 import { onglets } from "../data/onglets";
 
+type HelpInitialAction =
+  | "Lancer un projet"
+  | "Parler à un expert"
+  | "Formation"
+  | "Demander un talent"
+  | "Demander un stage";
+
 export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
-  const [helpInitialAction, setHelpInitialAction] = useState<
-    | "Lancer un projet"
-    | "Parler à un expert"
-    | "Demander un talent"
-    | "Demander un stage"
-    | undefined
-  >();
+  const [helpInitialAction, setHelpInitialAction] =
+    useState<HelpInitialAction>();
+  const [helpRequestId, setHelpRequestId] = useState(0);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const helpPopoverRef = useRef<HTMLDivElement>(null);
   //   raccourci pour ouvrir le searchpanel ctrl+k
@@ -75,39 +78,39 @@ export default function Navbar() {
   }, [isHelpOpen]);
 
   useEffect(() => {
-    const openProjectHelp = () => {
+    const openHelpAction = (action: HelpInitialAction) => {
       setIsSearchOpen(false);
       setActiveDropdown(null);
-      setHelpInitialAction("Lancer un projet");
-      setIsHelpOpen(true);
+      setHelpInitialAction(action);
+      setHelpRequestId((requestId) => requestId + 1);
+      setIsHelpOpen(false);
+    };
+    const openProjectHelp = () => {
+      openHelpAction("Lancer un projet");
     };
 
     window.addEventListener("te-sea:open-project-help", openProjectHelp);
     const openExpertHelp = () => {
-      setIsSearchOpen(false);
-      setActiveDropdown(null);
-      setHelpInitialAction("Parler à un expert");
-      setIsHelpOpen(true);
+      openHelpAction("Parler à un expert");
     };
     const openTalentHelp = () => {
-      setIsSearchOpen(false);
-      setActiveDropdown(null);
-      setHelpInitialAction("Demander un talent");
-      setIsHelpOpen(true);
+      openHelpAction("Demander un talent");
+    };
+    const openTrainingHelp = () => {
+      openHelpAction("Formation");
     };
     const openInternshipHelp = () => {
-      setIsSearchOpen(false);
-      setActiveDropdown(null);
-      setHelpInitialAction("Demander un stage");
-      setIsHelpOpen(true);
+      openHelpAction("Demander un stage");
     };
     window.addEventListener("te-sea:open-expert-help", openExpertHelp);
     window.addEventListener("te-sea:open-talent-help", openTalentHelp);
+    window.addEventListener("te-sea:open-training-help", openTrainingHelp);
     window.addEventListener("te-sea:open-internship-help", openInternshipHelp);
     return () => {
       window.removeEventListener("te-sea:open-project-help", openProjectHelp);
       window.removeEventListener("te-sea:open-expert-help", openExpertHelp);
       window.removeEventListener("te-sea:open-talent-help", openTalentHelp);
+      window.removeEventListener("te-sea:open-training-help", openTrainingHelp);
       window.removeEventListener("te-sea:open-internship-help", openInternshipHelp);
     };
   }, []);
@@ -228,12 +231,16 @@ export default function Navbar() {
           ref={helpPopoverRef}
           className="fixed bottom-5 right-5 z-60"
         >
-          {isHelpOpen && (
-            <section
-              id="help-popover"
-              aria-label="Besoin d’aide"
-              className="absolute bottom-full right-0 mb-3 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[#070a14] p-4 shadow-2xl shadow-black/40"
-            >
+          <section
+            id="help-popover"
+            aria-label="Besoin d’aide"
+            className={
+              isHelpOpen
+                ? "absolute bottom-full right-0 mb-3 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[#070a14] p-4 shadow-2xl shadow-black/40"
+                : "contents"
+            }
+          >
+            {isHelpOpen && (
               <div className="mb-3 flex items-center justify-between gap-4">
                 <h2 className="text-sm font-semibold text-white">
                   Comment pouvons-nous vous aider ?
@@ -247,9 +254,14 @@ export default function Navbar() {
                   <X aria-hidden="true" className="h-4 w-4" />
                 </button>
               </div>
-              <SearchHelpActions initialAction={helpInitialAction} />
-            </section>
-          )}
+            )}
+            <SearchHelpActions
+              key={`${helpInitialAction ?? "menu"}-${helpRequestId}`}
+              initialAction={helpInitialAction}
+              showActions={isHelpOpen}
+              onActionSelect={() => setIsHelpOpen(false)}
+            />
+          </section>
           <PillButton
             onClick={() => {
               setHelpInitialAction(undefined);

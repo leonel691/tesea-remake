@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
 
 const teseaPillars = [
   {
@@ -222,7 +223,7 @@ const bastionPillars = [
     badge: "DevOps",
     title: "Intégrez une communauté engagée (et protégée)",
     description:
-      "Ici, nous cultivons une approche intégrative de l'IT, fondée sur la complémentarité des profils. Te-Sea ouvre un espace protégé pour l'autonomie et la synergie technique.",
+      "Ici, nous cultivons une approche intégrative de l'IT, fondée sur la complémentarité des profils. PAPO ouvre un espace protégé pour l'autonomie et la synergie technique.",
     icon: (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
@@ -247,7 +248,7 @@ const bastionPillars = [
     badge: "Gouvernance",
     title: "Bénéficiez d'un soutien managérial sans équivalent",
     description:
-      "Réservé aux bâtisseurs, Te-Sea vous offre un suivi RH continu en partenariat exclusif avec vos managers pour garantir la rétention de vos talents.",
+      "Réservé aux bâtisseurs, PAPO vous offre un suivi RH continu en partenariat exclusif avec vos managers pour garantir la rétention de vos talents.",
     icon: (
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -266,6 +267,10 @@ export default function Pole1Content() {
         aria-labelledby="innovation-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
       >
+        <HeroBackgroundImage
+          src="/images/herosections/poles/innovation-pole1.jpg"
+          alt="Pôle 1 PAPO : innovation et solutions informatiques"
+        />
         <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 id="innovation-hero-title" className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
@@ -301,11 +306,11 @@ export default function Pole1Content() {
               T.E.-S.E.A. • L&apos;Innovation Holistique
             </span>
             <h2 id="holistic-innovation-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
-              L&apos;Innovation selon Te-Sea : Technologie, Entrepreneuriat
+              L&apos;Innovation selon PAPO : Technologie, Entrepreneuriat
               &amp; Synergie Économique
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
-              Chez Te-Sea, l&apos;innovation ne se résume pas à écrire du code.
+              Chez PAPO, l&apos;innovation ne se résume pas à écrire du code.
               C&apos;est l&apos;art d&apos;allier l&apos;excellence technologique,
               la culture entrepreneuriale et la synergie de nos écosystèmes
               pour bâtir une Afrique prospère, autonome et connectée.
@@ -422,7 +427,7 @@ export default function Pole1Content() {
               Il y a les plateformes de freelances que vous connaissez déjà
             </p>
             <h2 id="sourcing-pole-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              Et il y a Te-Sea Incubator : <span className="text-[#F28837]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[#F28837]">suivi de vos talents</span>
+              Et il y a PAPO Incubator : <span className="text-[#F28837]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[#F28837]">suivi de vos talents</span>
             </h2>
           </div>
           <div className="mt-14 space-y-6">
@@ -477,7 +482,7 @@ export default function Pole1Content() {
               Vous connaissez déjà les plateformes de freelances génériques ?
             </p>
             <h2 id="bastion-section-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              Te-Sea Incubator se dresse en véritable <span className="text-[#F28837]">bastion de la croissance pérenne</span>, et voit bien plus loin !
+              PAPO Incubator se dresse en véritable <span className="text-[#F28837]">bastion de la croissance pérenne</span>, et voit bien plus loin !
             </h2>
           </div>
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -493,7 +498,7 @@ export default function Pole1Content() {
           <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-linear-to-br from-[#070a14] via-[#121933] to-[#070a14] p-7 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-7">
               <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-tight">
-                Devenez partenaire à part entière de l&apos;incubateur Te-Sea :
+                Devenez partenaire à part entière de l&apos;incubateur PAPO :
               </h3>
               <ul className="space-y-3 text-xs leading-relaxed text-gray-300 sm:text-sm">
                 <li className="flex items-start gap-3">
@@ -507,17 +512,17 @@ export default function Pole1Content() {
               </ul>
               <div className="pt-2">
                 <Link href="/contact" className="inline-flex items-center gap-2.5 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
-                  <span>Te-Sea Collaboration</span><span aria-hidden="true">→</span>
+                  <span>Être rappelé</span><span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2 shadow-xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2 shadow-xl">
                 <Image
                   fill
-                  src="/announcement-visual.svg"
-                  alt="Illustration d'innovation Te-Sea"
-                  className="rounded-xl object-contain"
+                  src="/images/herosections/partenariat.jpg"
+                  alt="Partenariat avec PAPO"
+                  className="rounded-xl object-cover"
                 />
               </div>
             </div>

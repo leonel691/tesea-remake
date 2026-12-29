@@ -18,8 +18,8 @@ export const JoinTeamSection = () => {
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-2 shadow-2xl">
                 <Image
-                  src="/images/team-workspace.jpg"
-                  alt="Équipe Te-Sea Incubator au travail"
+                  src="/images/herosections/notreeffectif.jpg"
+                  alt="Équipe PAPO Incubator au travail"
                   width={1200}
                   height={800}
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -139,7 +139,7 @@ export const JoinTeamSection = () => {
             </div>
           </div>
 
-          <form className="w-full max-w-md">
+          <div className="w-full max-w-md">
             <div className="flex items-center rounded-full bg-[#070a14] p-1.5 shadow-lg">
               <label htmlFor="team-newsletter-email" className="sr-only">
                 Entrez votre e-mail
@@ -150,15 +150,12 @@ export const JoinTeamSection = () => {
                 name="email"
                 autoComplete="email"
                 placeholder="Entrez votre e-mail"
-                required
-                disabled
-                className="w-full bg-transparent px-5 py-2.5 text-sm text-white outline-none placeholder:text-gray-400 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full bg-transparent px-5 py-2.5 text-sm text-white outline-none placeholder:text-gray-400"
               />
               <button
-                type="submit"
+                type="button"
                 aria-label="Inscription à la newsletter bientôt disponible"
-                disabled
-                className="flex h-10 w-10 shrink-0 cursor-not-allowed items-center justify-center rounded-full bg-[#F28837] text-[#070a14] opacity-60"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition hover:brightness-110 active:scale-95"
               >
                 <svg
                   aria-hidden="true"
@@ -170,7 +167,7 @@ export const JoinTeamSection = () => {
                 </svg>
               </button>
             </div>
-          </form>
+          </div>
         </div>
       </section>
     </div>

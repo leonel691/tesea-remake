@@ -119,8 +119,8 @@ export const MissionVisionValuesSection = () => {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-3xl border border-[#8AE856]/20 bg-white/3 p-2 shadow-2xl">
               <Image
-                src="/images/mission-infrastructure.jpg"
-                alt="Infrastructure technique et industrielle Te-Sea"
+                src="/images/herosections/vision.jpeg"
+                alt="Vision et avenir de PAPO"
                 width={1200}
                 height={800}
                 sizes="(max-width: 1024px) 100vw, 50vw"

@@ -403,7 +403,7 @@ export default function Home() {
 
             <div className="lg:pb-1">
               <Link
-                href="#tous-les-services"
+                href="/apropos/nosrealisations"
                 className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 ring-2 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
               >
                 <span>Voir tous les services</span>
@@ -443,7 +443,7 @@ export default function Home() {
 
                 <div>
                   <Link
-                    href="#conseil-it"
+                    href="/poles/pole1"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
@@ -479,7 +479,7 @@ export default function Home() {
 
                 <div>
                   <Link
-                    href="#developpement"
+                    href="/poles/pole2#process-sourcing-title"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
@@ -537,7 +537,7 @@ export default function Home() {
 
                 <div>
                   <Link
-                    href="#infrastructure"
+                    href="/poles/pole3"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
@@ -571,7 +571,7 @@ export default function Home() {
 
                 <div>
                   <Link
-                    href="#formation"
+                    href="/poles/pole4"
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
                   >
                     <span>En savoir plus</span>
@@ -720,7 +720,7 @@ export default function Home() {
 
                 <div>
                   <Link
-                    href="#catalogue"
+                    href="/apropos/nosrealisations"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
                   >
                     <span>Voir le catalogue</span>
@@ -1916,19 +1916,21 @@ export default function Home() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5">
-              <Link
-                href="#appel-gratuit"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-expert-help"))}
                 className="px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
                 Réserver un appel gratuit
-              </Link>
+              </button>
 
-              <Link
-                href="#soumettre-projet"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
                 className="px-6 py-3 rounded-full bg-white/5 border border-white/15 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
               >
                 Soumettre un projet
-              </Link>
+              </button>
             </div>
           </div>
 
@@ -1938,8 +1940,9 @@ export default function Home() {
             </span>
 
             <div className="flex flex-col gap-3">
-              <Link
-                href="#devis"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
@@ -1958,10 +1961,11 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </Link>
+              </button>
 
-              <Link
-                href="#formation-bootcamp"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-training-help"))}
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#F28837]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
@@ -1980,10 +1984,11 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#F28837] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </Link>
+              </button>
 
-              <Link
-                href="#stage-professionnel"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-internship-help"))}
                 className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
@@ -2002,10 +2007,11 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </Link>
+              </button>
 
-              <Link
-                href="#recruter-talent"
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
                 className="group bg-[#101C2C] border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
@@ -2025,7 +2031,7 @@ export default function Home() {
                 <span className="text-gray-400 group-hover:text-sky-400 group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
-              </Link>
+              </button>
             </div>
           </div>
         </div>

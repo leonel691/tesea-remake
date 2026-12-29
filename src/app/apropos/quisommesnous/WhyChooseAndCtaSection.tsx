@@ -88,7 +88,7 @@ export const WhyChooseAndCtaSection = () => {
             </span>
 
             <h2 id="why-choose-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Pourquoi choisir l&apos;écosystème Te-Sea ?
+              Pourquoi choisir l&apos;écosystème PAPO ?
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -119,7 +119,7 @@ export const WhyChooseAndCtaSection = () => {
 
           <div className="mt-12 rounded-2xl border border-[#F28837]/30 bg-linear-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] px-6 py-5 text-center shadow-lg">
             <p className="mx-auto max-w-3xl text-xs font-semibold leading-relaxed text-gray-200 sm:text-sm">
-              <span className="text-[#F28837]">En résumé :</span> Te-Sea associe
+              <span className="text-[#F28837]">En résumé :</span> PAPO associe
               puissance d&apos;ingénierie, vision stratégique et souveraineté
               logicielle pour transformer vos ambitions en réussites durables.
             </p>

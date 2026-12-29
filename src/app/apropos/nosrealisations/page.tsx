@@ -11,6 +11,8 @@ export default function NosRealisationsPage() {
       breadcrumbSection="Réalisations"
       eyebrow="Réalisations"
       ctaLabel="Parlons de votre projet"
+      heroImage="/images/herosections/realisation.jpg"
+      heroImageAlt="Réalisations de PAPO"
     >
       <section
         aria-labelledby="projects-heading"

@@ -51,7 +51,7 @@ export default function BurgerMenuPanel({ onClose }: { onClose: () => void }) {
           </div>
           <BurgerMenuNavigation onClose={onClose} />
           <div className="flex justify-end">
-            <LanguageSelector />
+            <LanguageSelector dropUp />
           </div>
         </div>
       </div>

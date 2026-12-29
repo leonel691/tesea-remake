@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
 
 const methodologyPhases = [
   {
@@ -22,7 +23,7 @@ const methodologyPhases = [
     ],
     ctaLabel: "DÉMARRER LE CADRAGE →",
     footerNote: "Audit & session de découverte offerts",
-    image: "/images/studio/phase-cadrage.jpg",
+    image: "/images/herosections/vision.jpeg",
     imageTag: "LIVRABLES & ROADMAP",
     imageTitle: "Dossier d'Architecture & Spécifications",
     imageSubtitle:
@@ -45,7 +46,7 @@ const methodologyPhases = [
     ],
     ctaLabel: "LANCER MON PROTOTYPE MVP →",
     footerNote: "Architecture Clean Code & Scalable",
-    image: "/images/studio/phase-mvp.jpg",
+    image: "/images/herosections/actualité.jpg",
     imageTag: "SPRINT AGILE & DÉMOS HEBDOMADAIRES",
     imageTitle: "Produit Testable & Feedback Loop",
     imageSubtitle:
@@ -68,7 +69,7 @@ const methodologyPhases = [
     ],
     ctaLabel: "DÉPLOYER SUR CLOUD SOUVERAIN →",
     footerNote: "Sauvegardes chiffrées & Monitoring 24/7",
-    image: "/images/studio/phase-cloud.jpg",
+    image: "/images/herosections/poles/incubation-pole3.jpg",
     imageTag: "SECOPS & INFRASTRUCTURE HAUTE DISPONIBILITÉ",
     imageTitle: "Cloud Souverain & Scalabilité",
     imageSubtitle:
@@ -231,7 +232,7 @@ const caseStudies = [
 
 const studioFaqs = [
   {
-    question: "Combien coûte l'accompagnement d'incubation chez Te-Sea ?",
+    question: "Combien coûte l'accompagnement d'incubation chez PAPO ?",
     answer:
       "Nos formules d'incubation sont modulaires et transparentes. Nous proposons des packs adaptés (Pack Idéation, Pack Prototypage MVP, Pack Hébergement & Scaling) avec tarification claire dès le cadrage initial.",
   },
@@ -261,9 +262,9 @@ const toolsAndMethods = [
 ];
 
 const otherPoles = [
-  { label: "Pôle 01 : Data Analytics & AI", href: "/innovation" },
-  { label: "Pôle 02 : Direction Talents & Placement", href: "/sourcing" },
-  { label: "Pôle 04 : Solutions Web & Mobile", href: "/innovation" },
+  { label: "Pôle 01 : Data Analytics & AI", href: "/poles/pole1" },
+  { label: "Pôle 02 : Direction Talents & Placement", href: "/poles/pole2" },
+  { label: "Pôle 04 : Solutions Web & Mobile", href: "/poles/pole4" },
 ];
 
 export default function Pole3Content() {
@@ -280,6 +281,10 @@ export default function Pole3Content() {
         aria-labelledby="studio-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
       >
+        <HeroBackgroundImage
+          src="/images/herosections/poles/incubation-pole3.jpg"
+          alt="Pôle 3 PAPO : incubation et accompagnement"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl"
@@ -305,15 +310,18 @@ export default function Pole3Content() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-<Link 
-              href="/contact"
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new Event("te-sea:open-project-help"))
+              }
               className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
             >
               DÉMARRER MON PROJET
-            </Link>
+            </button>
 
 <Link 
-              href="/talents"
+              href="/apropos/lesincubes"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
             >
               <span>Découvrir nos incubés</span>
@@ -376,7 +384,7 @@ export default function Pole3Content() {
               </div>
 
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-[11px]">
-                <span className="text-gray-400">Standard Agile Te-Sea</span>
+                <span className="text-gray-400">Standard Agile PAPO</span>
                 <span className="font-bold text-[#F28837]">100% Cadré</span>
               </div>
             </article>
@@ -586,7 +594,7 @@ export default function Pole3Content() {
           <div className="mx-auto max-w-2xl text-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
-              <span>STANDARD D&apos;INGÉNIERIE TE-SEA</span>
+              <span>STANDARD D&apos;INGÉNIERIE PAPO</span>
             </div>
 
             <h2
@@ -763,7 +771,7 @@ export default function Pole3Content() {
 
           <div className="mt-12 text-center">
 <Link 
-              href="/talents"
+              href="/apropos/nosrealisations"
               className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
             >
               <span>DÉCOUVRIR L&apos;ENSEMBLE DE NOS STARTUPS INCUBÉES</span>
@@ -855,7 +863,7 @@ export default function Pole3Content() {
 
               <div className="relative z-10 space-y-5">
                 <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-[0.2em] text-[#F28837] uppercase">
-                  STUDIO D&apos;INCUBATION TE-SEA
+                  STUDIO D&apos;INCUBATION PAPO
                 </span>
 
                 <h2
@@ -887,13 +895,16 @@ export default function Pole3Content() {
               </div>
 
               <div className="relative z-10 mt-8 flex flex-wrap items-center gap-4">
-    <Link 
-                  href="/contact"
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(new Event("te-sea:open-project-help"))
+                  }
                   className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
                 >
                   <span>SOUMETTRE UN PROJET</span>
                   <span aria-hidden="true">→</span>
-                </Link>
+                </button>
 
     <Link 
                   href="/contact"

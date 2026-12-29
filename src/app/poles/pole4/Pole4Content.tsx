@@ -4,27 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Rocket } from "lucide-react";
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
 
 const coreServices = [
   {
     title: "Développement Web & Mobile",
     description:
       "Du MVP à la plateforme d'entreprise. Applications sur-mesure, réactives, sécurisées et adaptées à vos enjeux métiers.",
-    image: "/images/pole04/web-mobile.jpg",
+    image: "/images/devmobile.jpg",
     featured: false,
   },
   {
     title: "TMA & Maintenance Évolutive",
     description:
       "Monitoring proactif, SLA < 2h, engagement 99.9% d'uptime. Vos systèmes restent performants et toujours en ligne.",
-    image: "/images/pole04/tma-maintenance.jpg",
+    image: "/images/maintenance.jpg",
     featured: true,
   },
   {
     title: "Formation & Orientation Tech",
     description:
       "Bootcamps, montée en compétences et parcours certifiants pour vos collaborateurs et équipes d'ingénierie.",
-    image: "/images/pole04/formation-tech.jpg",
+    image: "/images/herosections/poles/talent-pole2.jpg",
     featured: false,
   },
 ];
@@ -35,7 +36,7 @@ const engineeringDomains = [
     description:
       "React, Next.js, Vue — interfaces ultra-rapides, accessibles et au pixel-près.",
     tags: ["React", "Next.js", "Tailwind"],
-    image: "/images/pole04/frontend.jpg",
+    image: "/images/frontend.jpg",
     icon: "</>",
   },
   {
@@ -43,7 +44,7 @@ const engineeringDomains = [
     description:
       "Applications multiplateformes iOS et Android avec Flutter et React Native.",
     tags: ["Flutter", "React Native"],
-    image: "/images/pole04/mobile.jpg",
+    image: "/images/devmobile.jpg",
     icon: "📱",
   },
   {
@@ -51,7 +52,7 @@ const engineeringDomains = [
     description:
       "Architectures évolutives Node.js, Python et PostgreSQL avec APIs REST & GraphQL.",
     tags: ["Node.js", "Python", "PostgreSQL"],
-    image: "/images/pole04/backend.jpg",
+    image: "/images/backend.png",
     icon: "⚙",
   },
   {
@@ -59,7 +60,7 @@ const engineeringDomains = [
     description:
       "Conteneurisation Docker, pipelines CI/CD et déploiements cloud AWS & OVH sécurisés.",
     tags: ["Docker", "AWS", "CI/CD"],
-    image: "/images/pole04/cloud-devops.jpg",
+    image: "/images/devops&cloud.jpg",
     icon: "☁",
   },
 ];
@@ -242,6 +243,7 @@ export default function Pole4Content() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [serviceType, setServiceType] = useState("Développement Web Sur-Mesure");
+  const [estimatedDelay, setEstimatedDelay] = useState("1 à 2 mois");
   const [selectedBudget, setSelectedBudget] = useState("500k - 2M FCFA");
   const [paymentMethod, setPaymentMethod] = useState<"mtn" | "orange">("mtn");
   const [paymentPhone, setPaymentPhone] = useState("");
@@ -252,18 +254,10 @@ export default function Pole4Content() {
         aria-labelledby="pole04-hero-title"
         className="relative border-b border-white/10 pt-20 pb-16 sm:pt-24 sm:pb-20"
       >
-        <div className="relative absolute inset-0">
-          <Image
-            fill
-            src="/images/pole04/hero-bg.jpg"
-            alt="Architecture logicielle et flux de données"
-            className="object-cover opacity-35"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#070a14] via-[#070a14]/90 to-[#070a14]/50"
-          />
-        </div>
+        <HeroBackgroundImage
+          src="/images/herosections/poles/solution-pole4.jpg"
+          alt="Pôle 4 PAPO : développement et solutions logicielles"
+        />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-6">
@@ -368,8 +362,13 @@ export default function Pole4Content() {
               </div>
 
               <div className="sm:col-span-3">
-  <Link 
+                <Link
                   href="#devis-projet"
+                  onClick={() => {
+                    setServiceType(heroServiceType);
+                    setEstimatedDelay(heroEstimatedDelay);
+                    setSelectedBudget(heroEstimatedBudget);
+                  }}
                   className="flex w-full items-center justify-center rounded-full bg-[#F28837] px-5 py-3 text-xs font-bold text-[#070a14] transition hover:bg-[#ff9b50]"
                 >
                   Obtenir un Devis
@@ -639,18 +638,17 @@ export default function Pole4Content() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-2xl h-72 sm:h-96">
-              <Image
-                fill
-                src="/images/pole04/apercu-applications.jpg"
-                alt="Aperçu de nos Applications et architecture cloud"
-                className="object-cover opacity-80"
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/eFfVT_0YNgc"
+                title="Démonstration des applications PAPO"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
               />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#070a14] via-transparent to-[#070a14]/70"
-            />
 
-            <div className="absolute top-6 left-6 sm:top-8 sm:left-8">
+            <div className="pointer-events-none absolute top-6 left-6 z-10 rounded-xl bg-[#070a14]/80 p-3 sm:top-8 sm:left-8">
               <p className="text-xs font-medium text-gray-300">
                 Démonstration Produit
               </p>
@@ -662,13 +660,15 @@ export default function Pole4Content() {
               </h2>
             </div>
 
-            <div className="absolute right-6 bottom-6 sm:right-8 sm:bottom-8">
-<Link 
-                href="#devis-projet"
+            <div className="absolute right-6 bottom-6 z-10 sm:right-8 sm:bottom-8">
+<Link
+                href="https://www.youtube.com/watch?v=eFfVT_0YNgc"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-5 py-2.5 text-xs font-extrabold text-[#070a14] shadow-lg transition hover:bg-[#ff9b50]"
               >
-                <span>▶</span>
-                <span>Démo Système en Direct</span>
+                <span aria-hidden="true">▶</span>
+                <span>Regarder sur YouTube</span>
               </Link>
             </div>
           </div>
@@ -917,7 +917,7 @@ export default function Pole4Content() {
                 </div>
 
                 <blockquote className="mt-5 text-base font-bold leading-relaxed text-white sm:text-lg">
-                  &laquo; Te-Sea a livré notre solution sur-mesure en 8 semaines
+                  &laquo; PAPO a livré notre solution sur-mesure en 8 semaines
                   — avec une qualité de code irréprochable et un
                   accompagnement au quotidien. &raquo;
                 </blockquote>
@@ -954,7 +954,7 @@ export default function Pole4Content() {
 
                 <p className="mt-3 max-w-md text-xs font-medium leading-relaxed text-[#070a14]/85 sm:text-sm">
                   Rejoignez les dizaines d&apos;organisations qui s&apos;appuient
-                  sur l&apos;ingénierie Te-Sea pour bâtir leurs solutions
+                  sur l&apos;ingénierie PAPO pour bâtir leurs solutions
                   numériques.
                 </p>
               </div>
@@ -976,7 +976,7 @@ export default function Pole4Content() {
       <section
         id="devis-projet"
         aria-labelledby="quote-form-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="scroll-mt-20 border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
@@ -1043,6 +1043,15 @@ export default function Pole4Content() {
                     onChange={(e) => setServiceType(e.target.value)}
                     className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[#F28837] sm:text-sm"
                   >
+                    <option value="Développement Web & Mobile">
+                      Développement Web &amp; Mobile
+                    </option>
+                    <option value="TMA & Maintenance">
+                      TMA &amp; Maintenance
+                    </option>
+                    <option value="API & Cloud DevOps">
+                      API &amp; Cloud DevOps
+                    </option>
                     <option value="Développement Web Sur-Mesure">
                       Développement Web Sur-Mesure
                     </option>
@@ -1055,6 +1064,21 @@ export default function Pole4Content() {
                     <option value="Architecture Cloud & DevOps">
                       Architecture Cloud &amp; DevOps
                     </option>
+                  </select>
+                </label>
+
+                <label className="block text-xs font-semibold text-gray-300">
+                  Délai estimé
+                  <select
+                    value={estimatedDelay}
+                    onChange={(e) => setEstimatedDelay(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[#F28837] sm:text-sm"
+                  >
+                    <option value="Moins d'1 mois (MVP)">
+                      Moins d&apos;1 mois (MVP)
+                    </option>
+                    <option value="1 à 2 mois">1 à 2 mois</option>
+                    <option value="3 mois et plus">3 mois et plus</option>
                   </select>
                 </label>
 
@@ -1155,8 +1179,8 @@ export default function Pole4Content() {
               <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070a14] p-2.5 shadow-2xl h-72 sm:h-96">
                 <Image
                   fill
-                  src="/images/pole04/devis-illustration.jpg"
-                  alt="Architecture logicielle sur-mesure Te-Sea"
+                  src="/images/herosections/vision.jpeg"
+                  alt="Architecture logicielle sur-mesure PAPO"
                   className="rounded-2xl object-cover"
                 />
               </div>
@@ -1178,13 +1202,13 @@ export default function Pole4Content() {
 
                 <div className="flex flex-wrap items-center gap-2">
     <Link 
-                    href="/sourcing"
+                    href="/poles/pole2"
                     className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
                   >
                     Pôle 02 — Talents
                   </Link>
     <Link 
-                    href="/studio"
+                    href="/poles/pole3"
                     className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
                   >
                     Pôle 03 — Incubation

@@ -91,13 +91,13 @@ export const EvolutionTimeline = () => {
             className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
             L&apos;évolution de{" "}
-            <span className="text-[#8AE856]">Te-Sea</span>
+            <span className="text-[#8AE856]">PAPO</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
             De l&apos;idée fondatrice en 2019 jusqu&apos;aux déploiements cloud
             à grande échelle en 2026, retour sur les jalons clés de
-            l&apos;écosystème Te-Sea.
+            l&apos;écosystème PAPO.
           </p>
         </div>
 

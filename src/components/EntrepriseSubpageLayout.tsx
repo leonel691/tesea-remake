@@ -4,15 +4,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
+import HeroBackgroundImage from "./HeroBackgroundImage";
 
 export default function EntrepriseSubpageLayout({
   title,
   description,
   children,
   breadcrumbSection = "À propos",
-  eyebrow = "À propos de Te-Sea",
+  eyebrow = "À propos de PAPO",
   ctaHref = "/contact",
   ctaLabel = "Parlons de votre projet",
+  heroImage,
+  heroImageAlt,
 }: {
   title: string;
   description: string;
@@ -21,12 +24,20 @@ export default function EntrepriseSubpageLayout({
   eyebrow?: string;
   ctaHref?: string;
   ctaLabel?: string;
+  heroImage?: string;
+  heroImageAlt?: string;
 }) {
   return (
     <div className="min-h-screen bg-[#070a14] text-white">
       <Navbar />
       <main>
         <section className="relative overflow-hidden border-b border-white/10 px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-12 lg:pb-20 lg:pt-36">
+          {heroImage && (
+            <HeroBackgroundImage
+              src={heroImage}
+              alt={heroImageAlt ?? ""}
+            />
+          )}
           <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[#8AE856]/[0.07] blur-3xl" />
           <div className="relative mx-auto max-w-7xl">
             <nav aria-label="Fil d’Ariane" className="mb-8 text-sm text-gray-400">

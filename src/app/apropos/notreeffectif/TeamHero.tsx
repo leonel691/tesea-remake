@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
 
 export const TeamHero = () => {
   return (
@@ -7,24 +7,10 @@ export const TeamHero = () => {
       aria-labelledby="team-hero-title"
       className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-28 text-white sm:py-32 lg:py-44"
     >
-      <div className="absolute inset-y-0 right-0 w-full lg:w-[65%]">
-        <Image
-          src="/images/team-hero.jpg"
-          alt="Membres de l'équipe Te-Sea en réunion"
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 65vw"
-          className="object-cover object-center grayscale opacity-60"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#070a14] via-[#070a14]/85 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#070a14] via-transparent to-[#070a14]/40 lg:hidden"
-        />
-      </div>
+      <HeroBackgroundImage
+        src="/images/herosections/notreeffectif.jpg"
+        alt="Membres de l'équipe PAPO"
+      />
 
       <div
         aria-hidden="true"

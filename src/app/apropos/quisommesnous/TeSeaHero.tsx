@@ -1,9 +1,15 @@
+import HeroBackgroundImage from "../../../components/HeroBackgroundImage";
+
 export const TeSeaHero = () => {
   return (
     <section
       aria-labelledby="tesea-hero-title"
       className="relative w-full overflow-hidden bg-[#070a14] pt-16 pb-28 text-white sm:pt-20 sm:pb-32 lg:pt-24 lg:pb-36"
     >
+      <HeroBackgroundImage
+        src="/images/herosections/quisommesnous.jpg"
+        alt="À propos de PAPO"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#F28837]/10 blur-3xl"
@@ -20,7 +26,7 @@ export const TeSeaHero = () => {
               id="tesea-hero-title"
               className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:leading-[1.15]"
             >
-              Te-Sea •{" "}
+              PAPO •{" "}
               <span className="text-[#F28837]">
                 Protéger, innover, co-créer
               </span>
@@ -34,7 +40,7 @@ export const TeSeaHero = () => {
             <div className="max-w-2xl space-y-3.5 text-xs leading-relaxed text-gray-300 sm:text-sm">
               <p>
                 L&apos;écosystème d&apos;incubation{" "}
-                <strong className="font-semibold text-white">Te-Sea</strong>{" "}
+                <strong className="font-semibold text-white">PAPO</strong>{" "}
                 réunit gouvernance des données, architecture cloud souveraine,
                 intelligence artificielle et ingénierie logicielle avancée.
               </p>

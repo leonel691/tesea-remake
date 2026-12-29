@@ -133,7 +133,7 @@ const internshipTypes: Array<{
     title: "Stage Académique",
     subtitle: "VALIDATION DE MÉMOIRE ET SOUTENANCE",
     description: "Pour étudiants (BTS, Licence, Master, Ingénieur). Validation de mémoire, rapport de stage et soutenance avec encadrement garanti.",
-    benefit: "Placement en structure garanti par Te-Sea",
+    benefit: "Placement en structure garanti par PAPO",
   },
   {
     id: "professional",
@@ -278,8 +278,12 @@ function paymentMethodClass(method: Exclude<PaymentMethod, "">, selected: boolea
 
 export default function SearchHelpActions({
   initialAction,
+  showActions = true,
+  onActionSelect,
 }: {
-  initialAction?: "Lancer un projet" | "Parler à un expert" | "Demander un talent" | "Demander un stage";
+  initialAction?: "Lancer un projet" | "Parler à un expert" | "Formation" | "Demander un talent" | "Demander un stage";
+  showActions?: boolean;
+  onActionSelect?: () => void;
 } = {}) {
   const [selectedAction, setSelectedAction] = useState<HelpAction | null>(
     initialAction
@@ -470,6 +474,7 @@ export default function SearchHelpActions({
     else if (action.label === "Formation") resetTraining();
     else if (action.label === "Demander un talent") resetTalent();
     else if (action.label === "Parler à un expert") resetExpert();
+    onActionSelect?.();
   };
 
   const closeModal = () => {
@@ -742,16 +747,18 @@ export default function SearchHelpActions({
 
   return (
     <>
-      <ul className="w-full space-y-2">
-        {actions.map(({ label, icon: Icon, ...action }) => (
-          <li key={label}>
-            <button type="button" onClick={() => openModal({ label, icon: Icon, ...action })} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-white transition-colors hover:border-[#F28837]/40 hover:bg-white/10">
-              <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#8AE856]" />
-              <span>{label}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
+      {showActions && (
+        <ul className="w-full space-y-2">
+          {actions.map(({ label, icon: Icon, ...action }) => (
+            <li key={label}>
+              <button type="button" onClick={() => openModal({ label, icon: Icon, ...action })} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-white transition-colors hover:border-[#F28837]/40 hover:bg-white/10">
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#8AE856]" />
+                <span>{label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {selectedAction && shareNotice && (
         <div
@@ -1692,7 +1699,7 @@ export default function SearchHelpActions({
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Demande envoyée !</h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-400">
-                    Un expert Te-Sea prendra contact avec vous très rapidement pour planifier l&apos;échange.
+                    Un expert PAPO prendra contact avec vous très rapidement pour planifier l&apos;échange.
                   </p>
                   <p className="mt-4 text-sm text-gray-300">Référence : <span className="font-semibold text-[#8AE856]">{applicationReference}</span></p>
                   <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">
@@ -1709,11 +1716,11 @@ export default function SearchHelpActions({
                     </div>
                     <div className="space-y-1">
                       <h3 className="text-sm font-bold text-gray-100">
-                        Engagement &amp; Garantie d&apos;Accueil Te-Sea
+                        Engagement &amp; Garantie d&apos;Accueil PAPO
                       </h3>
                       <p className="text-xs leading-relaxed text-gray-400">
                         Vous cherchez une entreprise pour votre stage ?{" "}
-                        <span className="font-medium text-gray-200">Te-Sea</span>{" "}
+                        <span className="font-medium text-gray-200">PAPO</span>{" "}
                         s&apos;engage activement à vous placer au sein d&apos;une
                         structure d&apos;accueil partenaire de premier plan ou à
                         vous intégrer directement dans nos équipes d&apos;incubation
@@ -1809,7 +1816,7 @@ export default function SearchHelpActions({
                     {errors.experience && <p className={errorClass}>{errors.experience}</p>}
                   </div>
                   <label className="block text-sm text-gray-300">Vos attentes et objectifs pour ce stage
-                    <textarea value={objectives} onChange={(event) => setObjectives(event.target.value)} rows={4} placeholder="Quelles compétences souhaitez-vous acquérir ou consolider chez Te-Sea ?" className={`${inputClass} resize-y`} />
+                    <textarea value={objectives} onChange={(event) => setObjectives(event.target.value)} rows={4} placeholder="Quelles compétences souhaitez-vous acquérir ou consolider chez PAPO ?" className={`${inputClass} resize-y`} />
                     {errors.objectives && <p className={errorClass}>{errors.objectives}</p>}
                   </label>
                   <Navigation onBack={() => goTo(1)} />

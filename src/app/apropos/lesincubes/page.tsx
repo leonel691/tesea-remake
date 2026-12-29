@@ -6,6 +6,8 @@ export default function LesIncubesPage() {
     <EntrepriseSubpageLayout
       title="Les incubés"
       description="Découvrez les talents et compétences formés."
+      heroImage="/images/herosections/incubé.jpg"
+      heroImageAlt="Incubés et talents PAPO"
       ctaLabel="Découvrir nos formations"
       ctaHref="/contact"
     >

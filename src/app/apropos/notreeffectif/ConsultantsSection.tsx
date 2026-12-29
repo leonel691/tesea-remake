@@ -2,133 +2,9 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Mail, User as UserIcon } from "lucide-react";
-import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
-
-const teamMembers = [
-  {
-    slug: "aboubakar-nkouandou",
-    name: "Aboubakar NKOUANDOU",
-    role: "Tech Lead / Lead Developer",
-    image: "/public/images/equipes/anoubakar-nkouandou.webp",
-    socials: {
-      linkedin: "https://linkedin.com/in/alexdiallo",
-      github: "https://github.com/alexdiallo",
-      mail: "mailto:aboubakar-nkouandou@te-sea.com",
-    },
-    isTechLead: true,
-  },
-  {
-    slug: "yan-gongang",
-    name: "YAN GONGANG",
-    role: "Fullstack Developer",
-    image: "/images/yan-gongang.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:yan-gongang@te-sea.com",
-    },
-  },
-  {
-    slug: "harlette-denebeye",
-    name: "Harlette DENEBEYE",
-    role: "AI Specialist & Data Scientist",
-    image: "/images/harlette-denebeye.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:harlette-denebeye@te-sea.com",
-    },
-  },
-  {
-    slug: "pafing-djine",
-    name: "Pafing DJINE",
-    role: "Senior Fullstack Developer",
-    image: "/images/pafing-djine.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:pafing-djine@te-sea.com",
-    },
-  },
-  {
-    slug: "vianney-kengne",
-    name: "Vianney KENGNE",
-    role: "Frontend Engineer",
-    image: "/images/vianney-kengne.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:vianney-kengne@te-sea.com",
-    },
-  },
-  {
-    slug: "ruxel-djeutchou",
-    name: "Ruxel DJEUTCHOU",
-    role: "Fullstack Developer",
-    image: "/images/ruxel-djeutchou.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:ruxel-djeutchou@te-sea.com",
-    },
-  },
-  {
-    slug: "rachelle-momo",
-    name: "Rachelle MOMO",
-    role: "Brand Designer",
-    image: "/images/rachelle-momo.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:rachelle-momo@te-sea.com",
-    },
-  },
-  {
-    slug: "ravel-nghomsi",
-    name: "Ravel NGHOMSI",
-    role: "DevOps & Cloud Engineer",
-    image: "/images/ravel-nghomsi.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:ravel-nghomsi@te-sea.com",
-    },
-  },
-    {
-    slug: "roslyne-chella",
-    name: "Roslyne CHELLA",
-    role: "Mobile App Developer",
-    image: "/images/roslyne-chella.jpg",
-    socials: {
-      linkedin: "https://linkedin.com",
-      github: "https://github.com",
-      mail: "mailto:roslyne-chella@te-sea.com",
-    },
-  }
-];
-
-const SocialLink = ({
-  href,
-  label,
-  icon: Icon,
-  external,
-}: {
-  href: string;
-  label: string;
-  icon: React.ElementType;
-  external?: boolean;
-}) => (
-  <Link
-    href={href}
-    target={external ? "_blank" : undefined}
-    rel={external ? "noopener noreferrer" : undefined}
-    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-[#F28837] hover:border-[#F28837] transition-colors"
-    aria-label={label}
-  >
-    <Icon className="h-4 w-4" aria-hidden="true" />
-  </Link>
-);
+import { teamMembers } from "../../../data/team-members";
 
 export const ConsultantsSection = () => {
   return (
@@ -164,11 +40,7 @@ export const ConsultantsSection = () => {
 
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:gap-10">
           {teamMembers.map((member) => (
-            <Link
-              key={member.slug}
-              href={`/equipe/${member.slug}`}
-              className="group relative"
-            >
+            <div key={member.slug} className="group relative">
               <article
                 className={`relative flex flex-col h-full rounded-3xl border p-1 shadow-xl transition duration-300 ${
                   member.isTechLead
@@ -194,53 +66,75 @@ export const ConsultantsSection = () => {
                     </div>
                   )}
                   <div
-                    className={`absolute inset-0 ${
-                      member.isTechLead ? "bg-[#8AE856]/20" : "bg-black/30"
-                    }`}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 bg-black/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
                   />
                   {/* Flèche de redirection bio (top-right) */}
                   <Link
-                    href={`/equipe/${member.slug}`}
-                    className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] shadow-lg transition-colors hover:bg-[#ff9b50] opacity-0 group-hover:opacity-100"
-                    aria-label={`Voir la bio de ${member.name}`}
+                    href={`/apropos/notreeffectif/${member.slug}`}
+                    className="absolute inset-0 z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#8AE856]"
+                    aria-label={`Voir le profil de ${member.name}`}
                   >
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] opacity-0 shadow-lg transition hover:bg-[#ff9b50] group-hover:opacity-100">
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </Link>
-                </div>
-
-                <div className="flex-1 flex flex-col items-center justify-between p-6 pt-4">
-                  <div className="text-center">
-                    <h3 className="text-lg font-bold text-white leading-tight">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-[#8AE856] font-medium">
-                      {member.role}
-                    </p>
+                  <div className="absolute inset-x-0 bottom-4 z-30 flex justify-center gap-3 opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
+                    <Link
+                      href={
+                        member.github ||
+                        `https://github.com/search?q=${encodeURIComponent(member.slug)}&type=users`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Rechercher ${member.name} sur GitHub`}
+                      title="Rechercher sur GitHub"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#101C2C]/90 text-white transition-colors hover:border-[#F28837] hover:bg-[#F28837]"
+                    >
+                      <FaGithub className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href={
+                        member.linkedin ||
+                        `https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent(member.name)}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Rechercher ${member.name} sur LinkedIn`}
+                      title="Rechercher sur LinkedIn"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#101C2C]/90 text-white transition-colors hover:border-[#F28837] hover:bg-[#F28837]"
+                    >
+                      <FaLinkedin className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href={`mailto:${member.email || `${member.slug}@te-sea.com`}`}
+                      aria-label={`E-mail de ${member.name}`}
+                      title="Envoyer un e-mail"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-[#101C2C]/90 text-white transition-colors hover:border-[#F28837] hover:bg-[#F28837]"
+                    >
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </Link>
                   </div>
                 </div>
 
-                {/* Icônes sociales au survol (bas de carte) */}
-                <div className="absolute inset-x-0 bottom-24 rounded-3xl p-3 bg-linear-to-t from-[#070a14] via-[#070a14]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center gap-3">
-                  <SocialLink
-                    href={member.socials.linkedin}
-                    label="LinkedIn"
-                    external
-                    icon={FaLinkedin}
-                  />
-                  <SocialLink
-                    href={member.socials.github}
-                    label="GitHub"
-                    external
-                    icon={FaGithub}
-                  />
-                  <SocialLink
-                    href={member.socials.mail}
-                    label="Email"
-                    icon={Mail}
-                  />
+                <div className="flex flex-1 flex-col items-center justify-between p-6 pt-4">
+                  <div className="text-center">
+                    <Link
+                      href={`/apropos/notreeffectif/${member.slug}`}
+                      className="rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8AE856]"
+                    >
+                      <h3 className="text-lg font-bold text-white leading-tight">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#8AE856] font-medium">
+                        {member.role}
+                      </p>
+                    </Link>
+                  </div>
                 </div>
-              </article>
-            </Link>
+
+            </article>
+            </div>
           ))}
         </div>
       </div>

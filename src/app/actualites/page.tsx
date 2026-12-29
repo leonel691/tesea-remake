@@ -5,6 +5,7 @@ import { articles } from "../../data/articles";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import HeroBackgroundImage from "../../components/HeroBackgroundImage";
 
 const categoryLabels = [
   "Tous",
@@ -53,6 +54,10 @@ export default function ActualitesPage() {
         aria-labelledby="blog-hero-title"
         className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-16 sm:py-20 lg:py-30 text-white"
       >
+        <HeroBackgroundImage
+          src="/images/herosections/actualité.jpg"
+          alt="Actualités et articles PAPO"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl"

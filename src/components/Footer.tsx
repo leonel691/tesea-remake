@@ -1,17 +1,10 @@
-"use client";
 import Link from "next/link";
-import { useState } from "react";
-import {
-  Globe,
-  ChevronsUpDown,
-  Send,
-  Users,
-} from "lucide-react";
+import { Send, Users } from "lucide-react";
 import Logo from "./Logo";
+import LanguageSelector from "./LanguageSelector";
+import FooterActionButton from "./FooterActionButton";
 
 export default function Footer() {
-  const [langue, setLangue] = useState("FR");
-
   return (
     <footer className="w-full bg-[#070a14] text-white border-t border-white/10 pt-16 pb-12 px-4 sm:px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
@@ -24,22 +17,8 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="relative inline-flex items-center self-start sm:self-center">
-            <Globe className="w-4 h-4 text-gray-400 absolute left-3 pointer-events-none" />
-            <select
-              value={langue}
-              onChange={(e) => setLangue(e.target.value)}
-              aria-label="Choisir la langue"
-              className="appearance-none bg-white/5 border border-white/10 hover:border-white/20 rounded-full pl-9 pr-8 py-1.5 text-xs font-semibold text-gray-200 focus:outline-none focus:border-[#8AE856] cursor-pointer transition-colors"
-            >
-              <option value="FR" className="bg-[#101C2C] text-white">
-                FR
-              </option>
-              <option value="EN" className="bg-[#101C2C] text-white">
-                EN
-              </option>
-            </select>
-            <ChevronsUpDown className="w-3.5 h-3.5 text-gray-400 absolute right-2.5 pointer-events-none" />
+          <div className="self-start sm:self-center">
+            <LanguageSelector dropUp />
           </div>
         </div>
 
@@ -49,7 +28,7 @@ export default function Footer() {
               Information générale
             </h3>
             <Link
-              href="#qui-sommes-nous"
+              href="/apropos/quisommesnous"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Qui sommes-nous ?
@@ -61,19 +40,19 @@ export default function Footer() {
               Contact &amp; Démo
             </Link>
             <Link
-              href="#notre-effectif"
+              href="/apropos/notreeffectif"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Notre Effectif
             </Link>
             <Link
-              href="#nos-incubes"
+              href="/apropos/lesincubes#talents"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Nos Incubés
             </Link>
             <Link
-              href="#mentions-legales"
+              href="/mentions-legales"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Mentions légales
@@ -84,36 +63,36 @@ export default function Footer() {
             <h3 className="text-[11px] font-bold uppercase tracking-widest text-gray-500 mb-1">
               Nos Formulaires
             </h3>
-            <Link
-              href="#demande-projet"
+            <FooterActionButton
+              action="project"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Demande de Projet
-            </Link>
-            <Link
-              href="#candidature-stage"
+            </FooterActionButton>
+            <FooterActionButton
+              action="internship"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Candidature de Stage
-            </Link>
-            <Link
-              href="#inscription-formation"
+            </FooterActionButton>
+            <FooterActionButton
+              action="training"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Inscription Formation
-            </Link>
-            <Link
-              href="#consultation-expert"
+            </FooterActionButton>
+            <FooterActionButton
+              action="expert"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Consultation Expert
-            </Link>
-            <Link
-              href="#recruter-talent"
+            </FooterActionButton>
+            <FooterActionButton
+              action="talent"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Recruter un Talent
-            </Link>
+            </FooterActionButton>
           </div>
 
           <div className="flex flex-col gap-3">
@@ -185,7 +164,7 @@ export default function Footer() {
               <Send className="w-4 h-4" />
             </Link>
             <Link
-              href="#communaute"
+              href="/apropos/lesincubes#talents"
               aria-label="Communauté PAPO"
               className="hover:text-[#8AE856] transition-colors"
             >

@@ -104,7 +104,7 @@ export const EcosystemVisionPhilosophy = () => {
                 Et ce n&apos;est que le début de l&apos;aventure !
               </h3>
               <p className="text-sm font-semibold leading-relaxed text-gray-200 sm:text-base">
-                La plateforme Te-Sea s&apos;étoffe continuellement au rythme des besoins de ses partenaires.
+                La plateforme PAPO s&apos;étoffe continuellement au rythme des besoins de ses partenaires.
               </p>
               <p className="text-xs leading-relaxed text-gray-400 sm:text-sm">
                 De nouvelles briques cloud natives, des pipelines d&apos;IA générative et des programmes d&apos;incubation immersifs enrichissent régulièrement notre offre.
@@ -114,7 +114,7 @@ export const EcosystemVisionPhilosophy = () => {
                 <button type="button" onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))} className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-6 py-3 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
                   <span>DÉMARRER UN PROJET</span><span aria-hidden="true">→</span>
                 </button>
-                <Link href="#philosophie" className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-300 transition hover:text-[#F28837] sm:text-sm">
+                <Link href="#why-choose-title" className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-300 transition hover:text-[#F28837] sm:text-sm">
                   <span>Découvrez nos garanties</span><span aria-hidden="true">↓</span>
                 </Link>
               </div>
@@ -182,7 +182,7 @@ export const EcosystemVisionPhilosophy = () => {
                 title: "Notre Manifeste",
                 icon: "manifest",
                 lead: "Nous croyons qu'un écosystème d'incubation doit être un lieu d'élévation, pas de dépendance.",
-                description: "Te-Sea forme, outille et accompagne les équipes qui construisent les produits de demain — sans verrou, sans boîte noire, sans dette cachée. Notre rôle : transmettre les bons réflexes et laisser chaque équipe autonome.",
+                description: "PAPO forme, outille et accompagne les équipes qui construisent les produits de demain — sans verrou, sans boîte noire, sans dette cachée. Notre rôle : transmettre les bons réflexes et laisser chaque équipe autonome.",
                 points: ["Accompagner sans remplacer, former sans asservir", "Construire avec, pas pour : la co-création est notre méthode", "Documenter, transmettre, rendre l'autonomie à l'équipe"],
               },
             ].map((card) => (

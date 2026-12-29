@@ -16,7 +16,7 @@ export const ImpactStatsSection = () => {
       className="w-full overflow-hidden border-t border-white/10 bg-[#0b1021] pt-16 text-white sm:pt-20"
     >
       <h2 id="impact-stats-title" className="sr-only">
-        Chiffres clés et impact de Te-Sea
+        Chiffres clés et impact de PAPO
       </h2>
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
@@ -41,7 +41,7 @@ export const ImpactStatsSection = () => {
 
               <h3 className="mt-6 text-base font-bold leading-snug text-white">
                 Plus de 8 entreprises sur 10 considèrent l&apos;incubation
-                Te-Sea déterminante pour leur accélération.
+                PAPO déterminante pour leur accélération.
               </h3>
 
               <p className="mt-3 text-xs leading-relaxed text-gray-300">
@@ -51,7 +51,7 @@ export const ImpactStatsSection = () => {
             </div>
 
             <p className="mt-5 border-t border-white/10 pt-3 text-[11px] text-gray-500">
-              Source : Baromètre Innovation &amp; Transformation Te-Sea (2025)
+              Source : Baromètre Innovation &amp; Transformation PAPO (2025)
             </p>
           </article>
 
@@ -104,7 +104,7 @@ export const ImpactStatsSection = () => {
             </div>
 
             <p className="mt-5 border-t border-white/10 pt-3 text-[11px] text-gray-500">
-              Source : Étude d&apos;impact Logiciel Te-Sea 2025
+              Source : Étude d&apos;impact Logiciel PAPO 2025
             </p>
           </article>
 
@@ -152,7 +152,7 @@ export const ImpactStatsSection = () => {
             </div>
 
             <p className="mt-5 border-t border-white/10 pt-3 text-[11px] text-gray-500">
-              Source : Référentiel Environnements Cloud Te-Sea 2025
+              Source : Référentiel Environnements Cloud PAPO 2025
             </p>
           </article>
         </div>

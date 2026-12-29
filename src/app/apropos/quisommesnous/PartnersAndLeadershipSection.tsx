@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -147,10 +149,10 @@ export const PartnersAndLeadershipSection = () => {
                 projets technologiques.
               </p>
             </div>
-            <Link href="/contact" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+            <button type="button" onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))} className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
               <span>DEVENONS PARTENAIRES</span>
               <span aria-hidden="true">→</span>
-            </Link>
+            </button>
           </div>
         </div>
       </section>
@@ -176,8 +178,8 @@ export const PartnersAndLeadershipSection = () => {
                 <div className="relative">
                   <div className="h-32 w-32 overflow-hidden rounded-full border-2 border-[#F28837] bg-white/4 p-1 shadow-lg sm:h-36 sm:w-36">
                     <Image
-                      src="/images/team/nkouandou-aboubakar.jpg"
-                      alt="NKouandou Aboubakar - CEO & Fondateur de Te-Sea"
+                      src="/images/notreeffectifs/aboubakar-nkouandou.webp"
+                      alt="NKouandou Aboubakar - CEO & Fondateur de PAPO"
                       width={288}
                       height={288}
                       sizes="144px"
@@ -206,12 +208,12 @@ export const PartnersAndLeadershipSection = () => {
                 <p className="text-sm leading-relaxed text-gray-200 sm:text-base">
                   Ingénieur de formation et entrepreneur engagé, Kouandou
                   Aboubakar conçoit des solutions numériques robustes, éthiques
-                  et scalables. Avant de fonder Te-Sea, il a orchestré de
+                  et scalables. Avant de fonder PAPO, il a orchestré de
                   multiples architectures visant l&apos;autonomie technologique et
                   la souveraineté des données.
                 </p>
                 <p className="text-xs leading-relaxed text-gray-400 sm:text-sm">
-                  Sous sa direction, Te-Sea s&apos;affirme comme un pôle de
+                  Sous sa direction, PAPO s&apos;affirme comme un pôle de
                   référence alliant ingénierie logicielle d&apos;élite,
                   formation tech et accompagnement opérationnel des startups.
                 </p>

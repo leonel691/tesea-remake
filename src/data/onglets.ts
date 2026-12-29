@@ -32,49 +32,49 @@ export const entreprisePages: MenuPage[] = [
     titre: "Qui sommes-nous",
     description: "Une équipe produit et tech orientée Impact.",
     href: "/apropos/quisommesnous",
-    image: "/illustrations/qui-sommes-nous.svg",
+    image: "/images/herosections/quisommesnous.jpg",
   },
   {
     id: "notre-effectif",
     titre: "Notre Effectif",
     description: "Organigramme et équipe dirigeante.",
     href: "/apropos/notreeffectif",
-    image: "/illustrations/notre-effectif.svg",
+    image: "/images/herosections/notreeffectif.jpg",
   },
   {
     id: "partenariats",
     titre: "Partenariats",
     description: "Collaboration durable avec nos partenaires.",
     href: "/apropos/quisommesnous#ecosystem",
-    image: "/illustrations/partenariats.svg",
+    image: "/images/herosections/partenariat.jpg",
   },
   {
     id: "vision",
     titre: "Vision",
     description: "Innovation responsable au service des organisations.",
     href: "/apropos/quisommesnous#philosophie",
-    image: "/illustrations/vision.svg",
+    image: "/images/herosections/vision.jpeg",
   },
   {
     id: "les-incubes",
     titre: "Les incubés",
     description: "Découvrez les talents et compétences formés.",
     href: "/apropos/lesincubes",
-    image: "/illustrations/les-incubes.svg",
+    image: "/images/herosections/incubé.jpg",
   },
   {
     id: "nos-realisations",
     titre: "Nos Réalisations",
     description: "Découvrez les projets concrets livrés.",
     href: "/apropos/nosrealisations",
-    image: "/illustrations/nos-realisations.svg",
+    image: "/images/herosections/realisation.jpg",
   },
   {
     id: "actualites-blog",
     titre: "Actualités & Blog",
     description: "Dernières annonces et articles.",
     href: "/actualites",
-    image: "/illustrations/actualites-blog.svg",
+    image: "/images/herosections/actualité.jpg",
   },
 ];
 
@@ -85,7 +85,7 @@ export const polesPages: MenuPage[] = [
     description:
       "Solutions informatiques, analyse de données, API & intégrations, IA.",
     href: "/poles/pole1",
-    image: "/illustrations/innovation.svg",
+    image: "/images/herosections/poles/innovation-pole1.jpg",
   },
   {
     id: "pole-02",
@@ -93,7 +93,7 @@ export const polesPages: MenuPage[] = [
     description:
       "Direction talents, matching profils, réseau d'experts, formation.",
     href: "/poles/pole2",
-    image: "/illustrations/talents.svg",
+    image: "/images/herosections/poles/talent-pole2.jpg",
   },
   {
     id: "pole-03",
@@ -101,7 +101,7 @@ export const polesPages: MenuPage[] = [
     description:
       "Accompagnement, idéation & cadrage, prototypage rapide, hébergement.",
     href: "/poles/pole3",
-    image: "/illustrations/incubation.svg",
+    image: "/images/herosections/poles/incubation-pole3.jpg",
   },
   {
     id: "pole-04",
@@ -109,7 +109,7 @@ export const polesPages: MenuPage[] = [
     description:
       "Développement web & mobile, maintenance évolutive, orientation pro.",
     href: "/poles/pole4",
-    image: "/illustrations/solutions.svg",
+    image: "/images/herosections/poles/solution-pole4.jpg",
   },
 ];
 

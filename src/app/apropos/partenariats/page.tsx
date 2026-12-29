@@ -26,12 +26,12 @@ export default function PartenariatsPage() {
       <section className="px-4 py-16 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F28837]">Collaborer avec Te-Sea</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F28837]">Collaborer avec PAPO</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               Des collaborations construites dans la durée.
             </h2>
             <p className="mt-4 text-sm leading-6 text-gray-400 sm:text-base">
-              Te-Sea travaille avec ses partenaires pour accompagner les
+              PAPO travaille avec ses partenaires pour accompagner les
               organisations et les talents selon leurs besoins, de la réflexion
               à la mise en œuvre.
             </p>

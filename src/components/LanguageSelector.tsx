@@ -1,10 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown, Globe } from "lucide-react";
 
-export default function LanguageSelector() {
-  const [language, setLanguage] = useState("FR");
+type Language = "FR" | "EN";
+
+const LANGUAGE_STORAGE_KEY = "te-sea-language";
+const LANGUAGE_EVENT = "te-sea:language-change";
+
+function getLanguageSnapshot(): Language {
+  const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+  return storedLanguage === "EN" ? "EN" : "FR";
+}
+
+function subscribeToLanguage(callback: () => void) {
+  const syncLanguage = () => callback();
+  window.addEventListener(LANGUAGE_EVENT, syncLanguage);
+  window.addEventListener("storage", syncLanguage);
+  return () => {
+    window.removeEventListener(LANGUAGE_EVENT, syncLanguage);
+    window.removeEventListener("storage", syncLanguage);
+  };
+}
+
+export default function LanguageSelector({ dropUp = false }: { dropUp?: boolean }) {
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    () => "FR",
+  );
   const [isOpen, setIsOpen] = useState(false);
   const selectorRef = useRef<HTMLDivElement>(null);
 
@@ -51,16 +75,21 @@ export default function LanguageSelector() {
         <div
           role="listbox"
           aria-label="Langues disponibles"
-          className="absolute right-0 top-full z-[60] mt-2 min-w-32 overflow-hidden rounded-xl border border-white/10 bg-[#101C2C] p-1.5 shadow-xl shadow-black/30"
+          className={`absolute right-0 z-60 min-w-32 overflow-hidden rounded-xl border border-white/10 bg-[#101C2C] p-1.5 shadow-xl shadow-black/30 ${
+            dropUp ? "bottom-full mb-2" : "top-full mt-2"
+          }`}
         >
-          {["FR", "EN"].map((option) => (
+          {(["FR", "EN"] as const).map((option) => (
             <button
               key={option}
               type="button"
               role="option"
               aria-selected={language === option}
               onClick={() => {
-                setLanguage(option);
+                window.localStorage.setItem(LANGUAGE_STORAGE_KEY, option);
+                window.dispatchEvent(
+                  new CustomEvent(LANGUAGE_EVENT, { detail: option }),
+                );
                 setIsOpen(false);
               }}
               className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
