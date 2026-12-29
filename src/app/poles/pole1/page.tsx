@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import PolePageLayout from "@/src/components/PolePageLayout";
+import Navbar from "@/src/components/Navbar";
+import Footer from "@/src/components/Footer";
 import { getPoleBySlug } from "@/src/data/poles-content";
+import Pole1Content from "./Pole1Content";
 
 const pole = getPoleBySlug("pole1")!;
 
@@ -10,5 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default function Pole1Page() {
-  return <PolePageLayout pole={pole} />;
+  return (
+    <div className="min-h-screen bg-[#070a14] text-white">
+      <Navbar />
+      <main>
+        <Pole1Content />
+      </main>
+      <Footer />
+    </div>
+  );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { ArrowRight, Check } from "lucide-react";
 
 export default function HeroSection() {
@@ -22,21 +24,26 @@ export default function HeroSection() {
         </p>
 
         <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-          <a
-            href="/contact"
-            className="flex items-center justify-center gap-2 rounded-full border border-[#F28837] px-2 py-3 font-semibold text-white transition hover:bg-[#F28837] sm:min-w-52"
-          >
-            Découvrez nos services
-          </a>
-          <a
-            href="/contact"
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new Event("te-sea:open-expert-help"),
+              )
+            }
             className="flex items-center group hover:text-[#F28837] hover:bg-white justify-center gap-2 rounded-full bg-[#F28837] px-3 py-3 font-semibold text-white transition sm:min-w-52"
           >
-            Prendre rendez vous
+            Prendre rendez-vous
             <ArrowRight
               aria-hidden="true"
               className="h-6 w-6 p-[0.2rem] group-hover:text-white rounded-full group-hover:bg-[#F28837] text-white"
             />
+          </button>
+          <a
+            href="/#ecosystem"
+            className="flex items-center justify-center gap-2 rounded-full border border-[#F28837] px-2 py-3 font-semibold text-white transition hover:bg-[#F28837] sm:min-w-52"
+          >
+            Découvrez nos services
           </a>
         </div>
 
@@ -60,35 +67,42 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-      <a
-        href="/contact"
-        className="absolute bottom-0 left-1/2 z-9 w-screen -translate-x-1/2 bg-[#9AE654] text-[#14200c]"
-      >
-        <span className="mx-auto flex w-full max-w-7xl flex-col gap-4 p-4 sm:p-6 lg:flex-row lg:items-center lg:gap-8 lg:p-8">
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-9 sm:inset-x-6 sm:bottom-6 lg:inset-x-8 lg:bottom-8">
+        <div className="mx-auto w-full max-w-7xl overflow-hidden rounded-2xl border border-white/10 bg-[#101C2C] p-1.5 shadow-xl shadow-black/40">
+          <span className="flex w-full flex-col gap-4 rounded-xl p-4 sm:p-6 lg:flex-row lg:items-center lg:gap-8 lg:p-8">
           <span className="flex items-center gap-4 sm:gap-6">
             <img
               src="/announcement-visual.svg"
               alt="Illustration d'une fusée qui décolle"
               width="160"
               height="160"
-              className="h-28 w-28 shrink-0 rounded-2xl object-cover sm:h-36 sm:w-36"
+              className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28"
             />
             <span className="flex min-w-0 flex-col gap-2 lg:flex-1">
               <span className="text-lg font-bold leading-tight sm:text-2xl lg:text-3xl">
                 Votre prochaine idée peut aller loin.
               </span>
-              <span className="text-sm leading-5 text-[#31501e] sm:text-base sm:leading-6">
+              <span className="text-sm leading-5 text-gray-300 sm:text-base sm:leading-6">
                 Faites équipe avec PAPO Incubator pour trouver les talents,
                 les conseils et l’accompagnement qu’il vous faut.
               </span>
             </span>
           </span>
-          <span className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#14200c] px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-[#263b19] lg:w-auto lg:shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(
+                new Event("te-sea:open-project-help"),
+              )
+            }
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8AE856] px-5 py-3 text-center font-semibold text-[#111827] transition-colors hover:brightness-95 lg:w-auto lg:shrink-0"
+          >
             Parlons de votre projet
             <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+          </button>
           </span>
-        </span>
-      </a>
+        </div>
+      </div>
     </section>
   );
 }

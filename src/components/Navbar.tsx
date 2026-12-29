@@ -14,6 +14,13 @@ import { onglets } from "../data/onglets";
 export default function Navbar() {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
+  const [helpInitialAction, setHelpInitialAction] = useState<
+    | "Lancer un projet"
+    | "Parler à un expert"
+    | "Demander un talent"
+    | "Demander un stage"
+    | undefined
+  >();
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const helpPopoverRef = useRef<HTMLDivElement>(null);
   //   raccourci pour ouvrir le searchpanel ctrl+k
@@ -64,6 +71,44 @@ export default function Navbar() {
     document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
   }, [isHelpOpen]);
+
+  useEffect(() => {
+    const openProjectHelp = () => {
+      setIsSearchOpen(false);
+      setActiveDropdown(null);
+      setHelpInitialAction("Lancer un projet");
+      setIsHelpOpen(true);
+    };
+
+    window.addEventListener("te-sea:open-project-help", openProjectHelp);
+    const openExpertHelp = () => {
+      setIsSearchOpen(false);
+      setActiveDropdown(null);
+      setHelpInitialAction("Parler à un expert");
+      setIsHelpOpen(true);
+    };
+    const openTalentHelp = () => {
+      setIsSearchOpen(false);
+      setActiveDropdown(null);
+      setHelpInitialAction("Demander un talent");
+      setIsHelpOpen(true);
+    };
+    const openInternshipHelp = () => {
+      setIsSearchOpen(false);
+      setActiveDropdown(null);
+      setHelpInitialAction("Demander un stage");
+      setIsHelpOpen(true);
+    };
+    window.addEventListener("te-sea:open-expert-help", openExpertHelp);
+    window.addEventListener("te-sea:open-talent-help", openTalentHelp);
+    window.addEventListener("te-sea:open-internship-help", openInternshipHelp);
+    return () => {
+      window.removeEventListener("te-sea:open-project-help", openProjectHelp);
+      window.removeEventListener("te-sea:open-expert-help", openExpertHelp);
+      window.removeEventListener("te-sea:open-talent-help", openTalentHelp);
+      window.removeEventListener("te-sea:open-internship-help", openInternshipHelp);
+    };
+  }, []);
 
   return (
     <div className="fixed inset-x-0 top-0 z-50 h-14 w-full border-b border-white/10 bg-[#070a14] px-4 lg:h-16 lg:px-6">
@@ -199,11 +244,14 @@ export default function Navbar() {
                   <X aria-hidden="true" className="h-4 w-4" />
                 </button>
               </div>
-              <SearchHelpActions />
+              <SearchHelpActions initialAction={helpInitialAction} />
             </section>
           )}
           <PillButton
-            onClick={() => setIsHelpOpen((open) => !open)}
+            onClick={() => {
+              setHelpInitialAction(undefined);
+              setIsHelpOpen((open) => !open);
+            }}
             expanded={isHelpOpen}
             controls="help-popover"
             className="shadow-lg shadow-black/30"

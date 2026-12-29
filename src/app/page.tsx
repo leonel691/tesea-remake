@@ -59,7 +59,7 @@ export default function Home() {
     <div className="">
       <Navbar />
       <HeroSection />
-      <section className="w-full bg-[#070a14] py-16 px-4 sm:px-6 lg:px-12">
+      <section id="ecosystem" className="w-full scroll-mt-16 bg-[#070a14] py-16 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-6">
             <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
@@ -307,7 +307,7 @@ export default function Home() {
 
               <div className="flex flex-wrap items-center gap-6 mb-10">
                 <a
-                  href="#identite"
+                  href="/apropos/quisommesnous"
                   className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 border border-[#f28837] ring-1 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
                 >
                   <span>En savoir plus</span>
@@ -500,7 +500,7 @@ export default function Home() {
                   Besoin de services sur mesure ?
                 </p>
                 <a
-                  href="#contact"
+                  href="/contact"
                   className="inline-block text-sm font-extrabold text-[#f28837] underline decoration-[#f28837] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
                 >
                   Contactez-nous
@@ -683,13 +683,14 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#incubateur"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
                       className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Découvrir l&apos;incubateur</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -765,13 +766,14 @@ export default function Home() {
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#talents"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
                       className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Explorer les talents</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -818,13 +820,14 @@ export default function Home() {
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#hebergement"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
                       className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Voir l&apos;offre</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -879,13 +882,14 @@ export default function Home() {
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#apis"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-expert-help"))}
                       className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Tester les APIs</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -925,13 +929,14 @@ export default function Home() {
                   </div>
 
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#formations"
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event("te-sea:open-internship-help"))}
                       className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Voir les programmes</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -1022,13 +1027,18 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    <a
-                      href="#demarrer-projet"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        window.dispatchEvent(
+                          new Event("te-sea:open-project-help"),
+                        )
+                      }
                       className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
                     >
                       <span>Démarrer un projet</span>
                       <span>→</span>
-                    </a>
+                    </button>
                     <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-gray-400">
                       Détails
                     </span>
@@ -1061,7 +1071,7 @@ export default function Home() {
               </p>
 
               <a
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
                 <span>Nous Contacter</span>
@@ -1448,7 +1458,7 @@ export default function Home() {
 
             <div className="lg:pb-1">
               <a
-                href="#blog"
+                href="/actualites"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
               >
                 <span>Voir tout le blog</span>
@@ -1491,7 +1501,7 @@ export default function Home() {
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Équipe PAPO</span>
                 <a
-                  href="#article-1"
+                  href="/blog/ceremonie-officielle-remise-attestations-incubes-papo"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →
@@ -1531,7 +1541,7 @@ export default function Home() {
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Samba Nkouam</span>
                 <a
-                  href="#article-2"
+                  href="/blog/lancement-bootcamps-2026-fullstack-ia"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →
@@ -1571,7 +1581,7 @@ export default function Home() {
               <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between text-xs">
                 <span className="text-gray-400">Équipe Direction PAPO</span>
                 <a
-                  href="#article-3"
+                  href="/blog/incubation-papo-5-nouvelles-startups-studio"
                   className="font-bold text-white hover:text-[#8AE856] transition-colors"
                 >
                   Lire →

@@ -54,7 +54,7 @@ export default function Footer() {
               Qui sommes-nous ?
             </a>
             <a
-              href="#contact-demo"
+              href="/contact"
               className="text-xs sm:text-[13px] text-gray-300 hover:text-[#8AE856] transition-colors"
             >
               Contact &amp; Démo

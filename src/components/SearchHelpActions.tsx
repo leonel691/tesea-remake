@@ -275,8 +275,24 @@ function paymentMethodClass(method: Exclude<PaymentMethod, "">, selected: boolea
   ].join(" ");
 }
 
-export default function SearchHelpActions() {
-  const [selectedAction, setSelectedAction] = useState<HelpAction | null>(null);
+export default function SearchHelpActions({
+  initialAction,
+}: {
+  initialAction?: "Lancer un projet" | "Parler à un expert" | "Demander un talent" | "Demander un stage";
+} = {}) {
+  const [selectedAction, setSelectedAction] = useState<HelpAction | null>(
+    initialAction
+      ? actions.find((action) => action.label === initialAction) ?? null
+      : null,
+  );
+  useEffect(() => {
+    if (!initialAction) return;
+    const action =
+      actions.find((item) => item.label === initialAction) ?? null;
+    if (!action) return;
+    setSelectedAction(action);
+    setStep(1);
+  }, [initialAction]);
   const [step, setStep] = useState(1);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [internshipType, setInternshipType] = useState<InternshipType>("professional");
