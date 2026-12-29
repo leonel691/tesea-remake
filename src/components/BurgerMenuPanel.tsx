@@ -20,7 +20,7 @@ export default function BurgerMenuPanel({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) onClose();
         e.stopPropagation();
       }}
-      className="fixed inset-0 z-10 flex w-full flex-col items-center justify-end bg-white/10"
+      className="fixed inset-0 z-[100] flex w-full flex-col items-center justify-end bg-white/10"
     >
       <div className="max-h-[calc(100dvh-4rem)] w-screen overflow-y-auto rounded-3xl border border-white/20 bg-[#070a14]">
         <div className="p-4 flex flex-col w-full gap-4 text-white">

@@ -12,17 +12,17 @@ export default function HeroBackgroundImage({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 z-0 w-full overflow-hidden sm:w-[82%]"
+      className="pointer-events-none absolute inset-0 z-0 w-full overflow-hidden sm:inset-y-0 sm:right-0 sm:left-auto sm:w-[82%]"
     >
       <Image
         fill
         src={src}
         alt={alt}
         priority
-        sizes="(max-width: 640px) 100vw, 82vw"
-        className="object-cover object-right"
+        sizes="(max-width: 639px) 100vw, 82vw"
+        className="object-cover object-[62%_center] sm:object-right"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#070a14] via-[#070a14]/85 to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,10,20,0.94)_0%,rgba(7,10,20,0.88)_35%,rgba(7,10,20,0.72)_68%,rgba(7,10,20,0.5)_100%)] sm:bg-gradient-to-r sm:from-[#070a14] sm:via-[#070a14]/85 sm:to-transparent" />
     </div>
   );
 }

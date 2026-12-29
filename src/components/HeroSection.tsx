@@ -92,7 +92,7 @@ export default function HeroSection() {
           </span>
           <Link
             href="/contact"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8AE856] px-5 py-3 text-center font-semibold text-[#111827] transition-colors hover:brightness-95 lg:w-auto lg:shrink-0"
+            className="pointer-events-auto flex min-h-11 w-full touch-manipulation items-center justify-center gap-2 rounded-xl bg-[#8AE856] px-5 py-3 text-center font-semibold text-[#111827] transition-colors hover:brightness-95 lg:w-auto lg:shrink-0"
           >
             Parlons de votre projet
             <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />

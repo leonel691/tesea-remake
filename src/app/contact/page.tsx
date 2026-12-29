@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Check, ChevronDown, Mail, MessageCircle, Send } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import HeroBackgroundImage from "../../components/HeroBackgroundImage";
 
 const contactTopics = [
   "Demander un stage",
@@ -48,6 +48,10 @@ export default function ContactPage() {
         aria-labelledby="contact-hero-title"
         className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-14 sm:py-16 lg:py-40 text-white"
       >
+        <HeroBackgroundImage
+          src="/images/herosections/contact.jpg"
+          alt="Contactez l’équipe PAPO"
+        />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#F28837]/10 blur-3xl"
@@ -100,17 +104,6 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-6 flex justify-start lg:justify-end">
-              <div className="w-full max-w-110 overflow-hidden rounded-3xl border border-white/10 bg-white/3 p-2 shadow-2xl">
-                <Image
-                  src=""
-                  alt="Lettres de Scrabble épelant Contact Us"
-                  width={880}
-                  height={480}
-                  className="h-52 w-full rounded-2xl object-cover sm:h-60"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>

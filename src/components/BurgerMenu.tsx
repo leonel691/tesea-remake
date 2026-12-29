@@ -10,7 +10,7 @@ export default function BurgerMenu({
       type="button"
       onClick={onClick}
       aria-label="Ouvrir le menu"
-      className="flex h-10 w-10 items-center justify-center"
+      className="relative z-20 flex h-11 w-11 touch-manipulation items-center justify-center"
     >
       <svg
         aria-hidden="true"

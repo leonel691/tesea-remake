@@ -12,7 +12,7 @@ export default function SearchNavbar({
         type="button"
         onClick={onClick}
         aria-label="Ouvrir la recherche"
-        className="flex items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 p-2 transition-all duration-200 hover:border-[#F28837] hover:bg-[#F28837]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28837]"
+        className="relative z-20 flex h-11 w-11 touch-manipulation items-center justify-center gap-2 rounded-md border border-white/20 bg-white/10 p-2 transition-all duration-200 hover:border-[#F28837] hover:bg-[#F28837]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28837]"
       >
         <span className="hidden text-[1rem] text-gray-300/80 lg:flex">
           <Command className="w-4" />+k
