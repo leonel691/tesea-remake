@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import {
-  Linkedin,
-  Github,
+  ExternalLink,
   Mail,
   User as UserIcon,
 } from "lucide-react";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 
 const teamMembers = [
   {
@@ -111,8 +111,26 @@ const teamMembers = [
   },
 ];
 
-const SocialIcon = ({ icon }: { icon: React.ElementType }) => (
-  <icon className="h-4 w-4" aria-hidden="true" />
+const SocialLink = ({
+  href,
+  label,
+  icon: Icon,
+  external,
+}: {
+  href: string;
+  label: string;
+  icon: React.ElementType;
+  external?: boolean;
+}) => (
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-[#F28837] hover:border-[#F28837] transition-colors"
+    aria-label={label}
+  >
+    <Icon className="h-4 w-4" aria-hidden="true" />
+  </a>
 );
 
 export const ConsultantsSection = () => {
@@ -147,7 +165,7 @@ export const ConsultantsSection = () => {
           </p>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 lg:gap-10">
           {teamMembers.map((member) => (
             <Link
               key={member.slug}
@@ -155,7 +173,7 @@ export const ConsultantsSection = () => {
               className="group relative"
             >
               <article
-                className={`relative overflow-hidden rounded-3xl border p-1.5 shadow-xl transition duration-300 ${
+                className={`relative flex flex-col h-full rounded-3xl border p-1 shadow-xl transition duration-300 ${
                   member.isTechLead
                     ? "border-[#8AE856] bg-[#070a14]/60"
                     : "border-white/10 bg-white/[0.02]"
@@ -165,16 +183,16 @@ export const ConsultantsSection = () => {
                     : "border-[#F28837]/50 bg-white/[0.05]"
                 }`}
               >
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-60 overflow-hidden rounded-3xl">
                   {member.image ? (
                     <img
                       src={member.image}
                       alt={member.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="h-full w-full flex items-center justify-center rounded-xl bg-[#101C2C]">
-                      <UserIcon className="h-12 w-12 text-gray-500" />
+                    <div className="h-full w-full flex items-center justify-center rounded-3xl bg-[#101C2C]">
+                      <UserIcon className="h-16 w-16 text-gray-500" />
                     </div>
                   )}
                   <div
@@ -183,43 +201,46 @@ export const ConsultantsSection = () => {
                         ? "bg-[#8AE856]/20"
                         : "bg-black/30"
                     }`} />
-                </div>
-
-                <div className="p-4">
-                  <h3 className="text-base font-bold text-white">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-xs text-gray-400">
-                    {member.role}
-                  </p>
-                </div>
-
-                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-[#070a14] via-[#070a14]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center gap-3">
+                  {/* Flèche de redirection bio (top-right) */}
                   <a
+                    href={`/equipe/${member.slug}`}
+                    className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] shadow-lg transition-colors hover:bg-[#ff9b50] opacity-0 group-hover:opacity-100"
+                    aria-label={`Voir la bio de ${member.name}`}
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="flex-1 flex flex-col items-center justify-between p-6 pt-4">
+                  <div className="text-center">
+                    <h3 className="text-lg font-bold text-white leading-tight">
+                      {member.name}
+                    </h3>
+                    <p className="mt-1 text-sm text-[#8AE856] font-medium">
+                      {member.role}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Icônes sociales au survol (bas de carte) */}
+                <div className="absolute inset-x-0 bottom-22 rounded-3xl p-3 bg-gradient-to-t from-[#070a14] via-[#070a14]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex justify-center gap-3">
+                  <SocialLink
                     href={member.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-[#F28837] hover:border-[#F28837] transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  <a
+                    label="LinkedIn"
+                    external
+                    icon={FaLinkedin}
+                  />
+                  <SocialLink
                     href={member.socials.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-[#F28837] hover:border-[#F28837] transition-colors"
-                    aria-label="GitHub"
-                  >
-                    <Github className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                  <a
+                    label="GitHub"
+                    external
+                    icon={FaGithub}
+                  />
+                  <SocialLink
                     href={member.socials.mail}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white hover:bg-[#F28837] hover:border-[#F28837] transition-colors"
-                    aria-label="Email"
-                  >
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                    label="Email"
+                    icon={Mail}
+                  />
                 </div>
               </article>
             </Link>

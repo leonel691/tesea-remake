@@ -95,7 +95,7 @@ export default function EquipeBioPage({ params }: { params: { slug: string } }) 
           href="/apropos/notreeffectif"
           className="inline-flex items-center gap-2 text-xs font-medium text-[#8AE856] mb-8 transition hover:text-white"
         >
-          ← Retour à l'équipe
+          ← Retour à l&apos;équipe
         </Link>
 
         <article className="rounded-3xl border border-white/10 bg-[#0b1021] p-8 sm:p-12 shadow-2xl">
