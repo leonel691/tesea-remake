@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TeSea
 
-## Getting Started
+Site web de présentation de TeSea, construit avec Next.js, React et Tailwind CSS.
+Il présente les pôles d’expertise, les actualités, les équipes, les partenaires,
+les réalisations et les contacts de l’entreprise.
 
-First, run the development server:
+## Fonctionnalités
+
+- Page d’accueil avec présentation de l’écosystème TeSea
+- Quatre pôles d’expertise : innovation, talents, incubation et solutions
+- Navigation desktop avec menus déroulants
+- Menu mobile et recherche avec raccourci clavier `Ctrl+K` / `Cmd+K`
+- Pages À propos : équipe, effectif, vision, partenariats, incubés et réalisations
+- Actualités, blog et fiches détaillées
+- Pages de contact et formulaires de demande
+- Pages dédiées aux membres de l’équipe
+- Interface responsive avec Tailwind CSS
+- Couleurs centralisées dans `src/app/globals.css`
+
+## Technologies
+
+- Next.js 16
+- React 19
+- TypeScript 5
+- Tailwind CSS 4
+- Lucide React et React Icons
+- Docker / Docker Compose
+
+## Prérequis
+
+- Node.js 26 (LTS) ou supérieur
+- npm
+- Docker et Docker Compose (optionnels)
+
+## Installation locale
+
+Installer les dépendances :
+
+```bash
+npm ci
+```
+
+Lancer le serveur de développement :
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est accessible à l’adresse [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts disponibles
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Serveur de développement
+npm run build    # Build de production
+npm run start    # Serveur Next.js de production
+npm run lint     # Analyse ESLint
+```
 
-## Learn More
+## Build de production
 
-To learn more about Next.js, take a look at the following resources:
+Créer le build :
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Puis lancer l’application :
 
-## Deploy on Vercel
+```bash
+npm run start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Exécution avec Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Construire et démarrer le conteneur :
+
+```bash
+docker compose up --build
+```
+
+Le site est disponible sur [http://localhost:3000](http://localhost:3000).
+L’image Docker utilise Node.js 26 Alpine pour les étapes d’installation, de build
+et d’exécution. Pour sélectionner un autre tag d’image Node.js, définissez
+`NODE_VERSION` dans l’environnement avant de lancer Compose.
+
+Pour exécuter les conteneurs en arrière-plan :
+
+```bash
+docker compose up --build -d
+```
+
+Pour arrêter les services :
+
+```bash
+docker compose down
+```
+
+## Structure du projet
+
+```text
+src/
+├── app/                 # Routes, pages et mise en page Next.js
+├── components/          # Composants réutilisables
+└── data/                # Données de navigation, pôles, équipe et actualités
+public/
+└── images/              # Images du site
+```
+
+## Routes principales
+
+- `/` : accueil
+- `/apropos/quisommesnous` : présentation de TeSea
+- `/apropos/notreeffectif` : équipe
+- `/apropos/lesincubes` : projets incubés
+- `/apropos/nosrealisations` : réalisations
+- `/apropos/partenariats` : partenariats
+- `/actualites` : actualités
+- `/blog/[slug]` : article de blog
+- `/poles/pole1` à `/poles/pole4` : pôles d’expertise
+- `/contact` : formulaire de contact
+- `/mentions-legales` : mentions légales
