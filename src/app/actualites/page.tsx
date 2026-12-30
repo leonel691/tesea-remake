@@ -52,7 +52,7 @@ export default function ActualitesPage() {
       <Navbar />
       <section
         aria-labelledby="blog-hero-title"
-        className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-16 sm:py-20 lg:py-30 text-white"
+        className="relative w-full overflow-hidden border-b border-white/10 bg-[var(--papo-background)] py-16 sm:py-20 lg:py-30 text-white"
       >
         <HeroBackgroundImage
           src="/images/herosections/actualité.jpg"
@@ -60,7 +60,7 @@ export default function ActualitesPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-xl -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--papo-orange)]/10 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
@@ -77,7 +77,7 @@ export default function ActualitesPage() {
           </p>
 
           <form className="mx-auto mt-8 max-w-lg">
-            <div className="flex items-center rounded-full border border-white/10 bg-white/4 p-1.5 shadow-lg transition focus-within:border-[#F28837]">
+            <div className="flex items-center rounded-full border border-white/10 bg-white/4 p-1.5 shadow-lg transition focus-within:border-[var(--papo-orange)]">
               <label htmlFor="newsletter-email" className="sr-only">
                 Votre adresse email
               </label>
@@ -92,7 +92,7 @@ export default function ActualitesPage() {
               />
               <button
                 type="submit"
-                className="shrink-0 rounded-full bg-[#F28837] px-6 py-2.5 text-sm font-semibold text-[#070a14] transition hover:bg-[#ff9b50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F28837]"
+                className="shrink-0 rounded-full bg-[var(--papo-orange)] px-6 py-2.5 text-sm font-semibold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--papo-orange)]"
               >
                 S&apos;inscrire
               </button>
@@ -106,7 +106,7 @@ export default function ActualitesPage() {
       >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
         <div className="mb-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-[#8AE856] uppercase">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[var(--papo-green)] uppercase">
             Le blog PAPO
           </p>
           <h2
@@ -138,14 +138,14 @@ export default function ActualitesPage() {
                   onClick={() => setActiveCategory(category.label)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-medium transition ${
                     isActive
-                      ? "bg-[#8AE856] font-semibold text-[#070a14]"
-                      : "border border-white/10 bg-white/[0.03] text-gray-300 hover:border-[#8AE856]/50 hover:text-[#8AE856]"
+                      ? "bg-[var(--papo-green)] font-semibold text-[var(--papo-background)]"
+                      : "border border-white/10 bg-white/[0.03] text-gray-300 hover:border-[var(--papo-green)]/50 hover:text-[var(--papo-green)]"
                   }`}
                 >
                   <span>{category.label}</span>
                   <span
                     className={`text-xs ${
-                      isActive ? "text-[#070a14]/80" : "text-gray-500"
+                      isActive ? "text-[var(--papo-background)]/80" : "text-gray-500"
                     }`}
                   >
                     ({category.count})
@@ -178,13 +178,13 @@ export default function ActualitesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Rechercher un article..."
-              className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2.5 pr-4 pl-10 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#8AE856]"
+              className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2.5 pr-4 pl-10 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-green)]"
             />
           </div>
         </div>
 
         {featuredArticle && (
-          <article className="mb-14 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#8AE856]/40 sm:p-7 lg:grid-cols-12 lg:gap-10">
+          <article className="mb-14 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[var(--papo-green)]/40 sm:p-7 lg:grid-cols-12 lg:gap-10">
             <div className="relative overflow-hidden rounded-2xl border border-white/10 lg:col-span-6">
               <picture>
                 <Image
@@ -198,7 +198,7 @@ export default function ActualitesPage() {
 
             <div className="flex flex-col justify-between space-y-5 lg:col-span-6">
               <div className="flex items-center gap-3 text-xs font-semibold tracking-wider uppercase">
-                <span className="rounded-md bg-[#F28837]/15 px-2.5 py-1 text-[#F28837]">
+                <span className="rounded-md bg-[var(--papo-orange)]/15 px-2.5 py-1 text-[var(--papo-orange)]">
                   {featuredArticle.category}
                 </span>
                 <span className="text-gray-500">• {featuredArticle.readTime}</span>
@@ -207,7 +207,7 @@ export default function ActualitesPage() {
               <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-snug">
                 <Link
                   href={`/blog/${featuredArticle.slug}`}
-                  className="transition hover:text-[#F28837]"
+                  className="transition hover:text-[var(--papo-orange)]"
                 >
                   {featuredArticle.title}
                 </Link>
@@ -219,7 +219,7 @@ export default function ActualitesPage() {
 
               <div className="flex items-center justify-between border-t border-white/10 pt-5">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-xs font-bold text-[#070a14]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--papo-orange)] text-xs font-bold text-[var(--papo-background)]">
                     {featuredArticle.author.charAt(0)}
                   </span>
                   <span className="text-xs font-medium text-gray-300">
@@ -229,7 +229,7 @@ export default function ActualitesPage() {
 
                 <Link
                   href={`/blog/${featuredArticle.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#F28837] transition hover:text-[#8AE856]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--papo-orange)] transition hover:text-[var(--papo-green)]"
                 >
                   Lire l’article
                   <span aria-hidden="true">→</span>
@@ -241,7 +241,7 @@ export default function ActualitesPage() {
 
         <div>
           <div className="mb-8">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#8AE856] uppercase">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[var(--papo-green)] uppercase">
               Les publications
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -260,7 +260,7 @@ export default function ActualitesPage() {
                   setActiveCategory("Tous");
                   setSearchQuery("");
                 }}
-                className="mt-4 rounded-full bg-[#F28837] px-5 py-2 text-sm font-semibold text-[#070a14] transition hover:bg-[#ff9b50]"
+                className="mt-4 rounded-full bg-[var(--papo-orange)] px-5 py-2 text-sm font-semibold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)]"
               >
                 Réinitialiser les filtres
               </button>
@@ -270,7 +270,7 @@ export default function ActualitesPage() {
               {gridArticles.map((article) => (
                 <article
                   key={article.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-[#8AE856]/40"
+                  className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-[var(--papo-green)]/40"
                 >
                   <div>
                     <div className="relative overflow-hidden rounded-2xl border border-white/10">
@@ -285,14 +285,14 @@ export default function ActualitesPage() {
                     </div>
 
                     <div className="mt-4 flex items-center gap-2.5 text-[11px] font-semibold tracking-wider uppercase">
-                      <span className="text-[#F28837]">{article.category}</span>
+                      <span className="text-[var(--papo-orange)]">{article.category}</span>
                       <span className="text-gray-500">• {article.readTime}</span>
                     </div>
 
                     <h3 className="mt-2 text-lg font-semibold leading-snug text-white">
                       <Link
                         href={`/blog/${article.slug}`}
-                        className="transition group-hover:text-[#F28837]"
+                        className="transition group-hover:text-[var(--papo-orange)]"
                       >
                         {article.title}
                       </Link>
@@ -307,7 +307,7 @@ export default function ActualitesPage() {
                     <span className="text-gray-400">{article.author}</span>
                     <Link
                       href={`/blog/${article.slug}`}
-                      className="inline-flex items-center gap-1 font-semibold text-[#F28837] transition hover:text-[#8AE856]"
+                      className="inline-flex items-center gap-1 font-semibold text-[var(--papo-orange)] transition hover:text-[var(--papo-green)]"
                     >
                       Lire
                       <span aria-hidden="true">→</span>

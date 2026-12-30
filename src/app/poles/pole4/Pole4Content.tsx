@@ -176,7 +176,7 @@ function Select({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="mt-0.5 flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#0b1021] px-3 py-2 text-left text-xs font-semibold text-white outline-none transition focus:border-[#F28837]"
+        className="mt-0.5 flex w-full items-center justify-between gap-2 rounded-xl border border-white/10 bg-[var(--papo-surface)] px-3 py-2 text-left text-xs font-semibold text-white outline-none transition focus:border-[var(--papo-orange)]"
       >
         <span className="truncate">{selected?.label ?? value}</span>
         <svg
@@ -198,7 +198,7 @@ function Select({
         <div
           role="listbox"
           aria-label={label}
-          className={`absolute z-30 mt-1.5 w-max max-w-[18rem] overflow-hidden rounded-xl border border-white/10 bg-[#101C2C] p-1.5 shadow-xl shadow-black/40 ${
+          className={`absolute z-30 mt-1.5 w-max max-w-[18rem] overflow-hidden rounded-xl border border-white/10 bg-[var(--papo-surface-raised)] p-1.5 shadow-xl shadow-black/40 ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >
@@ -216,7 +216,7 @@ function Select({
                 }}
                 className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   isActive
-                    ? "bg-[#F28837]/15 text-[#F28837]"
+                    ? "bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]"
                     : "text-gray-200 hover:bg-white/10"
                 }`}
               >
@@ -249,7 +249,7 @@ export default function Pole4Content() {
   const [paymentPhone, setPaymentPhone] = useState("");
 
   return (
-    <div className="w-full bg-[#070a14] text-white">
+    <div className="w-full bg-[var(--papo-background)] text-white">
       <section
         aria-labelledby="pole04-hero-title"
         className="relative border-b border-white/10 pt-20 pb-16 sm:pt-24 sm:pb-20"
@@ -261,7 +261,7 @@ export default function Pole4Content() {
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-4 py-1 text-[10px] font-extrabold tracking-[0.18em] text-[#070a14] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--papo-orange)] px-4 py-1 text-[10px] font-extrabold tracking-[0.18em] text-[var(--papo-background)] uppercase">
               ⚡ PÔLE 04 — DÉVELOPPEMENT &amp; SOLUTIONS
             </span>
 
@@ -270,7 +270,7 @@ export default function Pole4Content() {
               className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]"
             >
               Votre Partenaire{" "}
-              <span className="text-[#F28837]">Développement</span> de Confiance
+              <span className="text-[var(--papo-orange)]">Développement</span> de Confiance
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -281,17 +281,17 @@ export default function Pole4Content() {
             <div className="flex flex-wrap items-center gap-4 pt-1">
 <Link 
                 href="#devis-projet"
-                className="inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-gray-100"
+                className="inline-flex items-center gap-3 rounded-full bg-white py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-gray-100"
               >
                 <span>Lancer un Projet</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F28837] text-[#070a14]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--papo-orange)] text-[var(--papo-background)]">
                   »
                 </span>
               </Link>
 
 <Link 
                 href="#demo-apps"
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] px-5 py-3 text-xs font-semibold text-white transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]"
               >
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-[10px]">
                   ▶
@@ -301,22 +301,22 @@ export default function Pole4Content() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-2 text-[11px] font-medium text-gray-300">
-              <span className="rounded-full border border-white/10 bg-[#0b1021]/80 px-3 py-1">
+              <span className="rounded-full border border-white/10 bg-[var(--papo-surface)]/80 px-3 py-1">
                 ✓ Web &amp; Mobile
               </span>
-              <span className="rounded-full border border-white/10 bg-[#0b1021]/80 px-3 py-1">
+              <span className="rounded-full border border-white/10 bg-[var(--papo-surface)]/80 px-3 py-1">
                 ✓ TMA 24/7
               </span>
-              <span className="rounded-full border border-white/10 bg-[#0b1021]/80 px-3 py-1">
+              <span className="rounded-full border border-white/10 bg-[var(--papo-surface)]/80 px-3 py-1">
                 ✓ Uptime 99.9%
               </span>
-              <span className="rounded-full border border-white/10 bg-[#0b1021]/80 px-3 py-1">
+              <span className="rounded-full border border-white/10 bg-[var(--papo-surface)]/80 px-3 py-1">
                 ✓ SLA &lt; 2h
               </span>
             </div>
           </div>
 
-          <div className="mx-auto mt-14 max-w-4xl rounded-3xl border border-white/15 bg-[#0b1021]/95 p-3 shadow-2xl overflow-visible sm:rounded-full sm:p-2.5">
+          <div className="mx-auto mt-14 max-w-4xl rounded-3xl border border-white/15 bg-[var(--papo-surface)]/95 p-3 shadow-2xl overflow-visible sm:rounded-full sm:p-2.5">
             <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-12 sm:gap-2">
               <div className="px-4 py-1 sm:col-span-3">
                 <Select
@@ -369,7 +369,7 @@ export default function Pole4Content() {
                     setEstimatedDelay(heroEstimatedDelay);
                     setSelectedBudget(heroEstimatedBudget);
                   }}
-                  className="flex w-full items-center justify-center rounded-full bg-[#F28837] px-5 py-3 text-xs font-bold text-[#070a14] transition hover:bg-[#ff9b50]"
+                  className="flex w-full items-center justify-center rounded-full bg-[var(--papo-orange)] px-5 py-3 text-xs font-bold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)]"
                 >
                   Obtenir un Devis
                 </Link>
@@ -383,7 +383,7 @@ export default function Pole4Content() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#F28837]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--papo-orange)]">
                 <span>✦ Nos Services Clés</span>
               </div>
               <h2
@@ -397,10 +397,10 @@ export default function Pole4Content() {
 
             <Link
               href="#domaines-expertise"
-              className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
+              className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[var(--papo-orange)]"
             >
               <span>Tout Découvrir</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--papo-orange)] text-[var(--papo-background)] transition group-hover:translate-x-0.5">
                 »
               </span>
             </Link>
@@ -411,7 +411,7 @@ export default function Pole4Content() {
               service.featured ? (
   <article
                   key={service.title}
-                  className="flex flex-col justify-between overflow-hidden rounded-3xl bg-[#F28837] text-[#070a14] shadow-2xl"
+                  className="flex flex-col justify-between overflow-hidden rounded-3xl bg-[var(--papo-orange)] text-[var(--papo-background)] shadow-2xl"
                 >
                   <div className="relative overflow-hidden h-44">
                     <Image
@@ -424,10 +424,10 @@ export default function Pole4Content() {
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <h3 className="text-lg font-extrabold text-[#070a14]">
+                      <h3 className="text-lg font-extrabold text-[var(--papo-background)]">
                         {service.title}
                       </h3>
-                      <p className="mt-2 text-xs font-medium leading-relaxed text-[#070a14]/85 sm:text-sm">
+                      <p className="mt-2 text-xs font-medium leading-relaxed text-[var(--papo-background)]/85 sm:text-sm">
                         {service.description}
                       </p>
                     </div>
@@ -435,7 +435,7 @@ export default function Pole4Content() {
       <Link 
                       href="#devis-projet"
                       aria-label={`En savoir plus sur ${service.title}`}
-                      className="mt-5 inline-flex items-center text-base font-extrabold text-[#070a14] transition hover:translate-x-1"
+                      className="mt-5 inline-flex items-center text-base font-extrabold text-[var(--papo-background)] transition hover:translate-x-1"
                     >
                       →
                     </Link>
@@ -444,7 +444,7 @@ export default function Pole4Content() {
               ) : (
   <article
                   key={service.title}
-                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-xl transition hover:border-[#F28837]/40"
+                  className="flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[var(--papo-surface)] shadow-xl transition hover:border-[var(--papo-orange)]/40"
                 >
                   <div className="p-6">
                     <div className="flex justify-end">
@@ -476,11 +476,11 @@ export default function Pole4Content() {
       <section
         id="domaines-expertise"
         aria-labelledby="engineering-domains-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-wider text-[#F28837]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-wider text-[var(--papo-orange)]">
               ✦ Domaines d&apos;Expertise
             </span>
 
@@ -503,7 +503,7 @@ export default function Pole4Content() {
             {engineeringDomains.map((domain) => (
 <article
                 key={domain.title}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-4 shadow-xl transition hover:border-[#F28837]/40"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-4 shadow-xl transition hover:border-[var(--papo-orange)]/40"
               >
                 <div>
                   <div className="relative overflow-hidden rounded-2xl h-36">
@@ -513,7 +513,7 @@ export default function Pole4Content() {
                       alt={domain.title}
                       className="object-cover"
                     />
-                    <span className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[#F28837] text-xs font-extrabold text-[#070a14] shadow">
+                    <span className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--papo-orange)] text-xs font-extrabold text-[var(--papo-background)] shadow">
                       {domain.icon}
                     </span>
                   </div>
@@ -544,10 +544,10 @@ export default function Pole4Content() {
           <div className="mt-12 text-center">
             <Link
               href="#devis-projet"
-              className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
+              className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[var(--papo-orange)]"
             >
               <span>En Savoir Plus</span>
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--papo-orange)] text-[var(--papo-background)] transition group-hover:translate-x-0.5">
                 »
               </span>
             </Link>
@@ -557,10 +557,10 @@ export default function Pole4Content() {
 
       <section aria-labelledby="strategic-engineering-title" className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-white/10 bg-[#0b1021] p-8 shadow-2xl sm:p-12">
+          <div className="rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-8 shadow-2xl sm:p-12">
             <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-5">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#F28837] uppercase">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                   ✦ Piliers de Nos Solutions
                 </span>
 
@@ -569,7 +569,7 @@ export default function Pole4Content() {
                   className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl lg:leading-tight"
                 >
                   Une ingénierie stratégique qui{" "}
-                  <span className="text-[#F28837]">accélère le succès</span> des
+                  <span className="text-[var(--papo-orange)]">accélère le succès</span> des
                   organisations.
                 </h2>
               </div>
@@ -578,9 +578,9 @@ export default function Pole4Content() {
                 {strategicPillars.map((pillar) => (
                   <div
                     key={pillar.title}
-                    className="rounded-2xl border border-white/10 bg-[#070a14] p-5"
+                    className="rounded-2xl border border-white/10 bg-[var(--papo-background)] p-5"
                   >
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F28837]/15 text-xs font-extrabold text-[#F28837]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--papo-orange)]/15 text-xs font-extrabold text-[var(--papo-orange)]">
                       ✓
                     </span>
                     <h3 className="mt-3 text-sm font-bold text-white">
@@ -596,21 +596,21 @@ export default function Pole4Content() {
 
             <div className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 text-center sm:grid-cols-4">
               <div>
-                <p className="text-3xl font-extrabold text-[#F28837] sm:text-4xl">
+                <p className="text-3xl font-extrabold text-[var(--papo-orange)] sm:text-4xl">
                   99%
                 </p>
                 <p className="mt-1 text-xs text-gray-400">Satisfaction Clients</p>
               </div>
 
               <div>
-                <p className="text-3xl font-extrabold text-[#F28837] sm:text-4xl">
+                <p className="text-3xl font-extrabold text-[var(--papo-orange)] sm:text-4xl">
                   150+
                 </p>
                 <p className="mt-1 text-xs text-gray-400">Projets Déployés</p>
               </div>
 
               <div>
-                <p className="text-3xl font-extrabold text-[#F28837] sm:text-4xl">
+                <p className="text-3xl font-extrabold text-[var(--papo-orange)] sm:text-4xl">
                   24/7
                 </p>
                 <p className="mt-1 text-xs text-gray-400">
@@ -619,7 +619,7 @@ export default function Pole4Content() {
               </div>
 
               <div>
-                <p className="text-3xl font-extrabold text-[#F28837] sm:text-4xl">
+                <p className="text-3xl font-extrabold text-[var(--papo-orange)] sm:text-4xl">
                   10M+
                 </p>
                 <p className="mt-1 text-xs text-gray-400">
@@ -637,7 +637,7 @@ export default function Pole4Content() {
         className="pb-20 sm:pb-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0b1021] shadow-2xl h-72 sm:h-96">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[var(--papo-surface)] shadow-2xl h-72 sm:h-96">
               <iframe
                 src="https://www.youtube-nocookie.com/embed/eFfVT_0YNgc"
                 title="Démonstration des applications PAPO"
@@ -648,7 +648,7 @@ export default function Pole4Content() {
                 className="absolute inset-0 h-full w-full"
               />
 
-            <div className="pointer-events-none absolute top-6 left-6 z-10 rounded-xl bg-[#070a14]/80 p-3 sm:top-8 sm:left-8">
+            <div className="pointer-events-none absolute top-6 left-6 z-10 rounded-xl bg-[var(--papo-background)]/80 p-3 sm:top-8 sm:left-8">
               <p className="text-xs font-medium text-gray-300">
                 Démonstration Produit
               </p>
@@ -665,7 +665,7 @@ export default function Pole4Content() {
                 href="https://www.youtube.com/watch?v=eFfVT_0YNgc"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-5 py-2.5 text-xs font-extrabold text-[#070a14] shadow-lg transition hover:bg-[#ff9b50]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--papo-orange)] px-5 py-2.5 text-xs font-extrabold text-[var(--papo-background)] shadow-lg transition hover:bg-[var(--papo-orange-hover)]"
               >
                 <span aria-hidden="true">▶</span>
                 <span>Regarder sur YouTube</span>
@@ -677,12 +677,12 @@ export default function Pole4Content() {
 
       <section
         aria-labelledby="radar-faq-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
-            <div className="rounded-3xl border border-white/10 bg-[#070a14] p-7 text-center shadow-2xl sm:p-9 lg:col-span-5">
-              <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#F28837] uppercase">
+            <div className="rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 text-center shadow-2xl sm:p-9 lg:col-span-5">
+              <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                 Matrice de Compétences
               </span>
 
@@ -699,21 +699,21 @@ export default function Pole4Content() {
                   <polygon
                     points="150,35 235,84 235,182 150,231 65,182 65,84"
                     fill="none"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.12"
                     strokeWidth="1"
                   />
                   <polygon
                     points="150,65 209,99 209,167 150,201 91,167 91,99"
                     fill="none"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.12"
                     strokeWidth="1"
                   />
                   <polygon
                     points="150,95 183,114 183,152 150,171 117,152 117,114"
                     fill="none"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.12"
                     strokeWidth="1"
                   />
@@ -723,7 +723,7 @@ export default function Pole4Content() {
                     y1="35"
                     x2="150"
                     y2="231"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.1"
                   />
                   <line
@@ -731,7 +731,7 @@ export default function Pole4Content() {
                     y1="84"
                     x2="235"
                     y2="182"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.1"
                   />
                   <line
@@ -739,30 +739,30 @@ export default function Pole4Content() {
                     y1="84"
                     x2="65"
                     y2="182"
-                    stroke="#ffffff"
+                    stroke="var(--papo-white)"
                     strokeOpacity="0.1"
                   />
 
                   <polygon
                     points="150,45 224,90 218,173 150,218 82,173 78,92"
-                    fill="#F28837"
+                    fill="var(--papo-orange)"
                     fillOpacity="0.22"
-                    stroke="#F28837"
+                    stroke="var(--papo-orange)"
                     strokeWidth="2"
                   />
 
-                  <circle cx="150" cy="45" r="4" fill="#F28837" />
-                  <circle cx="224" cy="90" r="4" fill="#F28837" />
-                  <circle cx="218" cy="173" r="4" fill="#F28837" />
-                  <circle cx="150" cy="218" r="4" fill="#F28837" />
-                  <circle cx="82" cy="173" r="4" fill="#F28837" />
-                  <circle cx="78" cy="92" r="4" fill="#F28837" />
+                  <circle cx="150" cy="45" r="4" fill="var(--papo-orange)" />
+                  <circle cx="224" cy="90" r="4" fill="var(--papo-orange)" />
+                  <circle cx="218" cy="173" r="4" fill="var(--papo-orange)" />
+                  <circle cx="150" cy="218" r="4" fill="var(--papo-orange)" />
+                  <circle cx="82" cy="173" r="4" fill="var(--papo-orange)" />
+                  <circle cx="78" cy="92" r="4" fill="var(--papo-orange)" />
 
                   <text
                     x="150"
                     y="22"
                     textAnchor="middle"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -772,7 +772,7 @@ export default function Pole4Content() {
                     x="246"
                     y="84"
                     textAnchor="start"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -782,7 +782,7 @@ export default function Pole4Content() {
                     x="246"
                     y="188"
                     textAnchor="start"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -792,7 +792,7 @@ export default function Pole4Content() {
                     x="150"
                     y="250"
                     textAnchor="middle"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -802,7 +802,7 @@ export default function Pole4Content() {
                     x="54"
                     y="188"
                     textAnchor="end"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -812,7 +812,7 @@ export default function Pole4Content() {
                     x="54"
                     y="84"
                     textAnchor="end"
-                    fill="#e2e8f0"
+                    fill="var(--papo-light-text)"
                     fontSize="11"
                     fontWeight="700"
                   >
@@ -834,7 +834,7 @@ export default function Pole4Content() {
             </div>
 
             <div className="space-y-6 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#F28837]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[var(--papo-orange)]">
                 <span>✦ Foire Aux Questions</span>
               </div>
 
@@ -854,8 +854,8 @@ export default function Pole4Content() {
                       key={faq.question}
                       className={`overflow-hidden rounded-2xl border transition ${
                         isOpen
-                          ? "border-[#F28837]/50 bg-[#070a14]"
-                          : "border-white/10 bg-[#070a14]/70 hover:border-white/20"
+                          ? "border-[var(--papo-orange)]/50 bg-[var(--papo-background)]"
+                          : "border-white/10 bg-[var(--papo-background)]/70 hover:border-white/20"
                       }`}
                     >
                       <button
@@ -870,7 +870,7 @@ export default function Pole4Content() {
                         <span
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition ${
                             isOpen
-                              ? "bg-[#F28837] text-[#070a14]"
+                              ? "bg-[var(--papo-orange)] text-[var(--papo-background)]"
                               : "border border-white/15 bg-white/[0.04] text-gray-300"
                           }`}
                         >
@@ -891,10 +891,10 @@ export default function Pole4Content() {
               <div className="pt-2">
   <Link 
                   href="#devis-projet"
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-[#070a14] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837]"
+                  className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-[var(--papo-background)] py-2 pr-2 pl-6 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[var(--papo-orange)]"
                 >
                   <span>Lancer Votre Projet</span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition group-hover:translate-x-0.5">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--papo-orange)] text-[var(--papo-background)] transition group-hover:translate-x-0.5">
                     »
                   </span>
                 </Link>
@@ -907,11 +907,11 @@ export default function Pole4Content() {
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-8 shadow-xl sm:p-10 lg:col-span-6">
+            <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-8 shadow-xl sm:p-10 lg:col-span-6">
               <div>
                 <div
                   aria-label="5 étoiles sur 5"
-                  className="text-sm tracking-widest text-[#F28837]"
+                  className="text-sm tracking-widest text-[var(--papo-orange)]"
                 >
                   ★★★★★
                 </div>
@@ -925,7 +925,7 @@ export default function Pole4Content() {
 
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F28837] text-xs font-extrabold text-[#070a14]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--papo-orange)] text-xs font-extrabold text-[var(--papo-background)]">
                     AD
                   </span>
                   <div>
@@ -936,23 +936,23 @@ export default function Pole4Content() {
                   </div>
                 </div>
 
-                <span className="rounded-full bg-[#F28837]/15 px-3 py-1 text-[11px] font-bold text-[#F28837]">
+                <span className="rounded-full bg-[var(--papo-orange)]/15 px-3 py-1 text-[11px] font-bold text-[var(--papo-orange)]">
                   Client Vérifié
                 </span>
               </div>
             </article>
 
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#F28837] p-8 text-[#070a14] shadow-2xl sm:p-10 lg:col-span-6">
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[var(--papo-orange)] p-8 text-[var(--papo-background)] shadow-2xl sm:p-10 lg:col-span-6">
               <div>
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#070a14]/10">
-                  <Rocket aria-hidden="true" className="h-5 w-5 text-[#070a14]" />
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--papo-background)]/10">
+                  <Rocket aria-hidden="true" className="h-5 w-5 text-[var(--papo-background)]" />
                 </span>
 
                 <h3 className="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl lg:leading-tight">
                   Prêt à concrétiser votre prochain projet ?
                 </h3>
 
-                <p className="mt-3 max-w-md text-xs font-medium leading-relaxed text-[#070a14]/85 sm:text-sm">
+                <p className="mt-3 max-w-md text-xs font-medium leading-relaxed text-[var(--papo-background)]/85 sm:text-sm">
                   Rejoignez les dizaines d&apos;organisations qui s&apos;appuient
                   sur l&apos;ingénierie PAPO pour bâtir leurs solutions
                   numériques.
@@ -962,7 +962,7 @@ export default function Pole4Content() {
               <div className="mt-8">
   <Link 
                   href="#devis-projet"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#070a14] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#131a33]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--papo-background)] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[var(--papo-palette-131a33)]"
                 >
                   <span>Démarrer Maintenant</span>
                   <span aria-hidden="true">→</span>
@@ -976,12 +976,12 @@ export default function Pole4Content() {
       <section
         id="devis-projet"
         aria-labelledby="quote-form-title"
-        className="scroll-mt-20 border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="scroll-mt-20 border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-            <div className="rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-2xl sm:p-10 lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[11px] font-semibold text-[#F28837]">
+            <div className="rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 shadow-2xl sm:p-10 lg:col-span-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[11px] font-semibold text-[var(--papo-orange)]">
                 <span>✈ Demande de Devis</span>
               </span>
 
@@ -1000,39 +1000,39 @@ export default function Pole4Content() {
               <form className="mt-6 space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label className="block text-xs font-semibold text-gray-300">
-                    Prénom &amp; Nom <span className="text-[#F28837]">*</span>
+                    Prénom &amp; Nom <span className="text-[var(--papo-orange)]">*</span>
                     <input
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Amara Diallo"
                       required
-                      className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837] sm:text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)] sm:text-sm"
                     />
                   </label>
 
                   <label className="block text-xs font-semibold text-gray-300">
-                    Adresse Email <span className="text-[#F28837]">*</span>
+                    Adresse Email <span className="text-[var(--papo-orange)]">*</span>
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="vous@entreprise.com"
                       required
-                      className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837] sm:text-sm"
+                      className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)] sm:text-sm"
                     />
                   </label>
                 </div>
 
                 <label className="block text-xs font-semibold text-gray-300">
-                  Numéro de Téléphone <span className="text-[#F28837]">*</span>
+                  Numéro de Téléphone <span className="text-[var(--papo-orange)]">*</span>
                   <input
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+237 6XX XXX XXX"
                     required
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837] sm:text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)] sm:text-sm"
                   />
                 </label>
 
@@ -1041,7 +1041,7 @@ export default function Pole4Content() {
                   <select
                     value={serviceType}
                     onChange={(e) => setServiceType(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[#F28837] sm:text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[var(--papo-orange)] sm:text-sm"
                   >
                     <option value="Développement Web & Mobile">
                       Développement Web &amp; Mobile
@@ -1072,7 +1072,7 @@ export default function Pole4Content() {
                   <select
                     value={estimatedDelay}
                     onChange={(e) => setEstimatedDelay(e.target.value)}
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[#F28837] sm:text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition focus:border-[var(--papo-orange)] sm:text-sm"
                   >
                     <option value="Moins d'1 mois (MVP)">
                       Moins d&apos;1 mois (MVP)
@@ -1096,8 +1096,8 @@ export default function Pole4Content() {
                           onClick={() => setSelectedBudget(budget)}
                           className={`rounded-xl border px-3 py-2 text-[11px] font-bold transition ${
                             isSelected
-                              ? "border-[#F28837] bg-[#F28837] text-[#070a14]"
-                              : "border-white/10 bg-[#0b1021] text-gray-300 hover:border-white/25"
+                              ? "border-[var(--papo-orange)] bg-[var(--papo-orange)] text-[var(--papo-background)]"
+                              : "border-white/10 bg-[var(--papo-surface)] text-gray-300 hover:border-white/25"
                           }`}
                         >
                           {budget}
@@ -1107,7 +1107,7 @@ export default function Pole4Content() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-3">
+                <div className="flex items-center justify-between rounded-2xl border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-3">
                   <div>
                     <p className="text-xs font-bold text-white">
                       Frais d&apos;étude &amp; cadrage projet
@@ -1116,14 +1116,14 @@ export default function Pole4Content() {
                       Tarif synchronisé avec l&apos;administration
                     </p>
                   </div>
-                  <span className="text-sm font-extrabold text-[#F28837]">
+                  <span className="text-sm font-extrabold text-[var(--papo-orange)]">
                     1000 XAF
                   </span>
                 </div>
 
                 <div>
                   <span className="block text-xs font-semibold text-gray-300">
-                    Mode de Paiement <span className="text-[#F28837]">*</span>
+                    Mode de Paiement <span className="text-[var(--papo-orange)]">*</span>
                   </span>
                   <div className="mt-2 grid grid-cols-2 gap-3">
                     <button
@@ -1131,8 +1131,8 @@ export default function Pole4Content() {
                       onClick={() => setPaymentMethod("mtn")}
                       className={`rounded-xl border px-4 py-2.5 text-xs font-bold transition ${
                         paymentMethod === "mtn"
-                          ? "border-[#F28837] bg-[#F28837]/15 text-[#F28837]"
-                          : "border-white/10 bg-[#0b1021] text-gray-300 hover:border-white/25"
+                          ? "border-[var(--papo-orange)] bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]"
+                          : "border-white/10 bg-[var(--papo-surface)] text-gray-300 hover:border-white/25"
                       }`}
                     >
                       MTN Mobile Money
@@ -1143,8 +1143,8 @@ export default function Pole4Content() {
                       onClick={() => setPaymentMethod("orange")}
                       className={`rounded-xl border px-4 py-2.5 text-xs font-bold transition ${
                         paymentMethod === "orange"
-                          ? "border-[#F28837] bg-[#F28837]/15 text-[#F28837]"
-                          : "border-white/10 bg-[#0b1021] text-gray-300 hover:border-white/25"
+                          ? "border-[var(--papo-orange)] bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]"
+                          : "border-white/10 bg-[var(--papo-surface)] text-gray-300 hover:border-white/25"
                       }`}
                     >
                       Orange Money
@@ -1154,20 +1154,20 @@ export default function Pole4Content() {
 
                 <label className="block text-xs font-semibold text-gray-300">
                   Numéro de téléphone de paiement{" "}
-                  <span className="text-[#F28837]">*</span>
+                  <span className="text-[var(--papo-orange)]">*</span>
                   <input
                     type="tel"
                     value={paymentPhone}
                     onChange={(e) => setPaymentPhone(e.target.value)}
                     placeholder="6XX XXX XXX"
                     required
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b1021] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837] sm:text-sm"
+                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[var(--papo-surface)] px-4 py-2.5 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)] sm:text-sm"
                   />
                 </label>
 
                 <button
                   type="submit"
-                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[#F28837] px-6 py-3.5 text-xs font-extrabold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
+                  className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-[var(--papo-orange)] px-6 py-3.5 text-xs font-extrabold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]"
                 >
                   <span>Payer 1000 XAF &amp; Envoyer</span>
                   <span aria-hidden="true">→</span>
@@ -1176,7 +1176,7 @@ export default function Pole4Content() {
             </div>
 
             <div className="space-y-6 lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070a14] p-2.5 shadow-2xl h-72 sm:h-96">
+              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[var(--papo-background)] p-2.5 shadow-2xl h-72 sm:h-96">
                 <Image
                   fill
                   src="/images/herosections/vision.jpeg"
@@ -1186,8 +1186,8 @@ export default function Pole4Content() {
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[#070a14] px-4 py-3 shadow-lg">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F28837]/15 text-xs font-extrabold text-[#F28837]">
+                <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-[var(--papo-background)] px-4 py-3 shadow-lg">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--papo-orange)]/15 text-xs font-extrabold text-[var(--papo-orange)]">
                     ✓
                   </span>
                   <div>
@@ -1203,13 +1203,13 @@ export default function Pole4Content() {
                 <div className="flex flex-wrap items-center gap-2">
     <Link 
                     href="/poles/pole2"
-                    className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
+                    className="rounded-full border border-white/10 bg-[var(--papo-background)] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]"
                   >
                     Pôle 02 — Talents
                   </Link>
     <Link 
                     href="/poles/pole3"
-                    className="rounded-full border border-white/10 bg-[#070a14] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[#F28837] hover:text-[#F28837]"
+                    className="rounded-full border border-white/10 bg-[var(--papo-background)] px-4 py-2 text-xs font-semibold text-gray-300 transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]"
                   >
                     Pôle 03 — Incubation
                   </Link>

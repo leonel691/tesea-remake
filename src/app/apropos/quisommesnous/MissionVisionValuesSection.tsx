@@ -81,13 +81,13 @@ export const MissionVisionValuesSection = () => {
   return (
     <section
       aria-labelledby="mission-vision-title"
-      className="relative w-full overflow-hidden border-t border-white/10 bg-[#070a14] py-20 text-white sm:py-24"
+      className="relative w-full overflow-hidden border-t border-white/10 bg-[var(--papo-background)] py-20 text-white sm:py-24"
     >
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#8AE856]/30 bg-[#8AE856]/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-[#8AE856]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8AE856]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-green)]/30 bg-[var(--papo-green)]/10 px-4 py-1.5 text-xs font-semibold tracking-wider text-[var(--papo-green)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-green)]" />
               <span>Mission et Vision</span>
             </div>
 
@@ -96,7 +96,7 @@ export const MissionVisionValuesSection = () => {
               className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight"
             >
               Notre mission,{" "}
-              <span className="text-[#8AE856]">vision et valeurs</span>
+              <span className="text-[var(--papo-green)]">vision et valeurs</span>
             </h2>
 
             <p className="max-w-lg text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -108,7 +108,7 @@ export const MissionVisionValuesSection = () => {
             <div className="pt-2">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#8AE856] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#a3f576] sm:text-sm"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[var(--papo-green)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-palette-a3f576)] sm:text-sm"
               >
                 <span>Nous Contacter</span>
                 <span aria-hidden="true">»</span>
@@ -117,7 +117,7 @@ export const MissionVisionValuesSection = () => {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-3xl border border-[#8AE856]/20 bg-white/3 p-2 shadow-2xl">
+            <div className="overflow-hidden rounded-3xl border border-[var(--papo-green)]/20 bg-white/3 p-2 shadow-2xl">
               <Image
                 src="/images/herosections/vision.jpeg"
                 alt="Vision et avenir de PAPO"
@@ -134,10 +134,10 @@ export const MissionVisionValuesSection = () => {
           {pillars.map((pillar) => (
             <article
               key={pillar.title}
-              className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-7 shadow-xl transition hover:border-[#8AE856]/40"
+              className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-7 shadow-xl transition hover:border-[var(--papo-green)]/40"
             >
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8AE856]/15 text-[#8AE856]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                   {pillar.icon}
                 </div>
 
@@ -161,7 +161,7 @@ export const MissionVisionValuesSection = () => {
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className="h-4 w-4 shrink-0 text-[#8AE856]"
+                      className="h-4 w-4 shrink-0 text-[var(--papo-green)]"
                     >
                       <polyline points="20 6 9 17 4 12" />
                     </svg>

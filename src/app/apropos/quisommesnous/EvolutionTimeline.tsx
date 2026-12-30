@@ -61,16 +61,16 @@ export const EvolutionTimeline = () => {
   return (
     <section
       aria-labelledby="evolution-title"
-      className="relative w-full overflow-hidden bg-[#070a14] py-20 text-white sm:py-24"
+      className="relative w-full overflow-hidden bg-[var(--papo-background)] py-20 text-white sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-96 w-xl -translate-x-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-96 w-xl -translate-x-1/2 rounded-full bg-[var(--papo-green)]/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#8AE856]/30 bg-[#8AE856]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#8AE856] uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-green)]/30 bg-[var(--papo-green)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-green)] uppercase">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -91,7 +91,7 @@ export const EvolutionTimeline = () => {
             className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
           >
             L&apos;évolution de{" "}
-            <span className="text-[#8AE856]">PAPO</span>
+            <span className="text-[var(--papo-green)]">PAPO</span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -118,7 +118,7 @@ export const EvolutionTimeline = () => {
                 >
                   <div
                     aria-hidden="true"
-                    className="absolute top-1/2 left-5 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#8AE856]/40 bg-[#0b1021] text-[10px] font-bold text-[#8AE856] shadow-lg lg:left-1/2"
+                    className="absolute top-1/2 left-5 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--papo-green)]/40 bg-[var(--papo-surface)] text-[10px] font-bold text-[var(--papo-green)] shadow-lg lg:left-1/2"
                   >
                     &lt; &gt;
                   </div>
@@ -130,8 +130,8 @@ export const EvolutionTimeline = () => {
                         : "lg:col-start-8 lg:pl-10"
                     }`}
                   >
-                    <article className="rounded-3xl border border-white/10 bg-white/3 p-6 shadow-xl transition hover:border-[#8AE856]/40 hover:bg-white/5">
-                      <span className="inline-block rounded-full bg-[#8AE856] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[#070a14]">
+                    <article className="rounded-3xl border border-white/10 bg-white/3 p-6 shadow-xl transition hover:border-[var(--papo-green)]/40 hover:bg-white/5">
+                      <span className="inline-block rounded-full bg-[var(--papo-green)] px-3.5 py-1 text-xs font-extrabold tracking-wider text-[var(--papo-background)]">
                         {item.year}
                       </span>
 

@@ -13,7 +13,7 @@ export const ImpactStatsSection = () => {
   return (
     <section
       aria-labelledby="impact-stats-title"
-      className="w-full overflow-hidden border-t border-white/10 bg-[#0b1021] pt-16 text-white sm:pt-20"
+      className="w-full overflow-hidden border-t border-white/10 bg-[var(--papo-surface)] pt-16 text-white sm:pt-20"
     >
       <h2 id="impact-stats-title" className="sr-only">
         Chiffres clés et impact de PAPO
@@ -21,21 +21,21 @@ export const ImpactStatsSection = () => {
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
-          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
+          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-6 shadow-xl">
             <div>
               <div className="flex h-44 flex-col justify-center rounded-2xl border border-white/10 bg-white/3 px-5">
                 <div className="flex h-9 w-full overflow-hidden rounded-full bg-white/10 text-xs font-bold">
-                  <div className="flex w-[87%] items-center justify-center bg-[#1e293b] text-white">
+                  <div className="flex w-[87%] items-center justify-center bg-[var(--papo-palette-1e293b)] text-white">
                     87%
                   </div>
-                  <div className="flex w-[13%] items-center justify-center bg-[#F28837] text-[#070a14]">
+                  <div className="flex w-[13%] items-center justify-center bg-[var(--papo-orange)] text-[var(--papo-background)]">
                     13%
                   </div>
                 </div>
 
                 <div className="mt-4 flex items-center justify-between text-[11px] font-bold tracking-wider uppercase">
                   <span className="text-gray-200">SATISFACTION 87%</span>
-                  <span className="text-[#F28837]">ATTENTE 13%</span>
+                  <span className="text-[var(--papo-orange)]">ATTENTE 13%</span>
                 </div>
               </div>
 
@@ -55,7 +55,7 @@ export const ImpactStatsSection = () => {
             </p>
           </article>
 
-          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
+          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-6 shadow-xl">
             <div>
               <div className="relative flex h-44 items-center justify-center rounded-2xl border border-white/10 bg-white/3">
                 <svg
@@ -68,7 +68,7 @@ export const ImpactStatsSection = () => {
                     cy="60"
                     r="44"
                     fill="none"
-                    stroke="#1e293b"
+                    stroke="var(--papo-palette-1e293b)"
                     strokeWidth="16"
                   />
                   <circle
@@ -76,14 +76,14 @@ export const ImpactStatsSection = () => {
                     cy="60"
                     r="44"
                     fill="none"
-                    stroke="#F28837"
+                    stroke="var(--papo-orange)"
                     strokeWidth="16"
                     strokeDasharray="33.2 276.5"
                     strokeLinecap="butt"
                   />
                 </svg>
 
-                <span className="absolute top-3.5 rounded-md bg-[#F28837] px-2 py-0.5 text-[10px] font-extrabold text-[#070a14] shadow">
+                <span className="absolute top-3.5 rounded-md bg-[var(--papo-orange)] px-2 py-0.5 text-[10px] font-extrabold text-[var(--papo-background)] shadow">
                   12%
                 </span>
 
@@ -108,7 +108,7 @@ export const ImpactStatsSection = () => {
             </p>
           </article>
 
-          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl">
+          <article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-6 shadow-xl">
             <div>
               <div className="flex h-44 flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/3">
                 <svg
@@ -119,14 +119,14 @@ export const ImpactStatsSection = () => {
                   <path
                     d="M 16 62 A 44 44 0 0 1 104 62"
                     fill="none"
-                    stroke="#1e293b"
+                    stroke="var(--papo-palette-1e293b)"
                     strokeWidth="14"
                     strokeLinecap="round"
                   />
                   <path
                     d="M 60 18 A 44 44 0 0 1 104 62"
                     fill="none"
-                    stroke="#F28837"
+                    stroke="var(--papo-orange)"
                     strokeWidth="14"
                     strokeLinecap="round"
                   />
@@ -158,7 +158,7 @@ export const ImpactStatsSection = () => {
         </div>
       </div>
 
-      <div className="relative flex w-full overflow-hidden border-y border-white/10 bg-[#070a14] py-4">
+      <div className="relative flex w-full overflow-hidden border-y border-white/10 bg-[var(--papo-background)] py-4">
         <div className="flex shrink-0 animate-[marquee_30s_linear_infinite] motion-reduce:animate-none items-center gap-8 pr-8">
           {marqueeItems.map((item) => (
             <div key={item} className="flex items-center gap-8">
@@ -167,7 +167,7 @@ export const ImpactStatsSection = () => {
               </span>
               <span
                 aria-hidden="true"
-                className="text-base font-bold text-[#F28837]"
+                className="text-base font-bold text-[var(--papo-orange)]"
               >
                 *
               </span>
@@ -184,7 +184,7 @@ export const ImpactStatsSection = () => {
               <span className="text-xs font-extrabold tracking-[0.18em] whitespace-nowrap text-white uppercase sm:text-sm">
                 {item}
               </span>
-              <span className="text-base font-bold text-[#F28837]">*</span>
+              <span className="text-base font-bold text-[var(--papo-orange)]">*</span>
             </div>
           ))}
         </div>

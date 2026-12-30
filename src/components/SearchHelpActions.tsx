@@ -172,7 +172,7 @@ const academicObjectiveOptions = [
 ];
 
 const inputClass =
-  "mt-2 w-full rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[#8AE856] focus:ring-1 focus:ring-[#8AE856]";
+  "mt-2 w-full rounded-xl border border-white/10 bg-white/4 px-4 py-3 text-sm text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-green)] focus:ring-1 focus:ring-[var(--papo-green)]";
 const errorClass = "mt-1.5 text-xs text-red-400";
 
 function DropdownField({
@@ -202,9 +202,9 @@ function DropdownField({
         aria-haspopup="true"
         aria-expanded={isOpen}
         onClick={() => onToggle(id)}
-        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AE856] ${
+        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--papo-green)] ${
           isOpen
-            ? "border-[#8AE856]/60 bg-[#8AE856]/6"
+            ? "border-[var(--papo-green)]/60 bg-[var(--papo-green)]/6"
             : "border-white/10 bg-white/4 hover:border-white/25"
         }`}
       >
@@ -213,12 +213,12 @@ function DropdownField({
         </span>
         <ChevronDown
           aria-hidden="true"
-          className={`h-4 w-4 shrink-0 text-[#8AE856] transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`h-4 w-4 shrink-0 text-[var(--papo-green)] transition-transform ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       {isOpen && (
         <div
-          className="absolute inset-x-0 top-full z-30 mt-2 max-h-52 overflow-y-auto rounded-2xl border border-[#8AE856]/20 bg-[#101c2c] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.55)]"
+          className="absolute inset-x-0 top-full z-30 mt-2 max-h-52 overflow-y-auto rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-surface-raised)] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.55)]"
         >
           {options.map((option) => (
             <button
@@ -231,7 +231,7 @@ function DropdownField({
               }}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition ${
                 value === option
-                  ? "bg-[#8AE856]/10 text-[#8AE856]"
+                  ? "bg-[var(--papo-green)]/10 text-[var(--papo-green)]"
                   : "text-gray-200 hover:bg-white/6 hover:text-white"
               }`}
             >
@@ -257,7 +257,7 @@ function Navigation({
       <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm text-gray-200 transition hover:bg-white/5">
         <ChevronLeft className="h-4 w-4" /> Retour
       </button>
-      <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14] transition hover:bg-[#ff9b50]">
+      <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)]">
         {nextLabel} <ChevronRight className="h-4 w-4" />
       </button>
     </div>
@@ -268,10 +268,10 @@ function paymentMethodClass(method: Exclude<PaymentMethod, "">, selected: boolea
   return [
     "rounded-xl border px-3 py-3 text-sm font-semibold transition",
     method === "MTN Mobile Money"
-      ? "border-[#ffcc00] bg-[#ffcc00] text-[#171717]"
-      : "border-[#ff7900] bg-black text-[#ff7900]",
+      ? "border-[var(--papo-palette-ffcc00)] bg-[var(--papo-palette-ffcc00)] text-[var(--papo-palette-171717)]"
+      : "border-[var(--papo-palette-ff7900)] bg-black text-[var(--papo-palette-ff7900)]",
     selected
-      ? "ring-2 ring-white/80 ring-offset-2 ring-offset-[#0b1021]"
+      ? "ring-2 ring-white/80 ring-offset-2 ring-offset-[var(--papo-surface)]"
       : "opacity-75 hover:opacity-100",
   ].join(" ");
 }
@@ -751,8 +751,8 @@ export default function SearchHelpActions({
         <ul className="w-full space-y-2">
           {actions.map(({ label, icon: Icon, ...action }) => (
             <li key={label}>
-              <button type="button" onClick={() => openModal({ label, icon: Icon, ...action })} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-white transition-colors hover:border-[#F28837]/40 hover:bg-white/10">
-                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[#8AE856]" />
+              <button type="button" onClick={() => openModal({ label, icon: Icon, ...action })} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-white transition-colors hover:border-[var(--papo-orange)]/40 hover:bg-white/10">
+                <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--papo-green)]" />
                 <span>{label}</span>
               </button>
             </li>
@@ -764,7 +764,7 @@ export default function SearchHelpActions({
         <div
           role="status"
           aria-live="polite"
-          className="fixed left-1/2 top-5 z-120 -translate-x-1/2 rounded-xl border border-white/10 bg-[#101c2c] px-4 py-3 text-center text-sm text-white shadow-xl"
+          className="fixed left-1/2 top-5 z-120 -translate-x-1/2 rounded-xl border border-white/10 bg-[var(--papo-surface-raised)] px-4 py-3 text-center text-sm text-white shadow-xl"
         >
           {shareNotice}
         </div>
@@ -772,16 +772,16 @@ export default function SearchHelpActions({
 
       {selectedAction && (
         <div className="fixed inset-0 z-100 flex items-start justify-center overflow-y-auto bg-black/75 p-3 backdrop-blur-sm sm:items-center sm:p-4" onClick={(event) => event.target === event.currentTarget && closeModal()}>
-          <section role="dialog" aria-modal="true" aria-labelledby="help-form-title" className="relative my-auto grid max-h-[94dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl border border-white/10 bg-[#0b1021] text-white shadow-2xl lg:max-h-[90dvh] lg:grid-cols-12 lg:overflow-hidden">
-            <aside className="relative flex min-h-36 flex-col justify-between overflow-hidden border-b border-white/10 bg-[#070a14] p-6 sm:p-8 lg:col-span-4 lg:min-h-0 lg:border-b-0 lg:border-r">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border-28 border-[#8AE856]/10" />
+          <section role="dialog" aria-modal="true" aria-labelledby="help-form-title" className="relative my-auto grid max-h-[94dvh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl border border-white/10 bg-[var(--papo-surface)] text-white shadow-2xl lg:max-h-[90dvh] lg:grid-cols-12 lg:overflow-hidden">
+            <aside className="relative flex min-h-36 flex-col justify-between overflow-hidden border-b border-white/10 bg-[var(--papo-background)] p-6 sm:p-8 lg:col-span-4 lg:min-h-0 lg:border-b-0 lg:border-r">
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full border-28 border-[var(--papo-green)]/10" />
               <div className="relative z-10">
                 <div aria-label={`Étape ${step} sur ${totalSteps}`} className="flex items-center gap-1.5">
                   {Array.from({ length: totalSteps }, (_, index) => (
-                    <span key={index} className={`h-1.5 rounded-full ${index + 1 === step ? "w-6 bg-[#F28837]" : index + 1 < step ? "w-3 bg-[#8AE856]" : "w-3 bg-white/15"}`} />
+                    <span key={index} className={`h-1.5 rounded-full ${index + 1 === step ? "w-6 bg-[var(--papo-orange)]" : index + 1 < step ? "w-3 bg-[var(--papo-green)]" : "w-3 bg-white/15"}`} />
                   ))}
                 </div>
-                <p className="mt-6 text-[10px] font-semibold leading-relaxed tracking-[0.14em] text-[#8AE856] uppercase">{panelSubtitle}</p>
+                <p className="mt-6 text-[10px] font-semibold leading-relaxed tracking-[0.14em] text-[var(--papo-green)] uppercase">{panelSubtitle}</p>
                 <h2 id="help-form-title" className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{isInternship || isProject || isTraining || isTalent || isExpert ? headerTitle : selectedAction.label}</h2>
               </div>
             </aside>
@@ -825,29 +825,29 @@ export default function SearchHelpActions({
                 <div>
                   <div className="my-6 grid gap-4 sm:grid-cols-2">
                     {internshipTypes.map((type) => (
-                      <button key={type.id} type="button" onClick={() => setInternshipType(type.id)} aria-pressed={internshipType === type.id} className={`flex min-h-56 flex-col justify-between rounded-2xl border p-5 text-left transition ${internshipType === type.id ? "border-[#8AE856] bg-[#8AE856]/6 ring-1 ring-[#8AE856]/70" : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"}`}>
+                      <button key={type.id} type="button" onClick={() => setInternshipType(type.id)} aria-pressed={internshipType === type.id} className={`flex min-h-56 flex-col justify-between rounded-2xl border p-5 text-left transition ${internshipType === type.id ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6 ring-1 ring-[var(--papo-green)]/70" : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"}`}>
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${type.id === "professional" ? "bg-[#8AE856]/15 text-[#8AE856]" : "bg-white/6 text-gray-200"}`}>
+                            <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${type.id === "professional" ? "bg-[var(--papo-green)]/15 text-[var(--papo-green)]" : "bg-white/6 text-gray-200"}`}>
                               {type.id === "professional" ? <Briefcase className="h-5 w-5" /> : <GraduationCap className="h-5 w-5" />}
                             </span>
-                            <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${internshipType === type.id ? "border-[#8AE856] bg-[#8AE856] text-[#070a14]" : "border-white/25"}`}>
+                            <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${internshipType === type.id ? "border-[var(--papo-green)] bg-[var(--papo-green)] text-[var(--papo-background)]" : "border-white/25"}`}>
                               {internshipType === type.id && <Check className="h-3.5 w-3.5" />}
                             </span>
                           </div>
                           <h3 className="mt-5 text-base font-bold">{type.title}</h3>
-                          <p className="mt-1 text-[10px] font-semibold tracking-wide text-[#8AE856]">{type.subtitle}</p>
+                          <p className="mt-1 text-[10px] font-semibold tracking-wide text-[var(--papo-green)]">{type.subtitle}</p>
                           <p className="mt-2 text-xs leading-relaxed text-gray-400">{type.description}</p>
                         </div>
                         <div className="mt-5 flex gap-2 border-t border-white/10 pt-4 text-xs font-medium text-gray-300">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#8AE856]" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--papo-green)]" />
                           {type.benefit}
                         </div>
                       </button>
                     ))}
                   </div>
                   <div className="flex justify-end">
-                    <button type="button" onClick={() => goTo(2)} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14] hover:bg-[#ff9b50]">Continuer <ChevronRight className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => goTo(2)} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)] hover:bg-[var(--papo-orange-hover)]">Continuer <ChevronRight className="h-4 w-4" /></button>
                   </div>
                 </div>
               )}
@@ -863,12 +863,12 @@ export default function SearchHelpActions({
                         onClick={() => setProjectSolution(title)}
                         className={`flex min-h-32 items-start gap-4 rounded-2xl border p-4 text-left transition ${
                           projectSolution === title
-                            ? "border-[#8AE856] bg-[#8AE856]/6 ring-1 ring-[#8AE856]/60"
-                            : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
+                            ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6 ring-1 ring-[var(--papo-green)]/60"
+                            : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"
                         }`}
                       >
                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                          projectSolution === title ? "bg-[#8AE856]/15 text-[#8AE856]" : "bg-white/6 text-gray-300"
+                          projectSolution === title ? "bg-[var(--papo-green)]/15 text-[var(--papo-green)]" : "bg-white/6 text-gray-300"
                         }`}>
                           <Icon className="h-5 w-5" />
                         </span>
@@ -881,7 +881,7 @@ export default function SearchHelpActions({
                   </div>
                   {errors.projectSolution && <p className={errorClass}>{errors.projectSolution}</p>}
                   <div className="mt-6 flex justify-end">
-                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                       Suivant <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -901,11 +901,11 @@ export default function SearchHelpActions({
                           onClick={() => setProjectBudget(title)}
                           className={`rounded-xl border p-4 text-left transition ${
                             projectBudget === title
-                              ? "border-[#8AE856] bg-[#8AE856]/6"
-                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
+                              ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6"
+                              : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"
                           }`}
                         >
-                          <span className={`block text-sm font-semibold ${projectBudget === title ? "text-[#8AE856]" : "text-white"}`}>{title}</span>
+                          <span className={`block text-sm font-semibold ${projectBudget === title ? "text-[var(--papo-green)]" : "text-white"}`}>{title}</span>
                           <span className="mt-1 block text-xs text-gray-400">{description}</span>
                         </button>
                       ))}
@@ -924,11 +924,11 @@ export default function SearchHelpActions({
                           onClick={() => setProjectTimeline(title)}
                           className={`rounded-xl border p-4 text-left transition ${
                             projectTimeline === title
-                              ? "border-[#8AE856] bg-[#8AE856]/6"
-                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
+                              ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6"
+                              : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"
                           }`}
                         >
-                          <span className={`block text-sm font-semibold ${projectTimeline === title ? "text-[#8AE856]" : "text-white"}`}>{title}</span>
+                          <span className={`block text-sm font-semibold ${projectTimeline === title ? "text-[var(--papo-green)]" : "text-white"}`}>{title}</span>
                           <span className="mt-1 block text-xs text-gray-400">{description}</span>
                         </button>
                       ))}
@@ -980,7 +980,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                         <input
                           value={projectContactPhone}
@@ -1008,11 +1008,11 @@ export default function SearchHelpActions({
                           onClick={() => setProjectPackageId(item.id)}
                           className={`rounded-2xl border p-4 text-left transition ${
                             projectPackageId === item.id
-                              ? "border-[#8AE856] bg-[#8AE856]/6 ring-1 ring-[#8AE856]/40"
-                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
+                              ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6 ring-1 ring-[var(--papo-green)]/40"
+                              : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"
                           }`}
                         >
-                          <span className={`block text-sm font-semibold ${projectPackageId === item.id ? "text-[#8AE856]" : "text-white"}`}>{item.title}</span>
+                          <span className={`block text-sm font-semibold ${projectPackageId === item.id ? "text-[var(--papo-green)]" : "text-white"}`}>{item.title}</span>
                           <span className="mt-1 block text-xs leading-relaxed text-gray-400">{item.description}</span>
                           <span className="mt-3 block text-base font-bold text-white">{item.price} XAF</span>
                         </button>
@@ -1025,8 +1025,8 @@ export default function SearchHelpActions({
 
               {isProject && step === 4 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
-                    <h3 className="text-sm font-semibold text-[#8AE856]">Récapitulatif du projet</h3>
+                  <div className="rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4 sm:p-5">
+                    <h3 className="text-sm font-semibold text-[var(--papo-green)]">Récapitulatif du projet</h3>
                     <dl className="mt-3 space-y-2 text-sm">
                       <div className="flex justify-between gap-4"><dt className="text-gray-400">Solution</dt><dd className="text-right text-white">{projectSolution}</dd></div>
                       <div className="flex justify-between gap-4"><dt className="text-gray-400">Budget &amp; délai</dt><dd className="text-right text-white">{projectBudget} • {projectTimeline}</dd></div>
@@ -1063,7 +1063,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                       <input
                         value={paymentPhone}
@@ -1087,13 +1087,13 @@ export default function SearchHelpActions({
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
+                    <div className="mt-4 rounded-xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro +237 {paymentPhone}.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button type="button" onClick={confirmProjectPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
+                        <button type="button" onClick={confirmProjectPayment} className="rounded-xl bg-[var(--papo-green)] px-4 py-2.5 text-sm font-semibold text-[var(--papo-background)]">
                           Confirmer le paiement
                         </button>
                         <button type="button" onClick={refuseProjectPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
@@ -1123,7 +1123,7 @@ export default function SearchHelpActions({
                       <ChevronLeft className="h-4 w-4" /> Retour
                     </button>
                     {paymentStatus === "idle" && (
-                      <button type="button" onClick={handleProjectPayment} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                      <button type="button" onClick={handleProjectPayment} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                         Valider &amp; Payer {selectedProjectPackage.price} XAF <ChevronRight className="h-4 w-4" />
                       </button>
                     )}
@@ -1134,7 +1134,7 @@ export default function SearchHelpActions({
 
               {isProject && step === 5 && (
                 <div className="mt-8 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Paiement confirmé</h3>
@@ -1144,9 +1144,9 @@ export default function SearchHelpActions({
                   </p>
                   <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence du projet</p>
-                    <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
+                    <p className="mt-1 font-semibold text-[var(--papo-orange)]">{applicationReference}</p>
                   </div>
-                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">
+                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[var(--papo-orange)] px-6 py-3 text-sm font-semibold text-[var(--papo-background)]">
                     Terminer
                   </button>
                 </div>
@@ -1180,11 +1180,11 @@ export default function SearchHelpActions({
                           onClick={() => setTrainingDuration(label)}
                           className={`rounded-xl border p-4 text-left transition ${
                             trainingDuration === label
-                              ? "border-[#8AE856] bg-[#8AE856]/6"
-                              : "border-white/10 bg-white/2 hover:border-[#8AE856]/40"
+                              ? "border-[var(--papo-green)] bg-[var(--papo-green)]/6"
+                              : "border-white/10 bg-white/2 hover:border-[var(--papo-green)]/40"
                           }`}
                         >
-                          <span className={`block text-sm font-semibold ${trainingDuration === label ? "text-[#8AE856]" : "text-white"}`}>{label}</span>
+                          <span className={`block text-sm font-semibold ${trainingDuration === label ? "text-[var(--papo-green)]" : "text-white"}`}>{label}</span>
                           <span className="mt-1 block text-sm text-gray-300">{price} XAF</span>
                         </button>
                       ))}
@@ -1208,7 +1208,7 @@ export default function SearchHelpActions({
                   </div>
 
                   <div className="flex justify-end">
-                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                       Suivant <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1245,7 +1245,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                         <input
                           value={trainingContactPhone}
@@ -1267,7 +1267,7 @@ export default function SearchHelpActions({
 
               {isTraining && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Formation</p>
                     <p className="mt-1 font-semibold text-white">{trainingProgram} ({trainingDuration})</p>
                     <p className="mt-4 text-xs text-gray-400">Frais d&apos;inscription au programme choisi (tarif administrable)</p>
@@ -1294,7 +1294,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input
                         value={paymentPhone}
@@ -1318,13 +1318,13 @@ export default function SearchHelpActions({
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
+                    <div className="mt-4 rounded-xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro {paymentPhone}.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button type="button" onClick={confirmTrainingPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
+                        <button type="button" onClick={confirmTrainingPayment} className="rounded-xl bg-[var(--papo-green)] px-4 py-2.5 text-sm font-semibold text-[var(--papo-background)]">
                           Confirmer le paiement
                         </button>
                         <button type="button" onClick={refuseTrainingPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
@@ -1352,7 +1352,7 @@ export default function SearchHelpActions({
                       <ChevronLeft className="h-4 w-4" /> Retour
                     </button>
                     {paymentStatus === "idle" && (
-                      <button type="button" onClick={handleTrainingPayment} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                      <button type="button" onClick={handleTrainingPayment} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                         Valider &amp; Payer {trainingFee} XAF <ChevronRight className="h-4 w-4" />
                       </button>
                     )}
@@ -1362,7 +1362,7 @@ export default function SearchHelpActions({
 
               {isTraining && step === 4 && (
                 <div className="mt-8 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Paiement confirmé</h3>
@@ -1372,9 +1372,9 @@ export default function SearchHelpActions({
                   </p>
                   <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence d&apos;inscription</p>
-                    <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
+                    <p className="mt-1 font-semibold text-[var(--papo-orange)]">{applicationReference}</p>
                   </div>
-                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">
+                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[var(--papo-orange)] px-6 py-3 text-sm font-semibold text-[var(--papo-background)]">
                     Terminer
                   </button>
                 </div>
@@ -1409,7 +1409,7 @@ export default function SearchHelpActions({
                     {errors.talentDescription && <p className={errorClass}>{errors.talentDescription}</p>}
                   </label>
                   <div className="flex justify-end">
-                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                       Suivant <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1446,7 +1446,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                         <input
                           value={talentContactPhone}
@@ -1468,7 +1468,7 @@ export default function SearchHelpActions({
 
               {isTalent && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Recherche &amp; Sourcing de Talent</p>
                     <p className="mt-2 text-sm text-gray-300">{talentRole}</p>
                     <p className="mt-4 text-xs text-gray-400">Frais de recherche et mise en relation (tarif administrable)</p>
@@ -1495,7 +1495,7 @@ export default function SearchHelpActions({
 
                   <label className="mt-5 block text-sm text-gray-300">
                     Numéro de téléphone de paiement *
-                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                    <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲 +237</span>
                       <input
                         value={paymentPhone}
@@ -1519,13 +1519,13 @@ export default function SearchHelpActions({
                     </p>
                   )}
                   {paymentStatus === "awaiting_confirmation" && (
-                    <div className="mt-4 rounded-xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4">
+                    <div className="mt-4 rounded-xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4">
                       <p className="text-sm font-medium text-white">Demande de paiement envoyée</p>
                       <p className="mt-1 text-xs leading-relaxed text-gray-400">
                         En mode démonstration sans API, indiquez le résultat du paiement reçu sur le numéro +237 {paymentPhone}.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <button type="button" onClick={confirmTalentPayment} className="rounded-xl bg-[#8AE856] px-4 py-2.5 text-sm font-semibold text-[#070a14]">
+                        <button type="button" onClick={confirmTalentPayment} className="rounded-xl bg-[var(--papo-green)] px-4 py-2.5 text-sm font-semibold text-[var(--papo-background)]">
                           Confirmer le paiement
                         </button>
                         <button type="button" onClick={refuseTalentPayment} className="rounded-xl border border-red-400/30 px-4 py-2.5 text-sm font-medium text-red-300 hover:bg-red-400/6">
@@ -1553,7 +1553,7 @@ export default function SearchHelpActions({
                       <ChevronLeft className="h-4 w-4" /> Retour
                     </button>
                     {paymentStatus === "idle" && (
-                      <button type="button" onClick={handleTalentPayment} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                      <button type="button" onClick={handleTalentPayment} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                         Valider &amp; Payer 25 000 XAF <ChevronRight className="h-4 w-4" />
                       </button>
                     )}
@@ -1563,7 +1563,7 @@ export default function SearchHelpActions({
 
               {isTalent && step === 4 && (
                 <div className="mt-8 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Paiement confirmé</h3>
@@ -1573,9 +1573,9 @@ export default function SearchHelpActions({
                   </p>
                   <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence de recherche</p>
-                    <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
+                    <p className="mt-1 font-semibold text-[var(--papo-orange)]">{applicationReference}</p>
                   </div>
-                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">
+                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[var(--papo-orange)] px-6 py-3 text-sm font-semibold text-[var(--papo-background)]">
                     Terminer
                   </button>
                 </div>
@@ -1614,7 +1614,7 @@ export default function SearchHelpActions({
                   </div>
 
                   <div className="flex justify-end">
-                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                       Suivant <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1651,7 +1651,7 @@ export default function SearchHelpActions({
                     </label>
                     <label className="block text-sm text-gray-300">
                       Téléphone *
-                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                      <span className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                         <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                         <input
                           value={expertContactPhone}
@@ -1673,7 +1673,7 @@ export default function SearchHelpActions({
 
               {isExpert && step === 3 && (
                 <div className="mt-6">
-                  <div className="rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
+                  <div className="rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4 sm:p-5">
                     <p className="text-xs text-gray-400">Consultation Expert</p>
                     <p className="mt-4 text-xs text-gray-400">Frais de consultation (tarif officiel administrable)</p>
                     <p className="mt-1 text-2xl font-bold text-white">Gratuit <span className="text-sm text-gray-400">(0 XAF)</span></p>
@@ -1685,7 +1685,7 @@ export default function SearchHelpActions({
                     <button type="button" onClick={() => goTo(2)} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm text-gray-200">
                       <ChevronLeft className="h-4 w-4" /> Retour
                     </button>
-                    <button type="button" onClick={submitExpertRequestForConfirmation} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">
+                    <button type="button" onClick={submitExpertRequestForConfirmation} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">
                       Valider ma demande <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1694,15 +1694,15 @@ export default function SearchHelpActions({
 
               {isExpert && step === 4 && (
                 <div className="mt-8 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Demande envoyée !</h3>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-400">
                     Un expert PAPO prendra contact avec vous très rapidement pour planifier l&apos;échange.
                   </p>
-                  <p className="mt-4 text-sm text-gray-300">Référence : <span className="font-semibold text-[#8AE856]">{applicationReference}</span></p>
-                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">
+                  <p className="mt-4 text-sm text-gray-300">Référence : <span className="font-semibold text-[var(--papo-green)]">{applicationReference}</span></p>
+                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[var(--papo-orange)] px-6 py-3 text-sm font-semibold text-[var(--papo-background)]">
                     Fermer
                   </button>
                 </div>
@@ -1710,8 +1710,8 @@ export default function SearchHelpActions({
 
               {isInternship && step === 2 && internshipType === "academic" && (
                 <form onSubmit={submitProject} className="mt-6 space-y-5">
-                  <div className="flex items-start gap-4 rounded-2xl border border-[#8AE856]/20 bg-[#8AE856]/4 p-4 sm:p-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856] ring-1 ring-[#8AE856]/30">
+                  <div className="flex items-start gap-4 rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-green)]/4 p-4 sm:p-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)] ring-1 ring-[var(--papo-green)]/30">
                       <Handshake className="h-5 w-5" />
                     </div>
                     <div className="space-y-1">
@@ -1872,7 +1872,7 @@ export default function SearchHelpActions({
                     {errors.email && <p className={errorClass}>{errors.email}</p>}
                   </label>
                   <label className="block text-sm text-gray-300">Téléphone *
-                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input value={phone} onChange={(event) => setPhone(event.target.value)} type="tel" inputMode="tel" placeholder="6XX XXX XXX" className="w-full bg-transparent px-3 py-3 text-sm outline-none" />
                     </div>
@@ -1932,7 +1932,7 @@ export default function SearchHelpActions({
                   </div>
                   <div className="mt-6 flex items-center justify-between gap-3">
                     <button type="button" onClick={() => goTo(4)} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm text-gray-200"><ChevronLeft className="h-4 w-4" /> Modifier</button>
-                    <button type="button" onClick={() => goTo(6)} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">Procéder au paiement <ChevronRight className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => goTo(6)} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">Procéder au paiement <ChevronRight className="h-4 w-4" /></button>
                   </div>
                 </div>
               )}
@@ -1952,7 +1952,7 @@ export default function SearchHelpActions({
                     </div>
                   </fieldset>
                   <label className="mt-5 block text-sm text-gray-300">Numéro de téléphone de paiement *
-                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[#8AE856]">
+                    <div className="mt-2 flex rounded-xl border border-white/10 bg-white/4 focus-within:border-[var(--papo-green)]">
                       <span className="border-r border-white/10 px-3 py-3 text-sm text-gray-400">🇨🇲</span>
                       <input value={paymentPhone} onChange={(event) => { setPaymentPhone(event.target.value); setPaymentError(""); }} type="tel" inputMode="tel" placeholder="6XX XXX XXX" className="w-full bg-transparent px-3 py-3 text-sm outline-none" />
                     </div>
@@ -1977,7 +1977,7 @@ export default function SearchHelpActions({
                         setPaymentStatus("success");
                         goTo(7);
                       }, 700);
-                    }} className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14] disabled:cursor-not-allowed disabled:opacity-60">
+                    }} className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)] disabled:cursor-not-allowed disabled:opacity-60">
                       {paymentStatus === "processing" ? "Traitement..." : `Valider & Payer ${applicationFee} XAF`} <ChevronRight className="h-4 w-4" />
                     </button>
                   </div>
@@ -1986,7 +1986,7 @@ export default function SearchHelpActions({
 
               {isInternship && step === 7 && (
                 <div className="mt-8 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#8AE856]/15 text-[#8AE856]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--papo-green)]/15 text-[var(--papo-green)]">
                     <Check className="h-8 w-8" />
                   </div>
                   <h3 className="mt-5 text-xl font-bold">Paiement confirmé</h3>
@@ -1995,9 +1995,9 @@ export default function SearchHelpActions({
                   </p>
                   <div className="mt-6 rounded-2xl border border-white/10 bg-white/25 p-4 text-sm">
                     <p className="text-gray-400">Référence de dossier</p>
-                    <p className="mt-1 font-semibold text-[#F28837]">{applicationReference}</p>
+                    <p className="mt-1 font-semibold text-[var(--papo-orange)]">{applicationReference}</p>
                   </div>
-                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[#F28837] px-6 py-3 text-sm font-semibold text-[#070a14]">Terminer</button>
+                  <button type="button" onClick={closeModal} className="mt-6 rounded-xl bg-[var(--papo-orange)] px-6 py-3 text-sm font-semibold text-[var(--papo-background)]">Terminer</button>
                 </div>
               )}
 
@@ -2016,15 +2016,15 @@ export default function SearchHelpActions({
                     </div>
                   )}
                   <div className="mt-6 flex justify-end">
-                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 text-sm font-semibold text-[#070a14]">{step === 1 ? "Continuer" : "Vérifier"} <ChevronRight className="h-4 w-4" /></button>
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 text-sm font-semibold text-[var(--papo-background)]">{step === 1 ? "Continuer" : "Vérifier"} <ChevronRight className="h-4 w-4" /></button>
                   </div>
                 </form>
               )}
 
               {!isInternship && !isProject && !isTraining && !isTalent && !isExpert && step === 3 && (
                 <div className="mt-6 text-sm">
-                  <p className="rounded-2xl border border-white/10 bg-white/5 p-4 text-gray-300"><span className="font-semibold text-[#F28837]">{selectedAction.label}</span><br /><br />{request}<br /><br />{name} · {email}</p>
-                  <Link href={`mailto:contact@te-sea.com?subject=${encodeURIComponent(selectedAction.label)}&body=${encodeURIComponent(`${request}\n\nNom : ${name}\nE-mail : ${email}`)}`} onClick={closeModal} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 font-semibold text-[#070a14]"><Check className="h-4 w-4" /> Envoyer par e-mail</Link>
+                  <p className="rounded-2xl border border-white/10 bg-white/5 p-4 text-gray-300"><span className="font-semibold text-[var(--papo-orange)]">{selectedAction.label}</span><br /><br />{request}<br /><br />{name} · {email}</p>
+                  <Link href={`mailto:contact@te-sea.com?subject=${encodeURIComponent(selectedAction.label)}&body=${encodeURIComponent(`${request}\n\nNom : ${name}\nE-mail : ${email}`)}`} onClick={closeModal} className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 font-semibold text-[var(--papo-background)]"><Check className="h-4 w-4" /> Envoyer par e-mail</Link>
                 </div>
               )}
             </div>

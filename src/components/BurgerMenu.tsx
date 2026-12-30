@@ -18,7 +18,7 @@ export default function BurgerMenu({
         viewBox="0 0 24 24"
         height="24"
         width="24"
-        fill="#e3e3e3"
+        fill="var(--papo-palette-e3e3e3)"
       >
         <path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z" />
       </svg>

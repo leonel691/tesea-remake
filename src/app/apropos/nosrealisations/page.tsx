@@ -20,7 +20,7 @@ export default function NosRealisationsPage() {
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F28837]">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--papo-orange)]">
               Nos projets
             </p>
             <h2
@@ -31,8 +31,8 @@ export default function NosRealisationsPage() {
             </h2>
           </div>
 
-          <article className="flex max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#101C2C]">
-            <div className="relative mx-5 mt-5 aspect-[16/10] overflow-hidden rounded-2xl bg-[#0d1721]">
+          <article className="flex max-w-md flex-col overflow-hidden rounded-3xl border border-white/10 bg-[var(--papo-surface-raised)]">
+            <div className="relative mx-5 mt-5 aspect-[16/10] overflow-hidden rounded-2xl bg-[var(--papo-palette-0d1721)]">
               <Image
                 src="/takymed-project.svg"
                 alt="Aperçu illustré de l’application TakyMed et de ses rappels de médicaments"
@@ -43,7 +43,7 @@ export default function NosRealisationsPage() {
             </div>
 
             <div className="flex flex-col items-start p-6">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F28837]">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--papo-orange)]">
                 Application web et mobile
               </p>
               <h3 className="mt-3 text-2xl font-bold sm:text-3xl">TakyMed</h3>
@@ -57,7 +57,7 @@ export default function NosRealisationsPage() {
                 href="https://takymed.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#8AE856] px-5 py-3 text-sm font-bold text-[#111827] transition hover:brightness-95"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--papo-green)] px-5 py-3 text-sm font-bold text-[var(--papo-ink)] transition hover:brightness-95"
               >
                 Voir le projet
                 <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
-  agentRules:false,
+  agentRules: false,
+  allowedDevOrigins: ["10.*.*.*"],
   turbopack: {
     rules: {
       "*.css": {

@@ -10,7 +10,7 @@ import WhyChooseAndCtaSection from "./WhyChooseAndCtaSection";
 
 export default function QuiSommesNousPage() {
   return (
-    <div className="min-h-screen bg-[#070a14] text-white">
+    <div className="min-h-screen bg-[var(--papo-background)] text-white">
       <Navbar />
       <main>
         <TeSeaHero />

@@ -41,7 +41,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#070a14] text-white">
+    <div className="min-h-screen bg-[var(--papo-background)] text-white">
       <Navbar />
       <main>
         <section className="relative overflow-hidden border-b border-white/10 pt-28 sm:pt-32">
@@ -52,7 +52,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
           <div className="relative mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24">
             <Link
               href="/apropos/notreeffectif"
-              className="inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-[#8AE856]"
+              className="inline-flex items-center gap-2 text-sm text-gray-300 transition hover:text-[var(--papo-green)]"
             >
               <ArrowLeft size={16} aria-hidden="true" />
               Retour à notre effectif
@@ -62,7 +62,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
               <span aria-hidden="true">/</span>
               <Link href="/apropos/notreeffectif" className="hover:text-white">Notre effectif</Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#8AE856]">{member.name}</span>
+              <span className="text-[var(--papo-green)]">{member.name}</span>
             </div>
             <h1 className="mt-5 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               Détails du Profil
@@ -84,7 +84,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
               </div>
               <div>
                 <h2 className="text-xl font-bold">{member.name}</h2>
-                <p className="mt-1 inline-flex rounded-full bg-[#8AE856] px-3 py-1 text-xs font-semibold text-[#070a14]">
+                <p className="mt-1 inline-flex rounded-full bg-[var(--papo-green)] px-3 py-1 text-xs font-semibold text-[var(--papo-background)]">
                   {member.role}
                 </p>
                 <h3 className="mt-4 text-[11px] font-bold uppercase tracking-wide text-gray-300">Biographie</h3>
@@ -94,7 +94,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
                   <dd className="text-gray-400">{member.experience}</dd>
                   <dt className="font-semibold text-gray-200">E-mail</dt>
                   <dd>
-                    <a href={`mailto:${member.email}`} className="text-gray-400 transition hover:text-[#8AE856]">
+                    <a href={`mailto:${member.email}`} className="text-gray-400 transition hover:text-[var(--papo-green)]">
                       {member.email}
                     </a>
                   </dd>
@@ -105,7 +105,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
           <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(310px,0.8fr)]">
             <section>
               <div>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#8AE856]/10 text-[#8AE856]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--papo-green)]/10 text-[var(--papo-green)]">
                   <BriefcaseBusiness size={20} aria-hidden="true" />
                 </div>
                 <div>
@@ -130,7 +130,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
                   <li key={skill.name}>
                     <div className="flex items-center justify-between gap-3 text-xs font-semibold">
                       <span>{skill.name}</span>
-                      <span className="text-[#a1f477]">{skill.proficiency}%</span>
+                      <span className="text-[var(--papo-green-hover)]">{skill.proficiency}%</span>
                     </div>
                     <div
                       className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"
@@ -141,7 +141,7 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
                       aria-valuenow={skill.proficiency}
                     >
                       <div
-                        className="h-full rounded-full bg-[#8AE856]"
+                        className="h-full rounded-full bg-[var(--papo-green)]"
                         style={{ width: `${skill.proficiency}%` }}
                       />
                     </div>
@@ -150,9 +150,9 @@ export default async function TeamMemberPage({ params }: MemberPageProps) {
               </ul>
             </section>
 
-            <aside className="h-fit rounded-2xl border border-[#8AE856]/10 bg-[#073b2c] p-5 shadow-xl sm:p-6">
+            <aside className="h-fit rounded-2xl border border-[var(--papo-green)]/10 bg-[var(--papo-palette-073b2c)] p-5 shadow-xl sm:p-6">
               <div className="text-center">
-                <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#a1f477]">
+                <p className="inline-flex rounded-full bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--papo-green-hover)]">
                   Envoyer un message
                 </p>
                 <h2 className="mt-3 text-2xl font-bold">Entrer en contact</h2>

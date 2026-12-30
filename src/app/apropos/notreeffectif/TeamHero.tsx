@@ -5,7 +5,7 @@ export const TeamHero = () => {
   return (
     <section
       aria-labelledby="team-hero-title"
-      className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-28 text-white sm:py-32 lg:py-44"
+      className="relative w-full overflow-hidden border-b border-white/10 bg-[var(--papo-background)] py-28 text-white sm:py-32 lg:py-44"
     >
       <HeroBackgroundImage
         src="/images/herosections/notreeffectif.jpg"
@@ -14,7 +14,7 @@ export const TeamHero = () => {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[#8AE856]/10 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-[var(--papo-green)]/10 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -32,10 +32,10 @@ export const TeamHero = () => {
                   ACCUEIL
                 </Link>
               </li>
-              <li aria-hidden="true" className="text-[#8AE856]">
+              <li aria-hidden="true" className="text-[var(--papo-green)]">
                 •
               </li>
-              <li className="text-[#8AE856]" aria-current="page">
+              <li className="text-[var(--papo-green)]" aria-current="page">
                 NOTRE ÉQUIPE
               </li>
             </ol>
@@ -45,7 +45,7 @@ export const TeamHero = () => {
             id="team-hero-title"
             className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl"
           >
-            Notre <span className="text-[#8AE856]">Équipe</span>
+            Notre <span className="text-[var(--papo-green)]">Équipe</span>
           </h1>
         </div>
       </div>

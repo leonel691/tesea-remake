@@ -276,7 +276,7 @@ export default function Pole3Content() {
     methodologyPhases[0];
 
   return (
-    <div className="w-full bg-[#070a14] text-white">
+    <div className="w-full bg-[var(--papo-background)] text-white">
       <section
         aria-labelledby="studio-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
@@ -287,11 +287,11 @@ export default function Pole3Content() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--papo-orange)]/10 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
+          <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
             PÔLE 03 • STUDIO INCUBATION &amp; ACCÉLÉRATION SOFTWARE
           </span>
 
@@ -300,7 +300,7 @@ export default function Pole3Content() {
             className="mx-auto mt-5 max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]"
           >
             Transformer les idées en{" "}
-            <span className="text-[#F28837]">produits concrets</span>
+            <span className="text-[var(--papo-orange)]">produits concrets</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-gray-300 sm:text-base">
@@ -315,14 +315,14 @@ export default function Pole3Content() {
               onClick={() =>
                 window.dispatchEvent(new Event("te-sea:open-project-help"))
               }
-              className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
+              className="inline-flex items-center justify-center rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]"
             >
               DÉMARRER MON PROJET
             </button>
 
 <Link 
               href="/apropos/lesincubes"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]"
             >
               <span>Découvrir nos incubés</span>
               <span aria-hidden="true">→</span>
@@ -330,13 +330,13 @@ export default function Pole3Content() {
           </div>
 
           <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-5 text-left md:grid-cols-3">
-<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-gray-400 uppercase">
                     TAUX D&apos;ACCÉLÉRATION
                   </span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F28837]/15 text-xs text-[#F28837]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--papo-orange)]/15 text-xs text-[var(--papo-orange)]">
                     ✓
                   </span>
                 </div>
@@ -353,7 +353,7 @@ export default function Pole3Content() {
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="#1e293b"
+                        stroke="var(--papo-palette-1e293b)"
                         strokeWidth="6"
                       />
                       <circle
@@ -361,7 +361,7 @@ export default function Pole3Content() {
                         cy="32"
                         r="26"
                         fill="none"
-                        stroke="#F28837"
+                        stroke="var(--papo-orange)"
                         strokeWidth="6"
                         strokeDasharray="137 164"
                         strokeLinecap="round"
@@ -385,23 +385,23 @@ export default function Pole3Content() {
 
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-[11px]">
                 <span className="text-gray-400">Standard Agile PAPO</span>
-                <span className="font-bold text-[#F28837]">100% Cadré</span>
+                <span className="font-bold text-[var(--papo-orange)]">100% Cadré</span>
               </div>
             </article>
 
-<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold tracking-wider text-[#F28837] uppercase">
+                  <span className="text-[11px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                     DÉLAI MOYEN
                   </span>
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F28837]/15 text-xs text-[#F28837]">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--papo-orange)]/15 text-xs text-[var(--papo-orange)]">
                     ⚡
                   </span>
                 </div>
 
                 <p className="mt-4 text-3xl font-extrabold tracking-tight text-white">
-                  <span className="text-[#F28837]">4 à 8</span>{" "}
+                  <span className="text-[var(--papo-orange)]">4 à 8</span>{" "}
                   <span className="text-lg font-bold">semaines</span>
                 </p>
 
@@ -413,11 +413,11 @@ export default function Pole3Content() {
 
               <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-3 text-[11px]">
                 <span className="text-gray-400">Prototypage &amp; Sprints</span>
-                <span className="font-bold text-[#F28837]">Zéro Retard</span>
+                <span className="font-bold text-[var(--papo-orange)]">Zéro Retard</span>
               </div>
             </article>
 
-<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl">
+<article className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-xl">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold tracking-wider text-sky-400 uppercase">
@@ -453,8 +453,8 @@ export default function Pole3Content() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
               <span>MÉTHODOLOGIE &amp; ÉTAPES CLÉS</span>
             </div>
 
@@ -476,7 +476,7 @@ export default function Pole3Content() {
             <div
               role="tablist"
               aria-label="Phases de développement"
-              className="inline-flex flex-wrap justify-center gap-2 rounded-2xl border border-white/10 bg-[#0b1021] p-2 shadow-xl"
+              className="inline-flex flex-wrap justify-center gap-2 rounded-2xl border border-white/10 bg-[var(--papo-surface)] p-2 shadow-xl"
             >
               {methodologyPhases.map((phase) => {
                 const isActive = phase.id === activePhaseId;
@@ -489,7 +489,7 @@ export default function Pole3Content() {
                     onClick={() => setActivePhaseId(phase.id)}
                     className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-xs font-bold transition sm:px-5 sm:py-3 sm:text-sm ${
                       isActive
-                        ? "bg-[#F28837] text-[#070a14] shadow-md"
+                        ? "bg-[var(--papo-orange)] text-[var(--papo-background)] shadow-md"
                         : "text-gray-300 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
@@ -497,7 +497,7 @@ export default function Pole3Content() {
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                         isActive
-                          ? "bg-[#070a14] text-[#F28837]"
+                          ? "bg-[var(--papo-background)] text-[var(--papo-orange)]"
                           : "border border-white/10 bg-white/[0.04] text-gray-400"
                       }`}
                     >
@@ -509,10 +509,10 @@ export default function Pole3Content() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#F28837] uppercase">
+                <span className="rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                   {activePhase.phaseLabel}
                 </span>
                 <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-gray-300">
@@ -532,9 +532,9 @@ export default function Pole3Content() {
                 {activePhase.bullets.map((bullet) => (
                   <div
                     key={bullet}
-                    className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[#070a14] p-3.5 text-xs font-medium text-gray-200"
+                    className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[var(--papo-background)] p-3.5 text-xs font-medium text-gray-200"
                   >
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F28837] text-[10px] font-extrabold text-[#070a14]">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--papo-orange)] text-[10px] font-extrabold text-[var(--papo-background)]">
                       ✓
                     </span>
                     <span>{bullet}</span>
@@ -545,7 +545,7 @@ export default function Pole3Content() {
               <div className="flex flex-wrap items-center gap-4 pt-3">
     <Link 
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-6 py-3 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
+                  className="inline-flex items-center justify-center rounded-full bg-[var(--papo-orange)] px-6 py-3 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]"
                 >
                   {activePhase.ctaLabel}
                 </Link>
@@ -556,7 +556,7 @@ export default function Pole3Content() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#070a14]">
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[var(--papo-background)]">
                 <picture>
                   <Image
                     fill
@@ -567,10 +567,10 @@ export default function Pole3Content() {
                 </picture>
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#070a14] via-[#070a14]/50 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[var(--papo-background)] via-[var(--papo-background)]/50 to-transparent"
                 />
                 <div className="absolute right-0 bottom-0 left-0 p-6">
-                  <p className="text-[10px] font-bold tracking-[0.2em] text-[#F28837] uppercase">
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
                     {activePhase.imageTag}
                   </p>
                   <h4 className="mt-1 text-lg font-bold text-white sm:text-xl">
@@ -588,12 +588,12 @@ export default function Pole3Content() {
 
       <section
         aria-labelledby="stack-section-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
               <span>STANDARD D&apos;INGÉNIERIE PAPO</span>
             </div>
 
@@ -615,10 +615,10 @@ export default function Pole3Content() {
             {stackPillars.map((item) => (
   <article
                 key={item.title}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-6 shadow-xl transition hover:border-[#F28837]/40"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-6 shadow-xl transition hover:border-[var(--papo-orange)]/40"
               >
                 <div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">
                     {item.icon}
                   </span>
 
@@ -653,8 +653,8 @@ export default function Pole3Content() {
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
               <span>WORKFLOW &amp; JALONS</span>
             </div>
 
@@ -675,14 +675,14 @@ export default function Pole3Content() {
             {timelineSteps.map((step) => (
   <article
                 key={step.number}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-xl transition hover:border-[#F28837]/40"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-xl transition hover:border-[var(--papo-orange)]/40"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F28837] text-xs font-extrabold text-[#070a14]">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--papo-orange)] text-xs font-extrabold text-[var(--papo-background)]">
                       {step.number}
                     </span>
-                    <span className="rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#F28837] uppercase">
+                    <span className="rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                       {step.duration}
                     </span>
                   </div>
@@ -708,12 +708,12 @@ export default function Pole3Content() {
 
       <section
         aria-labelledby="case-studies-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
               <span>CAS RÉELS &amp; RETOURS D&apos;EXPÉRIENCE</span>
             </div>
 
@@ -733,19 +733,19 @@ export default function Pole3Content() {
             {caseStudies.map((study) => (
   <article
                 key={study.author}
-                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl transition hover:border-[#F28837]/40"
+                className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 shadow-xl transition hover:border-[var(--papo-orange)]/40"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-bold tracking-wider text-gray-300 uppercase">
                       {study.category}
                     </span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F28837]/15 text-xs text-[#F28837]">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--papo-orange)]/15 text-xs text-[var(--papo-orange)]">
                       ★
                     </span>
                   </div>
 
-                  <div className="mt-4 inline-block rounded-lg border border-[#F28837]/30 bg-[#F28837]/10 px-3 py-1 text-xs font-semibold text-[#F28837]">
+                  <div className="mt-4 inline-block rounded-lg border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3 py-1 text-xs font-semibold text-[var(--papo-orange)]">
                     {study.impact}
                   </div>
 
@@ -772,7 +772,7 @@ export default function Pole3Content() {
           <div className="mt-12 text-center">
 <Link 
               href="/apropos/nosrealisations"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]"
             >
               <span>DÉCOUVRIR L&apos;ENSEMBLE DE NOS STARTUPS INCUBÉES</span>
               <span aria-hidden="true">→</span>
@@ -787,8 +787,8 @@ export default function Pole3Content() {
       >
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
               <span>QUESTIONS FRÉQUENTES</span>
             </div>
 
@@ -813,8 +813,8 @@ export default function Pole3Content() {
                   key={faq.question}
                   className={`overflow-hidden rounded-2xl border transition ${
                     isOpen
-                      ? "border-[#F28837]/50 bg-[#0b1021]"
-                      : "border-white/10 bg-[#0b1021]/70 hover:border-white/20"
+                      ? "border-[var(--papo-orange)]/50 bg-[var(--papo-surface)]"
+                      : "border-white/10 bg-[var(--papo-surface)]/70 hover:border-white/20"
                   }`}
                 >
                   <button
@@ -829,7 +829,7 @@ export default function Pole3Content() {
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold transition ${
                         isOpen
-                          ? "bg-[#F28837] text-[#070a14]"
+                          ? "bg-[var(--papo-orange)] text-[var(--papo-background)]"
                           : "border border-white/10 bg-white/[0.04] text-gray-300"
                       }`}
                     >
@@ -851,18 +851,18 @@ export default function Pole3Content() {
 
       <section
         aria-labelledby="studio-final-cta-title"
-        className="border-t border-white/10 bg-[#0b1021] py-20 sm:py-24"
+        className="border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[#F28837]/30 bg-gradient-to-br from-[#131a33] via-[#0b1021] to-[#070a14] p-8 shadow-2xl sm:p-12 lg:col-span-8">
+            <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--papo-orange)]/30 bg-gradient-to-br from-[var(--papo-palette-131a33)] via-[var(--papo-surface)] to-[var(--papo-background)] p-8 shadow-2xl sm:p-12 lg:col-span-8">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#F28837]/15 blur-3xl"
+                className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[var(--papo-orange)]/15 blur-3xl"
               />
 
               <div className="relative z-10 space-y-5">
-                <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-[0.2em] text-[#F28837] uppercase">
+                <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[10px] font-bold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
                   STUDIO D&apos;INCUBATION PAPO
                 </span>
 
@@ -880,13 +880,13 @@ export default function Pole3Content() {
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-gray-200">
                   <span className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#F28837]/20 text-[10px] font-bold text-[#F28837]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--papo-orange)]/20 text-[10px] font-bold text-[var(--papo-orange)]">
                       ✓
                     </span>
                     Accord de Confidentialité (NDA)
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#F28837]/20 text-[10px] font-bold text-[#F28837]">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--papo-orange)]/20 text-[10px] font-bold text-[var(--papo-orange)]">
                       ✓
                     </span>
                     100% Propriétaire de votre Code
@@ -900,7 +900,7 @@ export default function Pole3Content() {
                   onClick={() =>
                     window.dispatchEvent(new Event("te-sea:open-project-help"))
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]"
                 >
                   <span>SOUMETTRE UN PROJET</span>
                   <span aria-hidden="true">→</span>
@@ -908,17 +908,17 @@ export default function Pole3Content() {
 
     <Link 
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]"
+                  className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-semibold text-white transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]"
                 >
                   Prendre un rendez-vous
                 </Link>
               </div>
             </div>
 
-<aside className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl lg:col-span-4">
+<aside className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 shadow-xl lg:col-span-4">
               <div>
-                <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#F28837] uppercase">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+                <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
                   <span>OUTILS &amp; MÉTHODES</span>
                 </div>
 
@@ -944,12 +944,12 @@ export default function Pole3Content() {
                     <li key={pole.label}>
           <Link 
                         href={pole.href}
-                        className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-semibold text-gray-200 transition hover:border-[#F28837]/40 hover:text-white"
+                        className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-semibold text-gray-200 transition hover:border-[var(--papo-orange)]/40 hover:text-white"
                       >
                         <span>{pole.label}</span>
                         <span
                           aria-hidden="true"
-                          className="text-[#F28837] transition-transform group-hover:translate-x-1"
+                          className="text-[var(--papo-orange)] transition-transform group-hover:translate-x-1"
                         >
                           →
                         </span>

@@ -3,14 +3,14 @@ import Link from "next/link";
 
 export const JoinTeamSection = () => {
   return (
-    <div className="w-full bg-[#070a14] text-white">
+    <div className="w-full bg-[var(--papo-background)] text-white">
       <section
         aria-labelledby="join-team-title"
         className="relative overflow-hidden py-16 sm:py-20 lg:py-24"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/4 h-80 w-80 -translate-y-1/2 rounded-full bg-[#8AE856]/10 blur-3xl"
+          className="pointer-events-none absolute top-1/2 left-1/4 h-80 w-80 -translate-y-1/2 rounded-full bg-[var(--papo-green)]/10 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -30,7 +30,7 @@ export const JoinTeamSection = () => {
 
             <div className="space-y-6 lg:col-span-6">
               <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-gray-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8AE856]" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-green)]" />
                 <span>Membres de l&apos;équipe</span>
               </div>
 
@@ -58,7 +58,7 @@ export const JoinTeamSection = () => {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-[#8AE856]"
+                    className="h-4 w-4 shrink-0 text-[var(--papo-green)]"
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
@@ -73,7 +73,7 @@ export const JoinTeamSection = () => {
                     strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-[#8AE856]"
+                    className="h-4 w-4 shrink-0 text-[var(--papo-green)]"
                   >
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
@@ -84,10 +84,10 @@ export const JoinTeamSection = () => {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-4 rounded-full border border-[#8AE856]/40 bg-white/[0.03] py-2 pr-2 pl-6 text-sm font-semibold text-white transition hover:border-[#8AE856] hover:bg-[#8AE856]/10"
+                  className="group inline-flex items-center gap-4 rounded-full border border-[var(--papo-green)]/40 bg-white/[0.03] py-2 pr-2 pl-6 text-sm font-semibold text-white transition hover:border-[var(--papo-green)] hover:bg-[var(--papo-green)]/10"
                 >
                   <span>Rejoindre notre équipe</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#8AE856] text-[#070a14] transition group-hover:translate-x-0.5">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--papo-green)] text-[var(--papo-background)] transition group-hover:translate-x-0.5">
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"
@@ -111,11 +111,11 @@ export const JoinTeamSection = () => {
 
       <section
         aria-labelledby="newsletter-banner-title"
-        className="w-full border-t-4 border-[#8AE856] bg-[#F28837] py-10 text-[#070a14] sm:py-12"
+        className="w-full border-t-4 border-[var(--papo-green)] bg-[var(--papo-orange)] py-10 text-[var(--papo-background)] sm:py-12"
       >
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="flex items-start gap-4 sm:items-center">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#070a14]/10 text-[#070a14]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--papo-background)]/10 text-[var(--papo-background)]">
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -128,11 +128,11 @@ export const JoinTeamSection = () => {
             <div>
               <h3
                 id="newsletter-banner-title"
-                className="text-xl font-bold tracking-tight text-[#070a14] sm:text-2xl"
+                className="text-xl font-bold tracking-tight text-[var(--papo-background)] sm:text-2xl"
               >
                 Abonnez-vous à notre newsletter
               </h3>
-              <p className="mt-1 text-xs font-medium text-[#070a14]/80 sm:text-sm">
+              <p className="mt-1 text-xs font-medium text-[var(--papo-background)]/80 sm:text-sm">
                 Inscrivez-vous à notre newsletter pour plus d&apos;actualités sur
                 le conseil !
               </p>
@@ -140,7 +140,7 @@ export const JoinTeamSection = () => {
           </div>
 
           <div className="w-full max-w-md">
-            <div className="flex items-center rounded-full bg-[#070a14] p-1.5 shadow-lg">
+            <div className="flex items-center rounded-full bg-[var(--papo-background)] p-1.5 shadow-lg">
               <label htmlFor="team-newsletter-email" className="sr-only">
                 Entrez votre e-mail
               </label>
@@ -155,7 +155,7 @@ export const JoinTeamSection = () => {
               <button
                 type="button"
                 aria-label="Inscription à la newsletter bientôt disponible"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F28837] text-[#070a14] transition hover:brightness-110 active:scale-95"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--papo-orange)] text-[var(--papo-background)] transition hover:brightness-110 active:scale-95"
               >
                 <svg
                   aria-hidden="true"

@@ -22,7 +22,7 @@ export default function HeroBackgroundImage({
         sizes="(max-width: 639px) 100vw, 82vw"
         className="object-cover object-[62%_center] sm:object-right"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,10,20,0.94)_0%,rgba(7,10,20,0.88)_35%,rgba(7,10,20,0.72)_68%,rgba(7,10,20,0.5)_100%)] sm:bg-gradient-to-r sm:from-[#070a14] sm:via-[#070a14]/85 sm:to-transparent" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,10,20,0.94)_0%,rgba(7,10,20,0.88)_35%,rgba(7,10,20,0.72)_68%,rgba(7,10,20,0.5)_100%)] sm:bg-gradient-to-r sm:from-[var(--papo-background)] sm:via-[var(--papo-background)]/85 sm:to-transparent" />
     </div>
   );
 }

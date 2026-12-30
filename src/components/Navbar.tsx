@@ -116,7 +116,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-14 w-full border-b border-white/10 bg-[#070a14] px-4 lg:h-16 lg:px-6">
+    <div className="fixed inset-x-0 top-0 z-50 h-14 w-full border-b border-white/10 bg-[var(--papo-background)] px-4 lg:h-16 lg:px-6">
       <div
         ref={navbarRef}
         className="relative flex h-full w-full items-center justify-between"
@@ -141,8 +141,8 @@ export default function Navbar() {
                 }
                 className={`flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors ${
                   activeDropdown === onglet.id
-                    ? "text-[#F28837]"
-                    : "text-gray-300 hover:text-[#F28837]"
+                    ? "text-[var(--papo-orange)]"
+                    : "text-gray-300 hover:text-[var(--papo-orange)]"
                 }`}
               >
                 {onglet.label}
@@ -158,7 +158,7 @@ export default function Navbar() {
                 key={onglet.id}
                 href={onglet.href}
                 onClick={() => setActiveDropdown(null)}
-                className="whitespace-nowrap text-sm font-medium text-gray-300 transition-colors hover:text-[#F28837]"
+                className="whitespace-nowrap text-sm font-medium text-gray-300 transition-colors hover:text-[var(--papo-orange)]"
               >
                 {onglet.label}
               </Link>
@@ -192,8 +192,8 @@ export default function Navbar() {
           id={`menu-${activeMenu.id}`}
           className="absolute left-1/2 top-full z-50 w-[min(92vw,72rem)] -translate-x-1/2 pt-3"
         >
-          <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[#070a14] p-4 shadow-2xl shadow-black/40 sm:p-5">
-            <h2 className="mb-4 text-xs font-bold tracking-[0.18em] text-[#F28837]">
+          <div className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-2xl border border-white/10 bg-[var(--papo-background)] p-4 shadow-2xl shadow-black/40 sm:p-5">
+            <h2 className="mb-4 text-xs font-bold tracking-[0.18em] text-[var(--papo-orange)]">
               {activeMenu.section}
             </h2>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -202,9 +202,9 @@ export default function Navbar() {
                   key={item.id}
                   href={item.href}
                   onClick={() => setActiveDropdown(null)}
-                  className="group overflow-hidden rounded-xl border border-white/10 bg-white/3 transition-colors hover:border-[#8AE856]/50 hover:bg-white/6"
+                  className="group overflow-hidden rounded-xl border border-white/10 bg-white/3 transition-colors hover:border-[var(--papo-green)]/50 hover:bg-white/6"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#101C2C]">
+                  <div className="relative aspect-video w-full overflow-hidden bg-[var(--papo-surface-raised)]">
                     <Image
                       fill
                       src={item.image}
@@ -213,7 +213,7 @@ export default function Navbar() {
                     />
                   </div>
                   <div className="p-3">
-                    <h3 className="mb-1 text-sm font-semibold text-white group-hover:text-[#8AE856]">
+                    <h3 className="mb-1 text-sm font-semibold text-white group-hover:text-[var(--papo-green)]">
                       {item.titre}
                     </h3>
                     <p className="text-xs leading-relaxed text-gray-400">
@@ -236,7 +236,7 @@ export default function Navbar() {
             aria-label="Besoin d’aide"
             className={
               isHelpOpen
-                ? "absolute bottom-full right-0 mb-3 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[#070a14] p-4 shadow-2xl shadow-black/40"
+                ? "absolute bottom-full right-0 mb-3 w-[min(22rem,calc(100vw-2.5rem))] rounded-2xl border border-white/10 bg-[var(--papo-background)] p-4 shadow-2xl shadow-black/40"
                 : "contents"
             }
           >

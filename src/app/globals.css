@@ -1,5 +1,95 @@
 @import "tailwindcss";
 
+:root {
+  --papo-background: #070a14;
+  --papo-surface: #0b1021;
+  --papo-surface-raised: #101c2c;
+  --papo-orange: #f28837;
+  --papo-orange-hover: #ff9b50;
+  --papo-green: #8ae856;
+  --papo-green-hover: #a1f477;
+  --papo-white: #ffffff;
+  --papo-ink: #111827;
+  --papo-light-text: #e2e8f0;
+  --papo-light-field: #f7faf9;
+
+  --papo-palette-062d23: #062d23;
+  --papo-palette-073b2c: #073b2c;
+  --papo-palette-0a0e1a: #0a0e1a;
+  --papo-palette-0a140c: #0a140c;
+  --papo-palette-0a4a38: #0a4a38;
+  --papo-palette-0b0f1c: #0b0f1c;
+  --papo-palette-0b101d: #0b101d;
+  --papo-palette-0b151e: #0b151e;
+  --papo-palette-0d1721: #0d1721;
+  --papo-palette-0d1c1d: #0d1c1d;
+  --papo-palette-0f172a: #0f172a;
+  --papo-palette-102018: #102018;
+  --papo-palette-10b981: #10b981;
+  --papo-palette-121933: #121933;
+  --papo-palette-131a33: #131a33;
+  --papo-palette-131b33: #131b33;
+  --papo-palette-132a24: #132a24;
+  --papo-palette-162819: #162819;
+  --papo-palette-171717: #171717;
+  --papo-palette-1a2c44: #1a2c44;
+  --papo-palette-1e293b: #1e293b;
+  --papo-palette-1f2937: #1f2937;
+  --papo-palette-2563eb: #2563eb;
+  --papo-palette-2dd4bf: #2dd4bf;
+  --papo-palette-34d399: #34d399;
+  --papo-palette-38bdf8: #38bdf8;
+  --papo-palette-3b82f6: #3b82f6;
+  --papo-palette-475569: #475569;
+  --papo-palette-6b7280: #6b7280;
+  --papo-palette-7b818c: #7b818c;
+  --papo-palette-7c2d12: #7c2d12;
+  --papo-palette-868484: #868484;
+  --papo-palette-92400e: #92400e;
+  --papo-palette-93c5fd: #93c5fd;
+  --papo-palette-94a3b8: #94a3b8;
+  --papo-palette-a3f576: #a3f576;
+  --papo-palette-a78bfa: #a78bfa;
+  --papo-palette-a7f3d0: #a7f3d0;
+  --papo-palette-b8ef9b: #b8ef9b;
+  --papo-palette-d97706: #d97706;
+  --papo-palette-e3e3e3: #e3e3e3;
+  --papo-palette-facc15: #facc15;
+  --papo-palette-fb7185: #fb7185;
+  --papo-palette-fbbf24: #fbbf24;
+  --papo-palette-fdba74: #fdba74;
+  --papo-palette-fed7aa: #fed7aa;
+  --papo-palette-fef3c7: #fef3c7;
+  --papo-palette-ff7900: #ff7900;
+  --papo-palette-ffcc00: #ffcc00;
+
+  --papo-font-sans: ui-sans-serif, system-ui, sans-serif;
+  --papo-radius-card: 1.5rem;
+  --papo-radius-control: 0.75rem;
+  --papo-shadow-card: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+  --papo-shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 0.45);
+  --papo-transition-fast: 200ms;
+}
+
+@theme inline {
+  --color-papo-background: var(--papo-background);
+  --color-papo-surface: var(--papo-surface);
+  --color-papo-surface-raised: var(--papo-surface-raised);
+  --color-papo-orange: var(--papo-orange);
+  --color-papo-orange-hover: var(--papo-orange-hover);
+  --color-papo-green: var(--papo-green);
+  --color-papo-green-hover: var(--papo-green-hover);
+  --color-papo-white: var(--papo-white);
+  --color-papo-ink: var(--papo-ink);
+  --color-papo-light-text: var(--papo-light-text);
+  --color-papo-light-field: var(--papo-light-field);
+  --font-sans: var(--papo-font-sans);
+  --radius-papo-card: var(--papo-radius-card);
+  --radius-papo-control: var(--papo-radius-control);
+  --shadow-papo-card: var(--papo-shadow-card);
+  --shadow-papo-overlay: var(--papo-shadow-overlay);
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-100%);

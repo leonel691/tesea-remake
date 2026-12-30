@@ -28,8 +28,15 @@ import {
   Users,
 } from "lucide-react";
 import { poles } from "../data/poles";
+import { talents } from "../data/talent";
 import Image from "next/image";
 import Link from "next/link";
+
+const testimonialCompanyIcons = [
+  "/images/temoignages/afriland.jpg",
+  "/images/temoignages/njoyaglobal.jpg",
+  "/images/temoignages/fintech.jpg",
+];
 
 export default function Home() {
   const [ouvert, setOuvert] = useState<number | null>(null);
@@ -40,6 +47,28 @@ export default function Home() {
   const [enPause, setEnPause] = useState(false);
 
   const totalSlides = 4;
+  const [testimonialAvatars, setTestimonialAvatars] = useState(() =>
+    talents.slice(0, totalSlides).map(({ avatar }) => avatar),
+  );
+  const [upowaIcon, setUpowaIcon] = useState(testimonialCompanyIcons[0]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      setTestimonialAvatars(
+        Array.from(
+          { length: totalSlides },
+          () => talents[Math.floor(Math.random() * talents.length)].avatar,
+        ),
+      );
+      setUpowaIcon(
+        testimonialCompanyIcons[
+          Math.floor(Math.random() * testimonialCompanyIcons.length)
+        ],
+      );
+    }, 0);
+
+    return () => window.clearTimeout(timeout);
+  }, [totalSlides]);
 
   useEffect(() => {
     if (enPause) return;
@@ -61,10 +90,10 @@ export default function Home() {
     <div className="">
       <Navbar />
       <HeroSection />
-      <section id="ecosystem" className="w-full scroll-mt-16 bg-[#070a14] py-16 px-4 sm:px-6 lg:px-12">
+      <section id="ecosystem" className="w-full scroll-mt-16 bg-[var(--papo-background)] py-16 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
           <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-6">
-            <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
+            <Asterisk className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5]" />
             <span className="text-xs font-semibold text-gray-200">
               Notre écosystème
             </span>
@@ -136,12 +165,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#0b0f1c] py-20 px-4 sm:px-6 lg:px-12">
+      <section className="w-full bg-[var(--papo-palette-0b0f1c)] py-20 px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-0.5 bg-[#F28837] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F28837]">
+              <span className="w-5 h-0.5 bg-[var(--papo-orange)] rounded-full" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                 Le problème réel
               </span>
             </div>
@@ -157,13 +186,13 @@ export default function Home() {
             </p>
 
             <div className="flex flex-col gap-3.5">
-              <div className="relative overflow-hidden bg-[#101C2C] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
+              <div className="relative overflow-hidden bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
                 <span
-                  className="absolute left-0 top-0 bottom-0 w-1 bg-[#F28837]"
+                  className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--papo-orange)]"
                   aria-hidden="true"
                 />
                 <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white mb-1">
                       Je ne sais pas par où commencer
@@ -175,13 +204,13 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="relative overflow-hidden bg-[#101C2C] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
+              <div className="relative overflow-hidden bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
                 <span
-                  className="absolute left-0 top-0 bottom-0 w-1 bg-[#F28837]"
+                  className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--papo-orange)]"
                   aria-hidden="true"
                 />
                 <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white mb-1">
                       Je ne trouve pas les bons développeurs
@@ -193,13 +222,13 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="relative overflow-hidden bg-[#101C2C] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
+              <div className="relative overflow-hidden bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-4 sm:p-5 pl-6 transition-colors hover:border-white/20">
                 <span
-                  className="absolute left-0 top-0 bottom-0 w-1 bg-[#F28837]"
+                  className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--papo-orange)]"
                   aria-hidden="true"
                 />
                 <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                   <div>
                     <h3 className="text-sm sm:text-[15px] font-bold text-white mb-1">
                       Mon site plante sous la charge
@@ -215,13 +244,13 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-4 lg:mt-16">
-            <div className="relative overflow-hidden bg-[#101C2C] border border-white/10 rounded-2xl p-7 sm:p-9">
+            <div className="relative overflow-hidden bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl p-7 sm:p-9">
               <div
-                className="w-32 h-32 rounded-full bg-[#8AE856]/15 absolute -bottom-8 -right-6 pointer-events-none"
+                className="w-32 h-32 rounded-full bg-[var(--papo-green)]/15 absolute -bottom-8 -right-6 pointer-events-none"
                 aria-hidden="true"
               />
               <div className="relative z-10">
-                <span className="block text-4xl sm:text-5xl font-extrabold text-[#8AE856] tracking-tight mb-3">
+                <span className="block text-4xl sm:text-5xl font-extrabold text-[var(--papo-green)] tracking-tight mb-3">
                   70%
                 </span>
                 <p className="text-sm sm:text-[15px] text-gray-300 leading-relaxed max-w-md">
@@ -231,7 +260,7 @@ export default function Home() {
               </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#101C2C] border border-white/10 border-t-2 border-t-[#8AE856] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 border-t-2 border-t-[var(--papo-green)] rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
                 <span className="block text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
                   80%
                 </span>
@@ -240,7 +269,7 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
                 <span className="block text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
                   12
                 </span>
@@ -252,35 +281,35 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-background)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 flex flex-col gap-4">
-            <div className="w-full h-64 sm:h-72 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+            <div className="w-full h-64 sm:h-72 rounded-3xl overflow-hidden border border-white/10 bg-[var(--papo-surface-raised)]">
               <Image
-                src="/images/robot-hand.jpg"
+                src="/images/firstlanding.jpg"
                 alt="Technologie et intelligence artificielle PAPO"
                 className="w-full h-full object-cover"
                width={800} height={600} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#8AE856] rounded-3xl p-7 min-h-52.5 flex flex-col items-center justify-center text-center">
-                <div className="w-10 h-10 rounded-full bg-[#070a14]/80 flex items-center justify-center mb-3">
+              <div className="bg-[var(--papo-green)] rounded-3xl p-7 min-h-52.5 flex flex-col items-center justify-center text-center">
+                <div className="w-10 h-10 rounded-full bg-[var(--papo-background)]/80 flex items-center justify-center mb-3">
                   <Rocket className="w-5 h-5 text-white" />
                 </div>
                 <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-1">
                   1 950+
                 </span>
-                <p className="text-xs sm:text-[13px] font-semibold text-[#070a14]/80 leading-snug">
+                <p className="text-xs sm:text-[13px] font-semibold text-[var(--papo-background)]/80 leading-snug">
                   Projets livrés
                   <br />
                   avec succès
                 </p>
               </div>
 
-              <div className="w-full h-52 sm:h-auto min-h-52.5 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+              <div className="w-full h-52 sm:h-auto min-h-52.5 rounded-3xl overflow-hidden border border-white/10 bg-[var(--papo-surface-raised)]">
                 <Image
-                  src="/images/innovation-hub.jpg"
+                  src="/images/secondlanding.jpg"
                   alt="Innovation Hub PAPO"
                   className="w-full h-full object-cover"
                  width={800} height={600} />
@@ -291,7 +320,7 @@ export default function Home() {
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-6">
-                <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
+                <Asterisk className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5]" />
                 <span className="text-xs font-semibold text-gray-200">
                   Notre identité
                 </span>
@@ -310,19 +339,19 @@ export default function Home() {
               <div className="flex flex-wrap items-center gap-6 mb-10">
                 <Link
                   href="/apropos/quisommesnous"
-                  className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 border border-[#f28837] ring-1 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
+                  className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 border border-[var(--papo-orange)] ring-1 ring-[var(--papo-orange)] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
                 >
                   <span>En savoir plus</span>
-                  <span className="w-7 h-7 rounded-full bg-[#f28837] text-white flex items-center justify-center font-bold text-sm">
+                  <span className="w-7 h-7 rounded-full bg-[var(--papo-orange)] text-white flex items-center justify-center font-bold text-sm">
                     »
                   </span>
                 </Link>
 
                 <div className="flex items-center gap-3">
                   <Image
-                    src="/images/ceo-avatar.jpg"
+                    src="/images/notreeffectifs/aboubakar-nkouandou.webp"
                     alt="NKouandou Aboubakar"
-                    className="w-11 h-11 rounded-full object-cover border border-white/20 bg-[#101C2C]"
+                    className="w-11 h-11 rounded-full object-cover border border-white/20 bg-[var(--papo-surface-raised)]"
                    width={800} height={600} />
                   <div>
                     <p className="text-sm font-bold text-white leading-tight">
@@ -335,13 +364,13 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="bg-[#101C2C] border border-white/10 rounded-[20px] p-6 flex flex-col justify-center">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-[20px] p-6 flex flex-col justify-center">
                 <div className="flex items-center gap-1 mb-2.5">
-                  <Star className="w-4 h-4 text-[#F28837] fill-[#F28837]" />
-                  <Star className="w-4 h-4 text-[#F28837] fill-[#F28837]" />
-                  <Star className="w-4 h-4 text-[#F28837] fill-[#F28837]" />
-                  <Star className="w-4 h-4 text-[#F28837] fill-[#F28837]" />
-                  <Star className="w-4 h-4 text-[#F28837] fill-[#F28837]" />
+                  <Star className="w-4 h-4 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
+                  <Star className="w-4 h-4 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
+                  <Star className="w-4 h-4 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
+                  <Star className="w-4 h-4 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
+                  <Star className="w-4 h-4 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
                 </div>
                 <div className="flex items-baseline gap-1.5 mb-1.5">
                   <span className="text-3xl font-extrabold text-white tracking-tight">
@@ -356,27 +385,27 @@ export default function Home() {
                 </p>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-[20px] p-6 flex flex-col justify-between">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-[20px] p-6 flex flex-col justify-between">
                 <h3 className="text-sm font-bold text-white mb-4">
                   Expertises clés
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     Cloud
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     DevOps
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     Data &amp; BI
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     Mobile
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     Cybersécurité
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-200">
+                  <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-200">
                     IA
                   </span>
                 </div>
@@ -385,12 +414,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#0b0f1c] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-palette-0b0f1c)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
               <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-6">
-                <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
+                <Asterisk className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5]" />
                 <span className="text-xs font-bold uppercase tracking-wider text-gray-200">
                   Nos services
                 </span>
@@ -404,10 +433,10 @@ export default function Home() {
             <div className="lg:pb-1">
               <Link
                 href="/apropos/nosrealisations"
-                className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 ring-2 ring-[#f28837] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
+                className="inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-white/5 ring-2 ring-[var(--papo-orange)] text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors"
               >
                 <span>Voir tous les services</span>
-                <span className="w-7 h-7 rounded-full bg-[#f28837] text-[#111827] flex items-center justify-center font-bold text-sm">
+                <span className="w-7 h-7 rounded-full bg-[var(--papo-orange)] text-[var(--papo-ink)] flex items-center justify-center font-bold text-sm">
                   »
                 </span>
               </Link>
@@ -416,11 +445,11 @@ export default function Home() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             <div className="lg:col-span-4 flex flex-col gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <Briefcase className="w-5 h-5 text-[#8AE856] stroke-2" />
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-5 h-5 text-[var(--papo-green)] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Conseil IT &amp;
@@ -431,11 +460,11 @@ export default function Home() {
 
                   <ul className="space-y-3 mb-7">
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Audit et roadmap technologique</span>
                     </li>
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Transformation digitale des processus métiers</span>
                     </li>
                   </ul>
@@ -444,7 +473,7 @@ export default function Home() {
                 <div>
                   <Link
                     href="/poles/pole1"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[var(--papo-green)] hover:text-[var(--papo-ink)] hover:border-[var(--papo-green)] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
@@ -452,11 +481,11 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <Code2 className="w-5 h-5 text-[#F28837] stroke-2" />
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                      <Code2 className="w-5 h-5 text-[var(--papo-orange)] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Développement
@@ -467,11 +496,11 @@ export default function Home() {
 
                   <ul className="space-y-3 mb-7">
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Applications web et mobiles sur mesure</span>
                     </li>
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>APIs, interconnexions et automatisation</span>
                     </li>
                   </ul>
@@ -480,7 +509,7 @@ export default function Home() {
                 <div>
                   <Link
                     href="/poles/pole2#process-sourcing-title"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[var(--papo-green)] hover:text-[var(--papo-ink)] hover:border-[var(--papo-green)] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
@@ -489,31 +518,31 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="lg:col-span-4 rounded-[28px] overflow-hidden border border-white/10 bg-[#101C2C] flex flex-col min-h-105">
+            <div className="lg:col-span-4 rounded-[28px] overflow-hidden border border-white/10 bg-[var(--papo-surface-raised)] flex flex-col min-h-105">
               <div className="relative flex-1 min-h-70 overflow-hidden">
                 <Image
-                  src="/images/innovation-hub-lab.jpg"
+                  src="/images/herosections/vision.jpeg"
                   alt="Innovation Hub Advanced Incubation Lab"
                   className="w-full h-full object-cover"
                  width={800} height={600} />
               </div>
-              <div className="bg-[#8AE856] px-6 py-7 text-center">
+              <div className="bg-[var(--papo-green)] px-6 py-7 text-center">
                 <p className="text-sm font-bold text-gray-800 mb-1">
                   Besoin de services sur mesure ?
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-block text-sm font-extrabold text-[#f28837] underline decoration-[#f28837] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
+                  className="inline-block text-sm font-extrabold text-[var(--papo-orange)] underline decoration-[var(--papo-orange)] decoration-2 underline-offset-4 hover:opacity-80 transition-opacity"
                 >
                   Contactez-nous
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-4 flex flex-col gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
                       <Server className="w-5 h-5 text-sky-400 stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
@@ -525,11 +554,11 @@ export default function Home() {
 
                   <ul className="space-y-3 mb-7">
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Hébergement sécurisé et haute disponibilité</span>
                     </li>
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Administration de systèmes et monitoring 24/7</span>
                     </li>
                   </ul>
@@ -538,18 +567,18 @@ export default function Home() {
                 <div>
                   <Link
                     href="/poles/pole3"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[var(--papo-green)] hover:text-[var(--papo-ink)] hover:border-[var(--papo-green)] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
                   </Link>
                 </div>
               </div>
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 flex-1 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                      <GraduationCap className="w-5 h-5 text-[#8AE856] stroke-2" />
+                    <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                      <GraduationCap className="w-5 h-5 text-[var(--papo-green)] stroke-2" />
                     </div>
                     <h3 className="text-lg font-bold text-white leading-snug">
                       Formation
@@ -559,11 +588,11 @@ export default function Home() {
                   </div>
                   <ul className="space-y-3 mb-7">
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Programmes de montée en compétences tech</span>
                     </li>
                     <li className="flex items-start gap-2.5 text-xs sm:text-[13px] text-gray-300">
-                      <Check className="w-4 h-4 text-[#F28837] stroke-[2.5] mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 text-[var(--papo-orange)] stroke-[2.5] mt-0.5 shrink-0" />
                       <span>Accompagnement startup et mentoring projet</span>
                     </li>
                   </ul>
@@ -572,7 +601,7 @@ export default function Home() {
                 <div>
                   <Link
                     href="/poles/pole4"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs font-semibold text-white hover:bg-[var(--papo-green)] hover:text-[var(--papo-ink)] hover:border-[var(--papo-green)] transition-colors"
                   >
                     <span>En savoir plus</span>
                     <span aria-hidden="true">»</span>
@@ -583,13 +612,13 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-background)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
             <div>
               <div className="inline-flex items-center gap-2.5 mb-4">
-                <span className="w-5 h-0.5 bg-[#F28837] rounded-full" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#F28837]">
+                <span className="w-5 h-0.5 bg-[var(--papo-orange)] rounded-full" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                   6 services disponibles
                 </span>
               </div>
@@ -597,7 +626,7 @@ export default function Home() {
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15]">
                 Tout ce dont votre
                 <br />
-                projet <span className="text-[#8AE856]">a besoin.</span>
+                projet <span className="text-[var(--papo-green)]">a besoin.</span>
               </h2>
             </div>
 
@@ -610,8 +639,8 @@ export default function Home() {
 
           <div className="flex flex-col gap-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
-                <div className="relative h-56 sm:h-64 bg-[#0b151e] border-b border-white/10 p-6 overflow-hidden">
+              <div className="lg:col-span-8 bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div className="relative h-56 sm:h-64 bg-[var(--papo-palette-0b151e)] border-b border-white/10 p-6 overflow-hidden">
                   <div
                     className="absolute inset-0 opacity-20"
                     style={{
@@ -621,7 +650,7 @@ export default function Home() {
                     }}
                   />
 
-                  <span className="relative z-10 inline-block px-3 py-1 rounded-full bg-[#8AE856]/15 border border-[#8AE856]/30 text-[10px] font-bold uppercase tracking-wider text-[#8AE856]">
+                  <span className="relative z-10 inline-block px-3 py-1 rounded-full bg-[var(--papo-green)]/15 border border-[var(--papo-green)]/30 text-[10px] font-bold uppercase tracking-wider text-[var(--papo-green)]">
                     Service phare
                   </span>
                   <svg
@@ -632,29 +661,29 @@ export default function Home() {
                   >
                     <path
                       d="M 40 135 Q 160 115, 250 75 T 450 38 T 560 32"
-                      stroke="#8AE856"
+                      stroke="var(--papo-green)"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                     />
-                    <circle cx="95" cy="122" r="4" fill="#8AE856" />
-                    <circle cx="195" cy="96" r="4" fill="#8AE856" />
-                    <circle cx="310" cy="56" r="4" fill="#8AE856" />
+                    <circle cx="95" cy="122" r="4" fill="var(--papo-green)" />
+                    <circle cx="195" cy="96" r="4" fill="var(--papo-green)" />
+                    <circle cx="310" cy="56" r="4" fill="var(--papo-green)" />
                     <circle
                       cx="445"
                       cy="38"
                       r="11"
-                      stroke="#8AE856"
+                      stroke="var(--papo-green)"
                       strokeOpacity="0.35"
                       strokeWidth="2"
                     />
-                    <circle cx="445" cy="38" r="5" fill="#8AE856" />
+                    <circle cx="445" cy="38" r="5" fill="var(--papo-green)" />
                   </svg>
                 </div>
                 <div className="p-6 sm:p-8 flex flex-col justify-between flex-1">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 01
                       </span>
                     </div>
@@ -670,16 +699,16 @@ export default function Home() {
                     </p>
 
                     <div className="flex flex-wrap gap-2 mb-7">
-                      <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-300">
+                      <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-300">
                         Idéation
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-300">
+                      <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-300">
                         Validation marché
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-300">
+                      <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-300">
                         MVP
                       </span>
-                      <span className="px-3 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-xs font-medium text-gray-300">
+                      <span className="px-3 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-xs font-medium text-gray-300">
                         Suivi post-lancement
                       </span>
                     </div>
@@ -688,7 +717,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
-                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Découvrir l&apos;incubateur</span>
                       <span>→</span>
@@ -699,9 +728,9 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="lg:col-span-4 bg-linear-to-b from-[#132a24] to-[#0d1c1d] border border-[#8AE856]/25 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-4 bg-linear-to-b from-[var(--papo-palette-132a24)] to-[var(--papo-palette-0d1c1d)] border border-[var(--papo-green)]/25 rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#8AE856] mb-4">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[var(--papo-green)] mb-4">
                     • Multi-services
                   </span>
 
@@ -721,7 +750,7 @@ export default function Home() {
                 <div>
                   <Link
                     href="/apropos/nosrealisations"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
                   >
                     <span>Voir le catalogue</span>
                     <span>→</span>
@@ -731,29 +760,29 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
-                <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex items-center justify-center gap-3">
-                  <div className="w-24 bg-[#101C2C] border border-white/10 rounded-xl p-3 flex flex-col items-center">
-                    <div className="w-8 h-8 rounded-full bg-[#8AE856]/20 text-[#8AE856] flex items-center justify-center mb-2">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div className="h-44 bg-[var(--papo-palette-0b151e)] border-b border-white/10 p-5 flex items-center justify-center gap-3">
+                  <div className="w-24 bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-3 flex flex-col items-center">
+                    <div className="w-8 h-8 rounded-full bg-[var(--papo-green)]/20 text-[var(--papo-green)] flex items-center justify-center mb-2">
                       <User className="w-4 h-4" />
                     </div>
                     <div className="w-12 h-1.5 bg-white/20 rounded mb-1.5" />
                     <div className="w-8 h-1.5 bg-white/10 rounded" />
                   </div>
-                  <div className="w-24 bg-[#101C2C] border border-[#8AE856]/30 rounded-xl p-3 flex flex-col items-center shadow-lg">
-                    <div className="w-8 h-8 rounded-full bg-[#8AE856] text-[#111827] flex items-center justify-center mb-2">
+                  <div className="w-24 bg-[var(--papo-surface-raised)] border border-[var(--papo-green)]/30 rounded-xl p-3 flex flex-col items-center shadow-lg">
+                    <div className="w-8 h-8 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] flex items-center justify-center mb-2">
                       <Check className="w-4 h-4 stroke-[2.5]" />
                     </div>
                     <div className="w-12 h-1.5 bg-white/30 rounded mb-1.5" />
-                    <div className="w-9 h-1.5 bg-[#8AE856]/40 rounded" />
+                    <div className="w-9 h-1.5 bg-[var(--papo-green)]/40 rounded" />
                   </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 02
                       </span>
                     </div>
@@ -771,7 +800,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Explorer les talents</span>
                       <span>→</span>
@@ -783,30 +812,30 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
-                <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex items-center justify-center gap-3">
-                  <div className="w-28 bg-[#101C2C] border border-white/10 rounded-xl p-3">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div className="h-44 bg-[var(--papo-palette-0b151e)] border-b border-white/10 p-5 flex items-center justify-center gap-3">
+                  <div className="w-28 bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-3">
                     <div className="flex items-center gap-1 mb-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#F28837]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#8AE856]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--papo-orange)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--papo-green)]" />
                       <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
                     </div>
                     <div className="w-full h-1.5 bg-white/20 rounded mb-1.5" />
                     <div className="w-2/3 h-1.5 bg-white/10 rounded mb-2" />
-                    <span className="inline-block px-1.5 py-0.5 rounded bg-[#8AE856]/15 text-[9px] font-bold text-[#8AE856]">
+                    <span className="inline-block px-1.5 py-0.5 rounded bg-[var(--papo-green)]/15 text-[9px] font-bold text-[var(--papo-green)]">
                       99.9% UP
                     </span>
                   </div>
-                  <div className="w-20 h-20 rounded-2xl bg-[#101C2C] border border-white/10 flex items-center justify-center">
-                    <Globe className="w-7 h-7 text-[#8AE856]" />
+                  <div className="w-20 h-20 rounded-2xl bg-[var(--papo-surface-raised)] border border-white/10 flex items-center justify-center">
+                    <Globe className="w-7 h-7 text-[var(--papo-green)]" />
                   </div>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 03
                       </span>
                     </div>
@@ -825,7 +854,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Voir l&apos;offre</span>
                       <span>→</span>
@@ -837,23 +866,23 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
-                <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex flex-col items-center justify-center gap-2.5">
-                  <div className="w-48 bg-[#101C2C] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div className="h-44 bg-[var(--papo-palette-0b151e)] border-b border-white/10 p-5 flex flex-col items-center justify-center gap-2.5">
+                  <div className="w-48 bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Smartphone className="w-4 h-4 text-[#8AE856]" />
+                      <Smartphone className="w-4 h-4 text-[var(--papo-green)]" />
                       <span className="text-[11px] font-semibold text-gray-200">
                         Mobile Money
                       </span>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded bg-[#8AE856]/20 text-[9px] font-bold text-[#8AE856]">
+                    <span className="px-1.5 py-0.5 rounded bg-[var(--papo-green)]/20 text-[9px] font-bold text-[var(--papo-green)]">
                       200 OK
                     </span>
                   </div>
 
-                  <div className="w-48 bg-[#101C2C] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                  <div className="w-48 bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-[#F28837]" />
+                      <MessageSquare className="w-4 h-4 text-[var(--papo-orange)]" />
                       <span className="text-[11px] font-semibold text-gray-200">
                         SMS Gateway
                       </span>
@@ -867,8 +896,8 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 04
                       </span>
                     </div>
@@ -887,7 +916,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-expert-help"))}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Tester les APIs</span>
                       <span>→</span>
@@ -900,12 +929,12 @@ export default function Home() {
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-4 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
-                <div className="h-44 bg-[#0b151e] border-b border-white/10 p-5 flex flex-col items-center justify-center">
-                  <span className="px-3.5 py-1 rounded-full bg-[#8AE856] text-[#111827] text-[11px] font-extrabold mb-3">
+              <div className="lg:col-span-4 bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div className="h-44 bg-[var(--papo-palette-0b151e)] border-b border-white/10 p-5 flex flex-col items-center justify-center">
+                  <span className="px-3.5 py-1 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] text-[11px] font-extrabold mb-3">
                     PAPO Academy
                   </span>
-                  <div className="w-44 bg-[#101C2C] border border-white/10 rounded-xl p-3 space-y-2">
+                  <div className="w-44 bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl p-3 space-y-2">
                     <div className="w-3/4 h-1.5 bg-white/25 rounded" />
                     <div className="w-1/2 h-1.5 bg-white/10 rounded" />
                   </div>
@@ -914,8 +943,8 @@ export default function Home() {
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 05
                       </span>
                     </div>
@@ -934,7 +963,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-internship-help"))}
-                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Voir les programmes</span>
                       <span>→</span>
@@ -945,14 +974,14 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="lg:col-span-8 bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
-                <div className="md:col-span-6 bg-[#0b151e] border-b md:border-b-0 md:border-r border-white/10 p-6 flex flex-col justify-between font-mono text-xs">
+              <div className="lg:col-span-8 bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+                <div className="md:col-span-6 bg-[var(--papo-palette-0b151e)] border-b md:border-b-0 md:border-r border-white/10 p-6 flex flex-col justify-between font-mono text-xs">
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
                       <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
                         <span className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#8AE856]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--papo-green)]" />
                       </div>
                       <span className="text-[10px] text-gray-500">
                         tesea-dev — zsh
@@ -961,27 +990,27 @@ export default function Home() {
 
                     <div className="space-y-2 text-[11px] sm:text-xs leading-relaxed">
                       <p className="text-gray-300">
-                        <span className="text-[#F28837]">import</span> {"{ "}
+                        <span className="text-[var(--papo-orange)]">import</span> {"{ "}
                         <span className="text-white">TeSeaDev</span> {" }"}{" "}
-                        <span className="text-[#F28837]">from</span>{" "}
-                        <span className="text-[#8AE856]">
+                        <span className="text-[var(--papo-orange)]">from</span>{" "}
+                        <span className="text-[var(--papo-green)]">
                           &apos;@tesea/engine&apos;
                         </span>
                       </p>
                       <p className="text-gray-300">
                         <span className="text-sky-400">const</span> client ={" "}
-                        <span className="text-[#F28837]">new</span>{" "}
+                        <span className="text-[var(--papo-orange)]">new</span>{" "}
                         <span className="text-white">TeSeaApp</span>({"{"}{" "}
                         scale:{" "}
-                        <span className="text-[#8AE856]">
+                        <span className="text-[var(--papo-green)]">
                           &apos;enterprise&apos;
                         </span>{" "}
                         {"}"})
                       </p>
                       <p className="text-gray-300">
-                        <span className="text-[#F28837]">await</span>{" "}
+                        <span className="text-[var(--papo-orange)]">await</span>{" "}
                         client.deploy({"{"} stack:{" "}
-                        <span className="text-[#8AE856]">
+                        <span className="text-[var(--papo-green)]">
                           &apos;sovereign&apos;
                         </span>{" "}
                         {"}"})
@@ -989,8 +1018,8 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] text-[#8AE856]">
-                    <span className="w-2 h-2 rounded-full bg-[#8AE856] animate-pulse" />
+                  <div className="mt-6 pt-3 border-t border-white/10 flex items-center gap-2 text-[11px] text-[var(--papo-green)]">
+                    <span className="w-2 h-2 rounded-full bg-[var(--papo-green)] animate-pulse" />
                     <span>Status: Deployed &amp; Production Ready</span>
                   </div>
                 </div>
@@ -998,8 +1027,8 @@ export default function Home() {
                 <div className="md:col-span-6 p-6 sm:p-7 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center gap-2 mb-2">
-                      <span className="w-3 h-0.5 bg-[#F28837]" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#F28837]">
+                      <span className="w-3 h-0.5 bg-[var(--papo-orange)]" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                         Service 06
                       </span>
                     </div>
@@ -1014,16 +1043,16 @@ export default function Home() {
                       déploiement.
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-6">
-                      <span className="px-2.5 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-[11px] font-medium text-gray-300">
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-[11px] font-medium text-gray-300">
                         React / Next.js
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-[11px] font-medium text-gray-300">
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-[11px] font-medium text-gray-300">
                         Flutter / Mobile
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-[11px] font-medium text-gray-300">
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-[11px] font-medium text-gray-300">
                         Node.js / Python
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#070a14]/70 border border-white/10 text-[11px] font-medium text-gray-300">
+                      <span className="px-2.5 py-1 rounded-full bg-[var(--papo-background)]/70 border border-white/10 text-[11px] font-medium text-gray-300">
                         Cloud &amp; APIs
                       </span>
                     </div>
@@ -1036,7 +1065,7 @@ export default function Home() {
                           new Event("te-sea:open-project-help"),
                         )
                       }
-                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[#8AE856] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                     >
                       <span>Démarrer un projet</span>
                       <span>→</span>
@@ -1051,12 +1080,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-background)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-14">
             <div className="lg:col-span-6 flex flex-col items-start">
               <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-6">
-                <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
+                <Asterisk className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5]" />
                 <span className="text-xs font-semibold text-gray-200">
                   Mission et Vision
                 </span>
@@ -1074,7 +1103,7 @@ export default function Home() {
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
                 <span>Nous Contacter</span>
                 <span aria-hidden="true" className="text-base leading-none">
@@ -1084,9 +1113,9 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="w-full h-64 sm:h-80 lg:h-85 rounded-3xl overflow-hidden border border-white/10 bg-[#101C2C]">
+              <div className="w-full h-64 sm:h-80 lg:h-85 rounded-3xl overflow-hidden border border-white/10 bg-[var(--papo-surface-raised)]">
                 <Image
-                  src="/images/mission-vision.jpg"
+                  src="/images/herosections/poles/solution-pole4.jpg"
                   alt="Infrastructure et vision industrielle PAPO"
                   className="w-full h-full object-cover"
                  width={800} height={600} />
@@ -1095,10 +1124,10 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Crosshair className="w-6 h-6 text-[#8AE856] stroke-2" />
+                <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center mb-6">
+                  <Crosshair className="w-6 h-6 text-[var(--papo-green)] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1113,20 +1142,20 @@ export default function Home() {
 
               <ul className="space-y-3 pt-5 border-t border-white/10">
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Solutions stratégiques axées client</span>
                 </li>
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Amélioration mesurable</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Eye className="w-6 h-6 text-[#F28837] stroke-2" />
+                <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center mb-6">
+                  <Eye className="w-6 h-6 text-[var(--papo-orange)] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1141,20 +1170,20 @@ export default function Home() {
 
               <ul className="space-y-3 pt-5 border-t border-white/10">
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Leadership sur le marché</span>
                 </li>
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Excellence de classe mondiale</span>
                 </li>
               </ul>
             </div>
 
-            <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center mb-6">
-                  <Target className="w-6 h-6 text-[#8AE856] stroke-2" />
+                <div className="w-12 h-12 rounded-2xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center mb-6">
+                  <Target className="w-6 h-6 text-[var(--papo-green)] stroke-2" />
                 </div>
 
                 <h3 className="text-lg sm:text-xl font-bold text-white mb-3">
@@ -1169,11 +1198,11 @@ export default function Home() {
 
               <ul className="space-y-3 pt-5 border-t border-white/10">
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Amélioration continue</span>
                 </li>
                 <li className="flex items-center gap-2.5 text-xs sm:text-[13px] text-gray-200 font-medium">
-                  <Check className="w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0" />
+                  <Check className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0" />
                   <span>Pratiques éthiques</span>
                 </li>
               </ul>
@@ -1181,7 +1210,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <div className="w-full bg-[#070a14]">
+      <div className="w-full bg-[var(--papo-background)]">
         <section className="w-full py-12 px-4 sm:px-6 lg:px-12 border-t border-b border-white/5">
           <div className="max-w-5xl mx-auto text-center">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-6">
@@ -1209,8 +1238,8 @@ export default function Home() {
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
               <div className="inline-flex items-center gap-2.5 mb-3">
-                <span className="w-5 h-0.5 bg-[#f28837] rounded-full" />
-                <span className="text-xs font-bold uppercase tracking-wider text-[#f28837]">
+                <span className="w-5 h-0.5 bg-[var(--papo-orange)] rounded-full" />
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--papo-orange)]">
                   Questions fréquentes
                 </span>
               </div>
@@ -1225,7 +1254,7 @@ export default function Home() {
             </div>
 
             <div className="flex flex-col gap-3.5">
-              <div className="bg-[#101C2C] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
                 <button
                   type="button"
                   onClick={() => basculer(0)}
@@ -1235,7 +1264,7 @@ export default function Home() {
                     Combien de temps faut-il pour lancer un MVP ?
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0 transition-transform duration-200 ${
                       ouvert === 0 ? "rotate-180" : ""
                     }`}
                   />
@@ -1249,7 +1278,7 @@ export default function Home() {
                 )}
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
                 <button
                   type="button"
                   onClick={() => basculer(1)}
@@ -1259,7 +1288,7 @@ export default function Home() {
                     Quels types de profils pouvez-vous recruter ?
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0 transition-transform duration-200 ${
                       ouvert === 1 ? "rotate-180" : ""
                     }`}
                   />
@@ -1273,7 +1302,7 @@ export default function Home() {
                 )}
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
                 <button
                   type="button"
                   onClick={() => basculer(2)}
@@ -1283,7 +1312,7 @@ export default function Home() {
                     Proposez-vous un accompagnement post-lancement ?
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0 transition-transform duration-200 ${
                       ouvert === 2 ? "rotate-180" : ""
                     }`}
                   />
@@ -1297,7 +1326,7 @@ export default function Home() {
                 )}
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-xl overflow-hidden transition-colors hover:border-white/20">
                 <button
                   type="button"
                   onClick={() => basculer(3)}
@@ -1307,7 +1336,7 @@ export default function Home() {
                     Comment se déroule la première rencontre ?
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#8AE856] stroke-[2.5] shrink-0 transition-transform duration-200 ${
+                    className={`w-4 h-4 text-[var(--papo-green)] stroke-[2.5] shrink-0 transition-transform duration-200 ${
                       ouvert === 3 ? "rotate-180" : ""
                     }`}
                   />
@@ -1324,7 +1353,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="w-full bg-[#0b0f1c] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+        <section className="w-full bg-[var(--papo-palette-0b0f1c)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-white tracking-tight leading-[1.15] max-w-md">
@@ -1337,9 +1366,9 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="bg-[#101C2C] border border-white/10 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 mb-8 overflow-hidden">
+            <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10 mb-8 overflow-hidden">
               <div className="p-6 sm:p-8 flex flex-col justify-center">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#8AE856] tracking-tight mb-1.5">
+                <span className="text-3xl sm:text-4xl font-extrabold text-[var(--papo-green)] tracking-tight mb-1.5">
                   80%
                 </span>
                 <p className="text-xs sm:text-[13px] text-gray-400">
@@ -1348,7 +1377,7 @@ export default function Home() {
               </div>
 
               <div className="p-6 sm:p-8 flex flex-col justify-center">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#8AE856] tracking-tight mb-1.5">
+                <span className="text-3xl sm:text-4xl font-extrabold text-[var(--papo-green)] tracking-tight mb-1.5">
                   150+
                 </span>
                 <p className="text-xs sm:text-[13px] text-gray-400">
@@ -1357,7 +1386,7 @@ export default function Home() {
               </div>
 
               <div className="p-6 sm:p-8 flex flex-col justify-center">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#8AE856] tracking-tight mb-1.5">
+                <span className="text-3xl sm:text-4xl font-extrabold text-[var(--papo-green)] tracking-tight mb-1.5">
                   12
                 </span>
                 <p className="text-xs sm:text-[13px] text-gray-400">
@@ -1366,7 +1395,7 @@ export default function Home() {
               </div>
 
               <div className="p-6 sm:p-8 flex flex-col justify-center">
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#8AE856] tracking-tight mb-1.5">
+                <span className="text-3xl sm:text-4xl font-extrabold text-[var(--papo-green)] tracking-tight mb-1.5">
                   99.9%
                 </span>
                 <p className="text-xs sm:text-[13px] text-gray-400">
@@ -1376,9 +1405,9 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
-                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)] mb-2">
                     FINTECH · DOUALA
                   </span>
                   <h3 className="text-lg font-bold text-white mb-2">
@@ -1390,15 +1419,15 @@ export default function Home() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10">
-                  <span className="text-sm font-bold text-[#8AE856]">
+                  <span className="text-sm font-bold text-[var(--papo-green)]">
                     +400% de rétention
                   </span>
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
-                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)] mb-2">
                     LOGISTIQUE · YAOUNDÉ
                   </span>
                   <h3 className="text-lg font-bold text-white mb-2">
@@ -1410,15 +1439,15 @@ export default function Home() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10">
-                  <span className="text-sm font-bold text-[#8AE856]">
+                  <span className="text-sm font-bold text-[var(--papo-green)]">
                     -30% temps de livraison
                   </span>
                 </div>
               </div>
 
-              <div className="bg-[#101C2C] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
+              <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between min-h-52.5 transition-transform duration-300 hover:-translate-y-1">
                 <div>
-                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#F28837] mb-2">
+                  <span className="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[var(--papo-orange)] mb-2">
                     E-COMMERCE · CAMEROUN
                   </span>
                   <h3 className="text-lg font-bold text-white mb-2">
@@ -1431,7 +1460,7 @@ export default function Home() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10">
-                  <span className="text-sm font-bold text-[#8AE856]">
+                  <span className="text-sm font-bold text-[var(--papo-green)]">
                     +200% transactions/mois
                   </span>
                 </div>
@@ -1440,11 +1469,11 @@ export default function Home() {
           </div>
         </section>
       </div>
-      <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-background)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div>
-              <span className="block text-[11px] font-bold uppercase tracking-widest text-[#8AE856] mb-3">
+              <span className="block text-[11px] font-bold uppercase tracking-widest text-[var(--papo-green)] mb-3">
                 BLOG &amp; INSIGHTS
               </span>
 
@@ -1461,7 +1490,7 @@ export default function Home() {
             <div className="lg:pb-1">
               <Link
                 href="/actualites"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-semibold text-white hover:bg-[#8AE856] hover:text-[#111827] hover:border-[#8AE856] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm font-semibold text-white hover:bg-[var(--papo-green)] hover:text-[var(--papo-ink)] hover:border-[var(--papo-green)] transition-colors"
               >
                 <span>Voir tout le blog</span>
                 <span>→</span>
@@ -1470,11 +1499,11 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
+                <div className="w-full h-56 overflow-hidden bg-[var(--papo-palette-0b151e)]">
                   <Image
-                    src="/images/blog-attestations.jpg"
+                    src="/images/actualités/ceremonie.webp"
                     alt="Cérémonie officielle de remise des attestations aux incubés de PAPO"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                    width={800} height={600} />
@@ -1482,7 +1511,7 @@ export default function Home() {
 
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider mb-2.5">
-                    <span className="text-[#F28837]">FORMATIONS</span>
+                    <span className="text-[var(--papo-orange)]">FORMATIONS</span>
                     <span className="text-gray-500">· 3 min</span>
                   </div>
 
@@ -1504,18 +1533,18 @@ export default function Home() {
                 <span className="text-gray-400">Équipe PAPO</span>
                 <Link
                   href="/blog/ceremonie-officielle-remise-attestations-incubes-papo"
-                  className="font-bold text-white hover:text-[#8AE856] transition-colors"
+                  className="font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                 >
                   Lire →
                 </Link>
               </div>
             </article>
 
-            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
+                <div className="w-full h-56 overflow-hidden bg-[var(--papo-palette-0b151e)]">
                   <Image
-                    src="/images/blog-bootcamps.jpg"
+                    src="/images/actualités/lancement.avif"
                     alt="Lancement des Bootcamps 2026 Fullstack et IA"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                    width={800} height={600} />
@@ -1523,7 +1552,7 @@ export default function Home() {
 
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider mb-2.5">
-                    <span className="text-[#F28837]">FORMATIONS</span>
+                    <span className="text-[var(--papo-orange)]">FORMATIONS</span>
                     <span className="text-gray-500">· 4 min</span>
                   </div>
 
@@ -1544,18 +1573,18 @@ export default function Home() {
                 <span className="text-gray-400">Samba Nkouam</span>
                 <Link
                   href="/blog/lancement-bootcamps-2026-fullstack-ia"
-                  className="font-bold text-white hover:text-[#8AE856] transition-colors"
+                  className="font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                 >
                   Lire →
                 </Link>
               </div>
             </article>
 
-            <article className="bg-[#101C2C] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
+            <article className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl overflow-hidden flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1">
               <div>
-                <div className="w-full h-56 overflow-hidden bg-[#0b151e]">
+                <div className="w-full h-56 overflow-hidden bg-[var(--papo-palette-0b151e)]">
                   <Image
-                    src="/images/blog-incubation.jpg"
+                    src="/images/actualités/incubation.avif"
                     alt="Incubation PAPO 5 nouvelles startups"
                     className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                    width={800} height={600} />
@@ -1563,7 +1592,7 @@ export default function Home() {
 
                 <div className="p-6">
                   <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider mb-2.5">
-                    <span className="text-[#F28837]">INCUBATION</span>
+                    <span className="text-[var(--papo-orange)]">INCUBATION</span>
                     <span className="text-gray-500">· 3 min</span>
                   </div>
 
@@ -1584,7 +1613,7 @@ export default function Home() {
                 <span className="text-gray-400">Équipe Direction PAPO</span>
                 <Link
                   href="/blog/incubation-papo-5-nouvelles-startups-studio"
-                  className="font-bold text-white hover:text-[#8AE856] transition-colors"
+                  className="font-bold text-white hover:text-[var(--papo-green)] transition-colors"
                 >
                   Lire →
                 </Link>
@@ -1593,11 +1622,11 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#0b101d] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-palette-0b101d)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <div className="inline-flex items-center gap-1.5 bg-white/5 px-3.5 py-1.5 rounded-full border border-white/10 mb-5">
-              <Asterisk className="w-4 h-4 text-[#8AE856] stroke-[2.5]" />
+              <Asterisk className="w-4 h-4 text-[var(--papo-green)] stroke-[2.5]" />
               <span className="text-xs font-semibold text-gray-200">
                 Témoignages
               </span>
@@ -1624,21 +1653,21 @@ export default function Home() {
               style={{ transform: `translateX(-${indexActif * 100}%)` }}
             >
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
+                <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
+                      <span className="text-3xl font-serif font-black text-[var(--papo-green)] leading-none select-none">
                         “
                       </span>
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
+                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
                           <Image
-                            src="/images/logo-afriland.png"
+                            src="/images/temoignages/afriland.jpg"
                             alt="Afriland First Bank"
-                            className="w-full h-full object-contain"
+                            className="w-full h-full object-cover"
                            width={800} height={600} />
                         </div>
-                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#F28837] leading-tight">
+                        <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--papo-orange)] leading-tight">
                           AFRILAND FIRST BANK
                         </span>
                       </div>
@@ -1654,9 +1683,9 @@ export default function Home() {
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
                       <Image
-                        src="/images/client-fetouop.jpg"
-                        alt="Fetouop Aminatou"
-                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
+                        src={testimonialAvatars[0]}
+                        alt=""
+                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[var(--papo-background)]"
                        width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
@@ -1668,8 +1697,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#070a14]/80 border border-white/10 shrink-0">
-                      <Star className="w-3.5 h-3.5 text-[#F28837] fill-[#F28837]" />
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--papo-background)]/80 border border-white/10 shrink-0">
+                      <Star className="w-3.5 h-3.5 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
                       <span className="text-xs font-bold text-white">5.0</span>
                     </div>
                   </div>
@@ -1677,21 +1706,21 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
+                <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
+                      <span className="text-3xl font-serif font-black text-[var(--papo-green)] leading-none select-none">
                         “
                       </span>
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
+                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
                           <Image
-                            src="/images/logo-njoya.png"
-                            alt="Njoya global holdings"
-                            className="w-full h-full object-contain"
+                            src="/images/temoignages/njoyaglobal.jpg"
+                            alt="Njoya Global Holdings"
+                            className="w-full h-full object-cover"
                            width={800} height={600} />
                         </div>
-                        <span className="text-xs font-bold text-[#F28837] leading-tight">
+                        <span className="text-xs font-bold text-[var(--papo-orange)] leading-tight">
                           Njoya global holdings
                         </span>
                       </div>
@@ -1707,9 +1736,9 @@ export default function Home() {
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
                       <Image
-                        src="/images/client-njoya.jpg"
-                        alt="Njoya"
-                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
+                        src={testimonialAvatars[1]}
+                        alt=""
+                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[var(--papo-background)]"
                        width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
@@ -1721,8 +1750,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#070a14]/80 border border-white/10 shrink-0">
-                      <Star className="w-3.5 h-3.5 text-[#F28837] fill-[#F28837]" />
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--papo-background)]/80 border border-white/10 shrink-0">
+                      <Star className="w-3.5 h-3.5 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
                       <span className="text-xs font-bold text-white">5.0</span>
                     </div>
                   </div>
@@ -1730,18 +1759,18 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
+                <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
+                      <span className="text-3xl font-serif font-black text-[var(--papo-green)] leading-none select-none">
                         “
                       </span>
                       <div className="flex items-center gap-2">
-                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden p-1">
+                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
                           <Image
-                            src="/images/logo-upowa.png"
+                            src={upowaIcon}
                             alt="Upowa"
-                            className="w-full h-full object-contain"
+                            className="w-full h-full object-cover"
                            width={800} height={600} />
                         </div>
                         <span className="text-sm font-extrabold tracking-tight text-sky-400">
@@ -1761,9 +1790,9 @@ export default function Home() {
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
                       <Image
-                        src="/images/client-nsangou.jpg"
-                        alt="Nsangou Oudou"
-                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[#070a14]"
+                        src={testimonialAvatars[2]}
+                        alt=""
+                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[var(--papo-background)]"
                        width={800} height={600} />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
@@ -1773,8 +1802,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#070a14]/80 border border-white/10 shrink-0">
-                      <Star className="w-3.5 h-3.5 text-[#F28837] fill-[#F28837]" />
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--papo-background)]/80 border border-white/10 shrink-0">
+                      <Star className="w-3.5 h-3.5 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
                       <span className="text-xs font-bold text-white">4.8</span>
                     </div>
                   </div>
@@ -1782,17 +1811,21 @@ export default function Home() {
               </div>
 
               <div className="w-full shrink-0 px-1">
-                <div className="bg-[#101C2C] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
+                <div className="bg-[var(--papo-surface-raised)] border border-white/10 rounded-3xl p-7 sm:p-9 max-w-3xl mx-auto flex flex-col justify-between min-h-67.5">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
-                      <span className="text-3xl font-serif font-black text-[#8AE856] leading-none select-none">
+                      <span className="text-3xl font-serif font-black text-[var(--papo-green)] leading-none select-none">
                         “
                       </span>
                       <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-bold text-xs text-[#8AE856]">
-                          PA
-                        </div>
-                        <span className="text-xs font-extrabold uppercase tracking-wide text-[#F28837] leading-tight">
+                        <Image
+                          src="/images/temoignages/fintech.jpg"
+                          alt="PayAfrik Fintech"
+                          className="w-9 h-9 rounded-lg object-cover border border-white/10 bg-white/5"
+                          width={800}
+                          height={600}
+                        />
+                        <span className="text-xs font-extrabold uppercase tracking-wide text-[var(--papo-orange)] leading-tight">
                           PAYAFRIK FINTECH
                         </span>
                       </div>
@@ -1807,9 +1840,13 @@ export default function Home() {
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-white/10">
                     <div className="flex items-center gap-3">
-                      <div className="w-11 h-11 rounded-full border border-white/15 bg-[#070a14] flex items-center justify-center text-xs font-bold text-[#8AE856]">
-                        KM
-                      </div>
+                      <Image
+                        src={testimonialAvatars[3]}
+                        alt=""
+                        className="w-11 h-11 rounded-full object-cover border border-white/15 bg-[var(--papo-background)]"
+                        width={800}
+                        height={600}
+                      />
                       <div>
                         <p className="text-sm font-bold text-white leading-tight">
                           Kamga Michel
@@ -1820,8 +1857,8 @@ export default function Home() {
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#070a14]/80 border border-white/10 shrink-0">
-                      <Star className="w-3.5 h-3.5 text-[#F28837] fill-[#F28837]" />
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--papo-background)]/80 border border-white/10 shrink-0">
+                      <Star className="w-3.5 h-3.5 text-[var(--papo-orange)] fill-[var(--papo-orange)]" />
                       <span className="text-xs font-bold text-white">5.0</span>
                     </div>
                   </div>
@@ -1838,7 +1875,7 @@ export default function Home() {
                 aria-label="Témoignage 1"
                 className={`h-2 rounded-full transition-all ${
                   indexActif === 0
-                    ? "w-7 bg-[#8AE856]"
+                    ? "w-7 bg-[var(--papo-green)]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
               />
@@ -1848,7 +1885,7 @@ export default function Home() {
                 aria-label="Témoignage 2"
                 className={`h-2 rounded-full transition-all ${
                   indexActif === 1
-                    ? "w-7 bg-[#8AE856]"
+                    ? "w-7 bg-[var(--papo-green)]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
               />
@@ -1858,7 +1895,7 @@ export default function Home() {
                 aria-label="Témoignage 3"
                 className={`h-2 rounded-full transition-all ${
                   indexActif === 2
-                    ? "w-7 bg-[#8AE856]"
+                    ? "w-7 bg-[var(--papo-green)]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
               />
@@ -1868,7 +1905,7 @@ export default function Home() {
                 aria-label="Témoignage 4"
                 className={`h-2 rounded-full transition-all ${
                   indexActif === 3
-                    ? "w-7 bg-[#8AE856]"
+                    ? "w-7 bg-[var(--papo-green)]"
                     : "w-2 bg-white/20 hover:bg-white/40"
                 }`}
               />
@@ -1888,7 +1925,7 @@ export default function Home() {
                 type="button"
                 onClick={suivant}
                 aria-label="Témoignage suivant"
-                className="w-10 h-10 rounded-full bg-[#8AE856] text-[#111827] flex items-center justify-center hover:brightness-95 transition-all"
+                className="w-10 h-10 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] flex items-center justify-center hover:brightness-95 transition-all"
               >
                 <ArrowRight className="w-4 h-4 stroke-[2.2]" />
               </button>
@@ -1896,12 +1933,12 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-[#070a14] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
+      <section className="w-full bg-[var(--papo-background)] py-20 px-4 sm:px-6 lg:px-12 border-t border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           <div className="lg:col-span-6 flex flex-col items-start">
             <div className="inline-flex items-center gap-2.5 mb-4">
-              <span className="w-5 h-0.5 bg-[#8AE856] rounded-full" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#8AE856]">
+              <span className="w-5 h-0.5 bg-[var(--papo-green)] rounded-full" />
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--papo-green)]">
                 Commençons maintenant
               </span>
             </div>
@@ -1919,7 +1956,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("te-sea:open-expert-help"))}
-                className="px-6 py-3 rounded-full bg-[#8AE856] text-[#111827] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
+                className="px-6 py-3 rounded-full bg-[var(--papo-green)] text-[var(--papo-ink)] text-xs sm:text-sm font-bold hover:brightness-95 transition-all"
               >
                 Réserver un appel gratuit
               </button>
@@ -1943,14 +1980,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))}
-                className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
+                className="group bg-[var(--papo-surface-raised)] border border-white/10 hover:border-[var(--papo-green)]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <Zap className="w-5 h-5 text-[#8AE856] stroke-2" />
+                  <div className="w-11 h-11 rounded-xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                    <Zap className="w-5 h-5 text-[var(--papo-green)] stroke-2" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#8AE856] transition-colors">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[var(--papo-green)] transition-colors">
                       Lancer un Projet / Devis
                     </h3>
                     <p className="text-xs text-gray-400 mt-0.5">
@@ -1958,7 +1995,7 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
+                <span className="text-gray-400 group-hover:text-[var(--papo-green)] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
               </button>
@@ -1966,14 +2003,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("te-sea:open-training-help"))}
-                className="group bg-[#101C2C] border border-white/10 hover:border-[#F28837]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
+                className="group bg-[var(--papo-surface-raised)] border border-white/10 hover:border-[var(--papo-orange)]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <BookOpen className="w-5 h-5 text-[#F28837] stroke-2" />
+                  <div className="w-11 h-11 rounded-xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                    <BookOpen className="w-5 h-5 text-[var(--papo-orange)] stroke-2" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#F28837] transition-colors">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[var(--papo-orange)] transition-colors">
                       Inscription Formation &amp; Bootcamp
                     </h3>
                     <p className="text-xs text-gray-400 mt-0.5">
@@ -1981,7 +2018,7 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <span className="text-gray-400 group-hover:text-[#F28837] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
+                <span className="text-gray-400 group-hover:text-[var(--papo-orange)] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
               </button>
@@ -1989,14 +2026,14 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("te-sea:open-internship-help"))}
-                className="group bg-[#101C2C] border border-white/10 hover:border-[#8AE856]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
+                className="group bg-[var(--papo-surface-raised)] border border-white/10 hover:border-[var(--papo-green)]/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
-                    <UserCheck className="w-5 h-5 text-[#8AE856] stroke-2" />
+                  <div className="w-11 h-11 rounded-xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
+                    <UserCheck className="w-5 h-5 text-[var(--papo-green)] stroke-2" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[#8AE856] transition-colors">
+                    <h3 className="text-sm sm:text-[15px] font-bold text-white group-hover:text-[var(--papo-green)] transition-colors">
                       Candidature de Stage Professionnel
                     </h3>
                     <p className="text-xs text-gray-400 mt-0.5">
@@ -2004,7 +2041,7 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <span className="text-gray-400 group-hover:text-[#8AE856] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
+                <span className="text-gray-400 group-hover:text-[var(--papo-green)] group-hover:translate-x-1 transition-all text-sm font-bold shrink-0">
                   →
                 </span>
               </button>
@@ -2012,10 +2049,10 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
-                className="group bg-[#101C2C] border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
+                className="group bg-[var(--papo-surface-raised)] border border-white/10 hover:border-sky-400/40 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#070a14]/80 border border-white/5 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[var(--papo-background)]/80 border border-white/5 flex items-center justify-center shrink-0">
                     <Users className="w-5 h-5 text-sky-400 stroke-2" />
                   </div>
                   <div>

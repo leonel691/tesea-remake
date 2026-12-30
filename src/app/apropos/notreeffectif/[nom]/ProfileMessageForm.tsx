@@ -29,7 +29,7 @@ export default function ProfileMessageForm({
   }
 
   const fieldClassName =
-    "w-full rounded-lg border border-white/15 bg-[#f7faf9] px-3 py-2.5 text-sm text-[#101c2c] outline-none transition placeholder:text-gray-500 focus:border-[#8AE856]";
+    "w-full rounded-lg border border-white/15 bg-[var(--papo-light-field)] px-3 py-2.5 text-sm text-[var(--papo-surface-raised)] outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-green)]";
 
   return (
     <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -81,12 +81,12 @@ export default function ProfileMessageForm({
         placeholder="Écrire un message..."
       />
       <label className="flex items-start gap-2 text-xs leading-5 text-gray-300">
-        <input required type="checkbox" className="mt-1 accent-[#8AE856]" />
+        <input required type="checkbox" className="mt-1 accent-[var(--papo-green)]" />
         <span>J’accepte que ce message soit transmis par l’équipe.</span>
       </label>
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#062d23] px-5 py-3 text-xs font-bold uppercase text-white transition hover:bg-[#0a4a38] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8AE856]"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--papo-palette-062d23)] px-5 py-3 text-xs font-bold uppercase text-white transition hover:bg-[var(--papo-palette-0a4a38)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--papo-green)]"
       >
         Envoyer le message
         <Send size={15} aria-hidden="true" />

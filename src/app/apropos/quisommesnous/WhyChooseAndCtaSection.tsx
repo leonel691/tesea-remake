@@ -77,13 +77,13 @@ const columns = [
 
 export const WhyChooseAndCtaSection = () => {
   return (
-    <div className="w-full bg-[#070a14] text-white">
+    <div className="w-full bg-[var(--papo-background)] text-white">
       <section aria-labelledby="why-choose-title" className="relative overflow-hidden border-t border-white/10 py-20 sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/3 left-1/2 h-80 w-152 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--papo-orange)]/10 blur-3xl" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full border border-[#8AE856]/30 bg-[#8AE856]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#8AE856] uppercase">
+            <span className="inline-block rounded-full border border-[var(--papo-green)]/30 bg-[var(--papo-green)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-green)] uppercase">
               POURQUOI NOUS FAIRE CONFIANCE
             </span>
 
@@ -99,8 +99,8 @@ export const WhyChooseAndCtaSection = () => {
 
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
             {columns.map((column) => (
-              <article key={column.title} className="flex flex-col rounded-3xl border border-white/10 bg-[#0b1021] p-7 shadow-xl transition hover:border-[#F28837]/40">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">
+              <article key={column.title} className="flex flex-col rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-7 shadow-xl transition hover:border-[var(--papo-orange)]/40">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">
                   {column.icon}
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-white">{column.title}</h3>
@@ -117,9 +117,9 @@ export const WhyChooseAndCtaSection = () => {
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-[#F28837]/30 bg-linear-to-r from-[#0b1021] via-[#131a33] to-[#0b1021] px-6 py-5 text-center shadow-lg">
+          <div className="mt-12 rounded-2xl border border-[var(--papo-orange)]/30 bg-linear-to-r from-[var(--papo-surface)] via-[var(--papo-palette-131a33)] to-[var(--papo-surface)] px-6 py-5 text-center shadow-lg">
             <p className="mx-auto max-w-3xl text-xs font-semibold leading-relaxed text-gray-200 sm:text-sm">
-              <span className="text-[#F28837]">En résumé :</span> PAPO associe
+              <span className="text-[var(--papo-orange)]">En résumé :</span> PAPO associe
               puissance d&apos;ingénierie, vision stratégique et souveraineté
               logicielle pour transformer vos ambitions en réussites durables.
             </p>
@@ -127,9 +127,9 @@ export const WhyChooseAndCtaSection = () => {
         </div>
       </section>
 
-      <section aria-labelledby="final-cta-title" className="relative overflow-hidden border-t border-white/10 bg-[#0b1021] py-20 text-center sm:py-24">
+      <section aria-labelledby="final-cta-title" className="relative overflow-hidden border-t border-white/10 bg-[var(--papo-surface)] py-20 text-center sm:py-24">
         <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
             <span>PRÊT À ACCÉLÉRER ?</span>
           </div>
 
@@ -143,10 +143,10 @@ export const WhyChooseAndCtaSection = () => {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <button type="button" onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))} className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50] sm:text-sm">
+            <button type="button" onClick={() => window.dispatchEvent(new Event("te-sea:open-project-help"))} className="inline-flex items-center justify-center rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)] sm:text-sm">
               DÉMARRER UN PROJET
             </button>
-            <Link href="/apropos/notreeffectif" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837] sm:text-sm">
+            <Link href="/apropos/notreeffectif" className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)] sm:text-sm">
               Découvrir l&apos;équipe
             </Link>
           </div>

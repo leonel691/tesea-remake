@@ -9,7 +9,7 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
   const otherPoles = polesContent.filter((item) => item.slug !== pole.slug);
 
   return (
-    <div className="min-h-screen bg-[#070a14] text-white">
+    <div className="min-h-screen bg-[var(--papo-background)] text-white">
       <Navbar />
       <section className="relative w-full overflow-hidden border-b border-white/10 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
         <div
@@ -65,7 +65,7 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[#111827] transition hover:brightness-95"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-[var(--papo-ink)] transition hover:brightness-95"
               style={{ backgroundColor: pole.accent }}
             >
               Parler à ce pôle
@@ -108,7 +108,7 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
         </div>
       </section>
 
-      <section className="border-y border-white/10 bg-[#0b0f1c]">
+      <section className="border-y border-white/10 bg-[var(--papo-palette-0b0f1c)]">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-20">
           <div className="lg:col-span-5">
             <h2 className="text-3xl font-bold tracking-tight">Notre méthode</h2>
@@ -121,10 +121,10 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
             {pole.approach.map((step, index) => (
               <li
                 key={step}
-                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#101C2C] p-5"
+                className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[var(--papo-surface-raised)] p-5"
               >
                 <span
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#111827]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[var(--papo-ink)]"
                   style={{ backgroundColor: pole.accent }}
                 >
                   {index + 1}
@@ -143,7 +143,7 @@ export default function PolePageLayout({ pole }: { pole: PoleContent }) {
             <Link
               key={item.slug}
               href={`/poles/${item.slug}`}
-              className="rounded-2xl border border-white/10 bg-white/3 p-5 transition hover:border-[#8AE856]/50"
+              className="rounded-2xl border border-white/10 bg-white/3 p-5 transition hover:border-[var(--papo-green)]/50"
             >
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-gray-500">
                 Pôle {item.number}

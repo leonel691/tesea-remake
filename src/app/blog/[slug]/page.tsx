@@ -56,11 +56,11 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-[#070a14] px-4 pb-20 pt-24 text-white sm:px-6 lg:px-8 lg:pt-28">
+      <main className="min-h-screen bg-[var(--papo-background)] px-4 pb-20 pt-24 text-white sm:px-6 lg:px-8 lg:pt-28">
         <article className="mx-auto max-w-5xl">
           <Link
             href="/actualites"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-300 transition hover:text-[#8AE856]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gray-300 transition hover:text-[var(--papo-green)]"
           >
             <span aria-hidden="true">←</span>
             Retour aux actualités
@@ -68,7 +68,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
 
           <header className="mt-8">
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="rounded-full bg-[#F28837]/15 px-3 py-1 font-semibold text-[#F28837]">
+              <span className="rounded-full bg-[var(--papo-orange)]/15 px-3 py-1 font-semibold text-[var(--papo-orange)]">
                 {article.category}
               </span>
               <span className="text-gray-400">{article.readTime} de lecture</span>
@@ -79,7 +79,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
             </h1>
 
             <div className="mt-6 flex items-center gap-3 border-y border-white/10 py-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F28837] font-bold text-[#070a14]">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--papo-orange)] font-bold text-[var(--papo-background)]">
                 {article.author.charAt(0)}
               </span>
               <div>
@@ -109,7 +109,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-[#8AE856]/25 bg-[#8AE856]/5 px-3 py-1.5 text-sm text-[#b8ef9b]"
+                className="rounded-full border border-[var(--papo-green)]/25 bg-[var(--papo-green)]/5 px-3 py-1.5 text-sm text-[var(--papo-palette-b8ef9b)]"
               >
                 {tag}
               </span>
@@ -143,7 +143,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
             aria-labelledby="similar-articles-title"
             className="mx-auto mt-20 max-w-7xl border-t border-white/10 pt-12"
           >
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#8AE856] uppercase">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[var(--papo-green)] uppercase">
               À découvrir aussi
             </p>
             <h2
@@ -157,7 +157,7 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
               {similarArticles.map((similarArticle) => (
                 <article
                   key={similarArticle.slug}
-                  className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:border-[#8AE856]/40"
+                  className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:border-[var(--papo-green)]/40"
                 >
                   <Link
                     href={`/blog/${similarArticle.slug}`}
@@ -173,10 +173,10 @@ export default async function BlogArticlePage({ params }: ArticlePageProps) {
                       />
                     </div>
                     <div className="p-5">
-                      <p className="text-xs font-semibold text-[#F28837]">
+                      <p className="text-xs font-semibold text-[var(--papo-orange)]">
                         {similarArticle.category}
                       </p>
-                      <h3 className="mt-2 text-lg font-semibold leading-snug text-white transition group-hover:text-[#8AE856]">
+                      <h3 className="mt-2 text-lg font-semibold leading-snug text-white transition group-hover:text-[var(--papo-green)]">
                         {similarArticle.title}
                       </h3>
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-400">

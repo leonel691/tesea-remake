@@ -26,7 +26,7 @@ export default function PartenariatsPage() {
       <section className="px-4 py-16 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F28837]">Collaborer avec PAPO</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--papo-orange)]">Collaborer avec PAPO</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
               Des collaborations construites dans la durée.
             </h2>
@@ -38,8 +38,8 @@ export default function PartenariatsPage() {
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {partnershipPrinciples.map(({ title, description }) => (
-              <article key={title} className="rounded-2xl border border-white/10 bg-[#101C2C] p-6">
-                <span aria-hidden="true" className="mb-5 block h-1 w-10 rounded-full bg-[#8AE856]" />
+              <article key={title} className="rounded-2xl border border-white/10 bg-[var(--papo-surface-raised)] p-6">
+                <span aria-hidden="true" className="mb-5 block h-1 w-10 rounded-full bg-[var(--papo-green)]" />
                 <h3 className="text-lg font-semibold">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-gray-400">{description}</p>
               </article>

@@ -28,7 +28,7 @@ export default function SearchNavbarPanel({
       }}
       className="fixed inset-0 z-[100] flex w-full flex-col items-center justify-end bg-white/10 lg:justify-center"
     >
-      <div className="rounded-3xl border border-white/20 w-screen lg:w-180 bg-[#070a14] flex flex-col items-center">
+      <div className="rounded-3xl border border-white/20 w-screen lg:w-180 bg-[var(--papo-background)] flex flex-col items-center">
         <div className="p-4 flex items-center justify-between w-full gap-4">
           <div className="w-[calc(100%-40px)] rounded-full border-white/20 border text-white flex items-center justify-center p-1">
             {(["search", "help"] as const).map((tab) => (
@@ -39,7 +39,7 @@ export default function SearchNavbarPanel({
                 onClick={() => setActiveTab(tab)}
                 className={`rounded-full w-full flex gap-2 justify-center items-center px-4 py-1 ${
                   activeTab === tab
-                    ? "bg-[#F28837] text-white"
+                    ? "bg-[var(--papo-orange)] text-white"
                     : "bg-transparent text-gray-200"
                 }`}
               >
@@ -76,7 +76,7 @@ export default function SearchNavbarPanel({
             viewBox="0 0 24 24"
             height="24px"
             width="24px"
-            fill="#e3e3e3"
+            fill="var(--papo-palette-e3e3e3)"
           >
             <path d="M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z" />
           </svg>
@@ -90,7 +90,7 @@ export default function SearchNavbarPanel({
                 viewBox="0 0 24 24"
                 height="24px"
                 width="24px"
-                fill="#e3e3e3"
+                fill="var(--papo-palette-e3e3e3)"
               >
                 <path d="M19.6,21l-6.3-6.3q-0.75,0.6-1.72,0.95T9.5,16q-2.72,0-4.61-1.89Q3,12.23 3,9.5Q3,6.77 4.89,4.89T9.5,3t4.61,1.89T16,9.5q0,1.1-0.35,2.07T14.7,13.3L21,19.6L19.6,21ZM9.5,14q1.88,0 3.19-1.31T14,9.5T12.69,6.31T9.5,5T6.31,6.31T5,9.5t1.31,3.19T9.5,14Z" />
               </svg>
@@ -104,10 +104,10 @@ export default function SearchNavbarPanel({
             <button
               type="button"
               onClick={() => setActiveTab("help")}
-              className="border border-white/10 rounded-xl bg-[#F28837]/10 px-4 py-2 w-full text-white flex gap-2 items-center justify-start"
+              className="border border-white/10 rounded-xl bg-[var(--papo-orange)]/10 px-4 py-2 w-full text-white flex gap-2 items-center justify-start"
             >
               {/* <Logo/> */}
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#F28837"><path d="M12,22q-0.65,0-1.17-0.31T10,20.85q-0.82,0-1.41-0.59Q8,19.68 8,18.85V15.3q-1.47-0.97-2.36-2.57T4.75,9.25q0-3.03 2.11-5.14T12,2t5.14,2.11t2.11,5.14q0,1.92-0.89,3.5T16,15.3v3.55q0,0.82-0.59,1.41T14,20.85q-0.3,0.52-0.82,0.84T12,22Zm-2-3.15h4v-0.9H10v0.9Zm0-1.9h4V16H10v0.95ZM9.8,14h1.45V11.3L9.05,9.1L10.1,8.05L12,9.95l1.9-1.9L14.95,9.1l-2.2,2.2V14H14.2q1.35-0.65 2.2-1.91q0.85-1.26 0.85-2.84q0-2.2-1.52-3.73T12,4T8.28,5.52T6.75,9.25q0,1.57 0.85,2.84T9.8,14ZM12,9.95ZM12,9Z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="var(--papo-orange)"><path d="M12,22q-0.65,0-1.17-0.31T10,20.85q-0.82,0-1.41-0.59Q8,19.68 8,18.85V15.3q-1.47-0.97-2.36-2.57T4.75,9.25q0-3.03 2.11-5.14T12,2t5.14,2.11t2.11,5.14q0,1.92-0.89,3.5T16,15.3v3.55q0,0.82-0.59,1.41T14,20.85q-0.3,0.52-0.82,0.84T12,22Zm-2-3.15h4v-0.9H10v0.9Zm0-1.9h4V16H10v0.95ZM9.8,14h1.45V11.3L9.05,9.1L10.1,8.05L12,9.95l1.9-1.9L14.95,9.1l-2.2,2.2V14H14.2q1.35-0.65 2.2-1.91q0.85-1.26 0.85-2.84q0-2.2-1.52-3.73T12,4T8.28,5.52T6.75,9.25q0,1.57 0.85,2.84T9.8,14ZM12,9.95ZM12,9Z"/></svg>
               <span className="">besoin d&apos;aide?</span>
             </button>
           </div>

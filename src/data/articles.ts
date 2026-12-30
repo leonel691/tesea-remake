@@ -26,7 +26,7 @@ export const articles: Article[] = [
     category: "Formations",
     readTime: "3 min",
     author: "Équipe PAPO",
-    image: "/images/blog/ceremonie-attestations.jpg",
+    image: "/images/actualités/ceremonie.webp",
     featured: true,
     tags: ["Incubation", "Entrepreneuriat", "Attestations"],
     content: [
@@ -55,7 +55,7 @@ export const articles: Article[] = [
     category: "Formations",
     readTime: "4 min",
     author: "Service Admission",
-    image: "/images/blog/bootcamps-2026.jpg",
+    image: "/images/actualités/lancement.avif",
     tags: ["Formation", "Fullstack", "Intelligence artificielle"],
     content: [
       {
@@ -83,7 +83,7 @@ export const articles: Article[] = [
     category: "Incubation",
     readTime: "3 min",
     author: "Équipe Direction PAPO",
-    image: "/images/blog/incubation-startups.jpg",
+    image: "/images/actualités/incubation.avif",
     tags: ["Incubation", "Startups", "FinTech", "AgriTech"],
     content: [
       {
@@ -111,7 +111,7 @@ export const articles: Article[] = [
     category: "Tech & Innovation",
     readTime: "5 min",
     author: "Ingénierie PAPO",
-    image: "/images/blog/architecture-cloud.jpg",
+    image: "/images/actualités/architecture.avif",
     tags: ["Cloud", "Sécurité", "Disponibilité", "Ingénierie"],
     content: [
       {
@@ -139,7 +139,7 @@ export const articles: Article[] = [
     category: "Événements",
     readTime: "3 min",
     author: "Pôle Communication",
-    image: "/images/blog/hackathon-day.jpg",
+    image: "/images/actualités/hackaton.avif",
     tags: ["Hackathon", "Innovation", "Prototypage", "Événement"],
     content: [
       {

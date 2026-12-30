@@ -31,7 +31,7 @@ function TalentAvatar({
   const [src, setSrc] = useState(avatar);
 
   return (
-    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#F28837]/15">
+    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[var(--papo-orange)]/15">
       <Image
         src={src}
         alt={name}
@@ -64,10 +64,10 @@ export const TalentsSection = () => {
   });
 
   return (
-    <section id="talents" className="w-full bg-[#070a14] py-16 text-white sm:py-20">
+    <section id="talents" className="w-full bg-[var(--papo-background)] py-16 text-white sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <header className="mx-auto max-w-2xl text-center">
-          <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
+          <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
             ÉCOSYSTÈME &amp; TALENTS FORMÉS
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -97,7 +97,7 @@ export const TalentsSection = () => {
                   onClick={() => setActiveTab(tab)}
                   className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
                     isActive
-                      ? "bg-[#F28837] text-[#070a14]"
+                      ? "bg-[var(--papo-orange)] text-[var(--papo-background)]"
                       : "border border-white/10 bg-white/[0.03] text-gray-300 hover:border-white/25 hover:text-white"
                   }`}
                 >
@@ -121,7 +121,7 @@ export const TalentsSection = () => {
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder="Rechercher par nom, rôle, compétence..."
-              className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2.5 pr-4 pl-10 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837] sm:text-sm"
+              className="w-full rounded-full border border-white/10 bg-white/[0.03] py-2.5 pr-4 pl-10 text-xs text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)] sm:text-sm"
             />
           </div>
         </div>
@@ -148,14 +148,14 @@ export const TalentsSection = () => {
                         <p className="mt-1 flex items-center gap-1 text-[11px] text-gray-400">
                           <MapPin
                             aria-hidden="true"
-                            className="h-3 w-3 text-[#F28837]"
+                            className="h-3 w-3 text-[var(--papo-orange)]"
                           />
                           <span>{talent.city}</span>
                         </p>
                       </div>
                     </div>
 
-                    <span className="shrink-0 rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-2.5 py-1 text-[10px] font-semibold text-[#F28837]">
+                    <span className="shrink-0 rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-2.5 py-1 text-[10px] font-semibold text-[var(--papo-orange)]">
                       {talent.pole}
                     </span>
                   </div>
@@ -183,13 +183,13 @@ export const TalentsSection = () => {
                     </span>
 
                     {talent.extraStat && (
-                      <span className="rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-2.5 py-1 font-semibold text-[#F28837]">
+                      <span className="rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-2.5 py-1 font-semibold text-[var(--papo-orange)]">
                         {talent.extraStat}
                       </span>
                     )}
                   </div>
 
-                  <blockquote className="mt-4 rounded-2xl border border-white/5 bg-[#070a14]/80 p-4 text-xs leading-relaxed text-gray-300 italic">
+                  <blockquote className="mt-4 rounded-2xl border border-white/5 bg-[var(--papo-background)]/80 p-4 text-xs leading-relaxed text-gray-300 italic">
                     « {talent.testimonial} »
                   </blockquote>
 
@@ -203,7 +203,7 @@ export const TalentsSection = () => {
                       </span>
                     ))}
                     {talent.extraSkillsCount && (
-                      <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] font-semibold text-[#F28837]">
+                      <span className="rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1 text-[11px] font-semibold text-[var(--papo-orange)]">
                         +{talent.extraSkillsCount}
                       </span>
                     )}
@@ -258,14 +258,14 @@ export const TalentsSection = () => {
 
                   <div className="flex items-center justify-between border-t border-white/10 pt-4">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-300">
-                      <span className="h-2 w-2 rounded-full bg-[#F28837]" />
+                      <span className="h-2 w-2 rounded-full bg-[var(--papo-orange)]" />
                       Certifié PAPO
                     </span>
 
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F28837] px-4 py-2 text-xs font-semibold text-[#070a14] transition hover:bg-[#ff9b50]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--papo-orange)] px-4 py-2 text-xs font-semibold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)]"
                     >
                       <span>Demander ce profil</span>
                       <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -288,7 +288,7 @@ export const TalentsSection = () => {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("te-sea:open-training-help"))}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50] sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)] sm:text-sm"
           >
             <span>POSTULER POUR UN STAGE OU UNE FORMATION</span>
             <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -297,9 +297,9 @@ export const TalentsSection = () => {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("te-sea:open-talent-help"))}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#F28837] hover:text-[#F28837] sm:text-sm"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)] sm:text-sm"
           >
-            <Users aria-hidden="true" className="h-4 w-4 text-[#F28837]" />
+            <Users aria-hidden="true" className="h-4 w-4 text-[var(--papo-orange)]" />
             <span>RECRUTER UN TALENT INCUBÉ</span>
           </button>
         </div>

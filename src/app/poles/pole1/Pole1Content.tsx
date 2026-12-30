@@ -262,7 +262,7 @@ export default function Pole1Content() {
     window.dispatchEvent(new Event("te-sea:open-project-help"));
 
   return (
-    <div className="w-full bg-[#070a14] text-white">
+    <div className="w-full bg-[var(--papo-background)] text-white">
       <section
         aria-labelledby="innovation-hero-title"
         className="relative overflow-hidden border-b border-white/10 py-20 text-center sm:py-24 lg:py-28"
@@ -271,7 +271,7 @@ export default function Pole1Content() {
           src="/images/herosections/poles/innovation-pole1.jpg"
           alt="Pôle 1 PAPO : innovation et solutions informatiques"
         />
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--papo-orange)]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 id="innovation-hero-title" className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.12]">
             Innovation et solution informatique
@@ -282,10 +282,10 @@ export default function Pole1Content() {
             et en opportunités concrètes pour nos clients.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link href="#sourcing-pole-title" className="inline-flex items-center justify-center rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+            <Link href="#sourcing-pole-title" className="inline-flex items-center justify-center rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]">
               Découvrir le pôle
             </Link>
-            <button type="button" onClick={openProjectPanel} className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[#F28837] hover:text-[#F28837]">
+            <button type="button" onClick={openProjectPanel} className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/4 px-7 py-3.5 text-xs font-semibold text-white transition hover:border-[var(--papo-orange)] hover:text-[var(--papo-orange)]">
               Soumettre un projet
             </button>
           </div>
@@ -302,7 +302,7 @@ export default function Pole1Content() {
       <section aria-labelledby="holistic-innovation-title" className="relative overflow-hidden py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
+            <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
               T.E.-S.E.A. • L&apos;Innovation Holistique
             </span>
             <h2 id="holistic-innovation-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-tight">
@@ -319,13 +319,13 @@ export default function Pole1Content() {
 
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
             {teseaPillars.map((pillar) => (
-              <article key={pillar.badge} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-7 shadow-xl transition hover:border-[#F28837]/40">
+              <article key={pillar.badge} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-7 shadow-xl transition hover:border-[var(--papo-orange)]/40">
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[#F28837] uppercase">
+                    <span className="rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3.5 py-1 text-[10px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">
                       {pillar.badge}
                     </span>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">
                       {pillar.icon}
                     </span>
                   </div>
@@ -335,7 +335,7 @@ export default function Pole1Content() {
                 <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-xs font-medium text-gray-200 sm:text-sm">
                   {pillar.points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F28837]" />
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--papo-orange)]" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -344,10 +344,10 @@ export default function Pole1Content() {
             ))}
           </div>
 
-          <div className="mt-12 rounded-3xl border border-[#8AE856]/40 bg-linear-to-br from-[#102018] via-[#162819] to-[#0b1021] p-7 shadow-2xl sm:p-10">
+          <div className="mt-12 rounded-3xl border border-[var(--papo-green)]/40 bg-linear-to-br from-[var(--papo-palette-102018)] via-[var(--papo-palette-162819)] to-[var(--papo-surface)] p-7 shadow-2xl sm:p-10">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[#8AE856] uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8AE856]" />
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] text-[var(--papo-green)] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-green)]" />
                 <span>Notre Manifeste : L&apos;Innovation par l&apos;Action &amp; la Synergie</span>
               </div>
               <blockquote className="mt-4 text-base font-semibold leading-relaxed text-white italic sm:text-lg">
@@ -359,9 +359,9 @@ export default function Pole1Content() {
             </div>
             <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {manifestoItems.map((item) => (
-                <div key={item.number} className="rounded-2xl border border-[#8AE856]/20 bg-[#0a140c]/90 p-5">
+                <div key={item.number} className="rounded-2xl border border-[var(--papo-green)]/20 bg-[var(--papo-palette-0a140c)]/90 p-5">
                   <p className="text-xs font-bold text-white">
-                    <span className="text-[#8AE856]">{item.number}</span> {item.title}
+                    <span className="text-[var(--papo-green)]">{item.number}</span> {item.title}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-gray-400">{item.description}</p>
                 </div>
@@ -371,10 +371,10 @@ export default function Pole1Content() {
         </div>
       </section>
 
-      <section id="process" aria-labelledby="process-section-title" className="relative overflow-hidden border-t border-white/10 bg-[#0b1021] py-20 sm:py-24">
+      <section id="process" aria-labelledby="process-section-title" className="relative overflow-hidden border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <span className="inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#F28837] uppercase">
+            <span className="inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-4 py-1 text-[11px] font-semibold tracking-[0.2em] text-[var(--papo-orange)] uppercase">
               Easy Process
             </span>
             <h2 id="process-section-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -387,19 +387,19 @@ export default function Pole1Content() {
           </div>
           <div className="relative mt-14">
             <div aria-hidden="true" className="mx-auto mb-6 hidden max-w-3xl items-center justify-between px-12 lg:flex">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F28837]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--papo-orange)]" />
               <span className="h-px flex-1 border-t border-dashed border-white/20" />
-              <span className="rounded-full border border-white/10 bg-[#070a14] px-3 py-0.5 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Process Connection</span>
+              <span className="rounded-full border border-white/10 bg-[var(--papo-background)] px-3 py-0.5 text-[10px] font-semibold tracking-wider text-gray-400 uppercase">Process Connection</span>
               <span className="h-px flex-1 border-t border-dashed border-white/20" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#F28837]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--papo-orange)]" />
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
               {processSteps.map((step) => (
-                <article key={step.number} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#070a14] p-7 shadow-xl transition hover:border-[#F28837]/40">
+                <article key={step.number} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 shadow-xl transition hover:border-[var(--papo-orange)]/40">
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-2xl font-extrabold text-[#F28837]">{step.number}</span>
-                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">{step.icon}</span>
+                      <span className="text-2xl font-extrabold text-[var(--papo-orange)]">{step.number}</span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">{step.icon}</span>
                     </div>
                     <h3 className="mt-5 text-lg font-bold text-white">{step.title}</h3>
                     <p className="mt-2.5 text-xs leading-relaxed text-gray-400 sm:text-sm">{step.description}</p>
@@ -407,7 +407,7 @@ export default function Pole1Content() {
                   <ul className="mt-6 space-y-2 border-t border-white/10 pt-4 text-xs font-medium text-gray-200">
                     {step.bullets.map((bullet) => (
                       <li key={bullet} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
                         <span>{bullet}</span>
                       </li>
                     ))}
@@ -419,32 +419,32 @@ export default function Pole1Content() {
         </div>
       </section>
 
-      <section aria-labelledby="sourcing-pole-title" className="relative overflow-hidden border-t border-white/10 bg-[#070a14] py-20 sm:py-24">
-        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 -left-24 h-80 w-80 -translate-y-1/2 rounded-full bg-[#F28837]/10 blur-3xl" />
+      <section aria-labelledby="sourcing-pole-title" className="relative overflow-hidden border-t border-white/10 bg-[var(--papo-background)] py-20 sm:py-24">
+        <div aria-hidden="true" className="pointer-events-none absolute top-1/2 -left-24 h-80 w-80 -translate-y-1/2 rounded-full bg-[var(--papo-orange)]/10 blur-3xl" />
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase sm:text-sm">
               Il y a les plateformes de freelances que vous connaissez déjà
             </p>
             <h2 id="sourcing-pole-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              Et il y a PAPO Incubator : <span className="text-[#F28837]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[#F28837]">suivi de vos talents</span>
+              Et il y a PAPO Incubator : <span className="text-[var(--papo-orange)]">Le premier pôle de Sourcing</span> qui s&apos;engage sur la qualité et le <span className="text-[var(--papo-orange)]">suivi de vos talents</span>
             </h2>
           </div>
           <div className="mt-14 space-y-6">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-3xl bg-[#F28837] p-6 text-[#070a14] shadow-xl">
+              <div className="flex flex-col justify-between rounded-3xl bg-[var(--papo-orange)] p-6 text-[var(--papo-background)] shadow-xl">
                 <div>
                   <h3 className="text-xl font-extrabold tracking-tight">Nos Talents ?</h3>
-                  <p className="mt-2 text-xs font-semibold text-[#070a14]/85">Les profils tech essentiels :</p>
+                  <p className="mt-2 text-xs font-semibold text-[var(--papo-background)]/85">Les profils tech essentiels :</p>
                 </div>
                 <div className="mt-6 flex justify-end">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#070a14] text-sm font-bold text-[#F28837]">→</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--papo-background)] text-sm font-bold text-[var(--papo-orange)]">→</span>
                 </div>
               </div>
               {talentCards.map((card) => (
-                <article key={card.title} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-lg transition hover:border-[#F28837]/40">
+                <article key={card.title} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-lg transition hover:border-[var(--papo-orange)]/40">
                   <div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">{card.icon}</span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">{card.icon}</span>
                     <h4 className="mt-4 text-base font-bold text-white">{card.title}</h4>
                     <p className="mt-2 text-xs leading-relaxed text-gray-400">{card.description}</p>
                   </div>
@@ -452,19 +452,19 @@ export default function Pole1Content() {
               ))}
             </div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="flex flex-col justify-between rounded-3xl border border-[#F28837]/40 bg-linear-to-br from-[#F28837]/25 via-[#131a33] to-[#0b1021] p-6 text-white shadow-xl">
+              <div className="flex flex-col justify-between rounded-3xl border border-[var(--papo-orange)]/40 bg-linear-to-br from-[var(--papo-orange)]/25 via-[var(--papo-palette-131a33)] to-[var(--papo-surface)] p-6 text-white shadow-xl">
                 <div>
                   <h3 className="text-xl font-extrabold tracking-tight text-white">Notre force majeure ?</h3>
                   <p className="mt-2 text-xs font-medium text-gray-300">L&apos;accompagnement post-sourcing :</p>
                 </div>
                 <div className="mt-6 flex justify-end">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F28837] text-sm font-bold text-[#070a14]">→</span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--papo-orange)] text-sm font-bold text-[var(--papo-background)]">→</span>
                 </div>
               </div>
               {forceCards.map((card) => (
-                <article key={card.title} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0b1021] p-6 shadow-lg transition hover:border-[#F28837]/40">
+                <article key={card.title} className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-6 shadow-lg transition hover:border-[var(--papo-orange)]/40">
                   <div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">{card.icon}</span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">{card.icon}</span>
                     <h4 className="mt-4 text-base font-bold text-white">{card.title}</h4>
                     <p className="mt-2 text-xs leading-relaxed text-gray-400">{card.description}</p>
                   </div>
@@ -475,49 +475,49 @@ export default function Pole1Content() {
         </div>
       </section>
 
-      <section aria-labelledby="bastion-section-title" className="relative overflow-hidden border-t border-white/10 bg-[#0b1021] py-20 sm:py-24">
+      <section aria-labelledby="bastion-section-title" className="relative overflow-hidden border-t border-white/10 bg-[var(--papo-surface)] py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-wider text-gray-400 uppercase sm:text-sm">
               Vous connaissez déjà les plateformes de freelances génériques ?
             </p>
             <h2 id="bastion-section-title" className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-4xl lg:leading-snug">
-              PAPO Incubator se dresse en véritable <span className="text-[#F28837]">bastion de la croissance pérenne</span>, et voit bien plus loin !
+              PAPO Incubator se dresse en véritable <span className="text-[var(--papo-orange)]">bastion de la croissance pérenne</span>, et voit bien plus loin !
             </h2>
           </div>
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
             {bastionPillars.map((item) => (
-              <article key={item.badge} className="flex flex-col items-center rounded-3xl border border-white/10 bg-[#070a14] p-7 text-center shadow-xl transition hover:border-[#F28837]/40">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F28837]/15 text-[#F28837]">{item.icon}</span>
-                <span className="mt-4 inline-block rounded-full border border-[#F28837]/30 bg-[#F28837]/10 px-3 py-0.5 text-[11px] font-bold tracking-wider text-[#F28837] uppercase">{item.badge}</span>
+              <article key={item.badge} className="flex flex-col items-center rounded-3xl border border-white/10 bg-[var(--papo-background)] p-7 text-center shadow-xl transition hover:border-[var(--papo-orange)]/40">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]">{item.icon}</span>
+                <span className="mt-4 inline-block rounded-full border border-[var(--papo-orange)]/30 bg-[var(--papo-orange)]/10 px-3 py-0.5 text-[11px] font-bold tracking-wider text-[var(--papo-orange)] uppercase">{item.badge}</span>
                 <h3 className="mt-3 text-lg font-bold leading-snug text-white">{item.title}</h3>
                 <p className="mt-3 text-xs leading-relaxed text-gray-400 sm:text-sm">{item.description}</p>
               </article>
             ))}
           </div>
-          <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-linear-to-br from-[#070a14] via-[#121933] to-[#070a14] p-7 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-16 grid grid-cols-1 items-center gap-8 rounded-3xl border border-white/10 bg-linear-to-br from-[var(--papo-background)] via-[var(--papo-palette-121933)] to-[var(--papo-background)] p-7 shadow-2xl sm:p-10 lg:grid-cols-12 lg:gap-12">
             <div className="space-y-5 lg:col-span-7">
               <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:leading-tight">
                 Devenez partenaire à part entière de l&apos;incubateur PAPO :
               </h3>
               <ul className="space-y-3 text-xs leading-relaxed text-gray-300 sm:text-sm">
                 <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F28837]/20 text-xs font-bold text-[#F28837]">✓</span>
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--papo-orange)]/20 text-xs font-bold text-[var(--papo-orange)]">✓</span>
                   <span>Accédez à un vivier exclusif d&apos;experts certifiés en résonance avec vos valeurs techniques.</span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F28837]/20 text-xs font-bold text-[#F28837]">✓</span>
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--papo-orange)]/20 text-xs font-bold text-[var(--papo-orange)]">✓</span>
                   <span>Rejoignez un réseau de solidarité avec d&apos;autres DSI et professionnels de l&apos;IT.</span>
                 </li>
               </ul>
               <div className="pt-2">
-                <Link href="/contact" className="inline-flex items-center gap-2.5 rounded-full bg-[#F28837] px-7 py-3.5 text-xs font-bold tracking-wider text-[#070a14] uppercase transition hover:bg-[#ff9b50]">
+                <Link href="/contact" className="inline-flex items-center gap-2.5 rounded-full bg-[var(--papo-orange)] px-7 py-3.5 text-xs font-bold tracking-wider text-[var(--papo-background)] uppercase transition hover:bg-[var(--papo-orange-hover)]">
                   <span>Être rappelé</span><span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[#070a14] p-2 shadow-xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-[var(--papo-background)] p-2 shadow-xl">
                 <Image
                   fill
                   src="/images/herosections/partenariat.jpg"

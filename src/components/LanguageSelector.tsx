@@ -60,7 +60,7 @@ export default function LanguageSelector({ dropUp = false }: { dropUp?: boolean 
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-white/20 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8AE856]"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-200 transition-colors hover:border-white/20 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--papo-green)]"
       >
         <Globe aria-hidden="true" className="h-4 w-4 text-gray-400" />
         {language}
@@ -75,7 +75,7 @@ export default function LanguageSelector({ dropUp = false }: { dropUp?: boolean 
         <div
           role="listbox"
           aria-label="Langues disponibles"
-          className={`absolute right-0 z-60 min-w-32 overflow-hidden rounded-xl border border-white/10 bg-[#101C2C] p-1.5 shadow-xl shadow-black/30 ${
+          className={`absolute right-0 z-60 min-w-32 overflow-hidden rounded-xl border border-white/10 bg-[var(--papo-surface-raised)] p-1.5 shadow-xl shadow-black/30 ${
             dropUp ? "bottom-full mb-2" : "top-full mt-2"
           }`}
         >
@@ -94,7 +94,7 @@ export default function LanguageSelector({ dropUp = false }: { dropUp?: boolean 
               }}
               className={`w-full rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                 language === option
-                  ? "bg-[#8AE856]/15 text-[#8AE856]"
+                  ? "bg-[var(--papo-green)]/15 text-[var(--papo-green)]"
                   : "text-gray-200 hover:bg-white/10"
               }`}
             >

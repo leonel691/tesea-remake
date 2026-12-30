@@ -22,7 +22,7 @@ export const polesContent: PoleContent[] = [
     intro:
       "Le pôle Innovation conçoit des systèmes data-driven : collecte, structuration, APIs et modèles d’IA au service des décisions métier.",
     image: "/illustrations/innovation.svg",
-    accent: "#8AE856",
+    accent: "var(--papo-green)",
     services: [
       {
         titre: "Analyse de données",
@@ -62,7 +62,7 @@ export const polesContent: PoleContent[] = [
     intro:
       "Le pôle Talents identifie, évalue et place les profils techniques et métier dont vos équipes ont besoin, avec un suivi après intégration.",
     image: "/illustrations/talents.svg",
-    accent: "#F28837",
+    accent: "var(--papo-orange)",
     services: [
       {
         titre: "Matching de profils",
@@ -102,7 +102,7 @@ export const polesContent: PoleContent[] = [
     intro:
       "Le pôle Incubation accompagne les porteurs d’idées de la validation du problème jusqu’au MVP, avec un cadre méthodologique et un hébergement opérationnel.",
     image: "/illustrations/incubation.svg",
-    accent: "#38BDF8",
+    accent: "var(--papo-palette-38bdf8)",
     services: [
       {
         titre: "Idéation & cadrage",
@@ -142,7 +142,7 @@ export const polesContent: PoleContent[] = [
     intro:
       "Le pôle Solutions livre des produits digitaux de bout en bout : conception, développement, mise en production et maintenance évolutive.",
     image: "/illustrations/solutions.svg",
-    accent: "#F28837",
+    accent: "var(--papo-orange)",
     services: [
       {
         titre: "Développement web",

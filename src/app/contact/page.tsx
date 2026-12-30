@@ -42,11 +42,11 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070a14] text-white">
+    <div className="min-h-screen bg-[var(--papo-background)] text-white">
       <Navbar />
       <section
         aria-labelledby="contact-hero-title"
-        className="relative w-full overflow-hidden border-b border-white/10 bg-[#070a14] py-14 sm:py-16 lg:py-40 text-white"
+        className="relative w-full overflow-hidden border-b border-white/10 bg-[var(--papo-background)] py-14 sm:py-16 lg:py-40 text-white"
       >
         <HeroBackgroundImage
           src="/images/herosections/contact.jpg"
@@ -54,7 +54,7 @@ export default function ContactPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#F28837]/10 blur-3xl"
+          className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[var(--papo-orange)]/10 blur-3xl"
         />
         <div
           aria-hidden="true"
@@ -62,7 +62,7 @@ export default function ContactPage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -bottom-24 h-104 w-120 rounded-tl-[120px] rounded-full bg-[#F28837]/10 blur-3xl"
+          className="pointer-events-none absolute -right-24 -bottom-24 h-104 w-120 rounded-tl-[120px] rounded-full bg-[var(--papo-orange)]/10 blur-3xl"
         />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -84,7 +84,7 @@ export default function ContactPage() {
                   <li aria-hidden="true" className="text-gray-600">
                     &gt;
                   </li>
-                  <li className="text-[#8AE856]" aria-current="page">
+                  <li className="text-[var(--papo-green)]" aria-current="page">
                     CONTACT
                   </li>
                 </ol>
@@ -110,7 +110,7 @@ export default function ContactPage() {
 
       <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-10 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#8AE856]">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--papo-green)]">
             Contact
           </p>
           <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -124,7 +124,7 @@ export default function ContactPage() {
 
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <aside className="rounded-3xl border border-white/10 bg-white/3 p-6 sm:p-8">
-            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F28837]/10 text-[#F28837]">
+            <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--papo-orange)]/10 text-[var(--papo-orange)]">
               <MessageCircle aria-hidden="true" className="h-6 w-6" />
             </div>
             <h2 className="text-xl font-semibold">
@@ -139,7 +139,7 @@ export default function ContactPage() {
                   key={topic}
                   className="flex items-center gap-3 text-sm text-gray-300"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F28837]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--papo-orange)]" />
                   {topic}
                 </li>
               ))}
@@ -148,7 +148,7 @@ export default function ContactPage() {
 
           <section className="rounded-3xl border border-white/10 bg-white/3 p-6 sm:p-8">
             <div className="mb-6 flex items-center gap-3">
-              <Mail aria-hidden="true" className="h-5 w-5 text-[#F28837]" />
+              <Mail aria-hidden="true" className="h-5 w-5 text-[var(--papo-orange)]" />
               <h2 className="text-xl font-semibold">Envoyez-nous un message</h2>
             </div>
 
@@ -161,7 +161,7 @@ export default function ContactPage() {
                     name="name"
                     autoComplete="name"
                     placeholder="Votre nom"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#070a14] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837]"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[var(--papo-background)] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)]"
                     required
                   />
                 </label>
@@ -172,7 +172,7 @@ export default function ContactPage() {
                     name="email"
                     autoComplete="email"
                     placeholder="vous@exemple.com"
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#070a14] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837]"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[var(--papo-background)] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)]"
                     required
                   />
                 </label>
@@ -223,7 +223,7 @@ export default function ContactPage() {
                     }
                     if (event.key === "Escape") setIsTopicMenuOpen(false);
                   }}
-                  className="mt-2 flex w-full items-center justify-between rounded-xl border border-white/10 bg-[#070a14] px-4 py-3 text-left text-white outline-none transition hover:border-white/20 focus:border-[#F28837] focus-visible:ring-2 focus-visible:ring-[#F28837]"
+                  className="mt-2 flex w-full items-center justify-between rounded-xl border border-white/10 bg-[var(--papo-background)] px-4 py-3 text-left text-white outline-none transition hover:border-white/20 focus:border-[var(--papo-orange)] focus-visible:ring-2 focus-visible:ring-[var(--papo-orange)]"
                 >
                   <span
                     id="contact-subject-value"
@@ -243,7 +243,7 @@ export default function ContactPage() {
                     id="contact-subject-options"
                     role="listbox"
                     aria-labelledby="contact-subject-label"
-                    className="absolute left-0 right-0 top-full z-20 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-white/10 bg-[#101C2C] p-2 shadow-2xl shadow-black/40"
+                    className="absolute left-0 right-0 top-full z-20 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-white/10 bg-[var(--papo-surface-raised)] p-2 shadow-2xl shadow-black/40"
                   >
                     {contactSubjects.map((topic, index) => (
                       <li key={topic} role="presentation">
@@ -278,9 +278,9 @@ export default function ContactPage() {
                               topicTriggerRef.current?.focus();
                             }
                           }}
-                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F28837] ${
+                          className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--papo-orange)] ${
                             selectedTopic === topic
-                              ? "bg-[#F28837]/15 text-[#F28837]"
+                              ? "bg-[var(--papo-orange)]/15 text-[var(--papo-orange)]"
                               : "text-gray-200 hover:bg-white/10"
                           }`}
                         >
@@ -304,14 +304,14 @@ export default function ContactPage() {
                   name="message"
                   rows={5}
                   placeholder="Décrivez votre demande..."
-                  className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[#070a14] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[#F28837]"
+                  className="mt-2 w-full resize-y rounded-xl border border-white/10 bg-[var(--papo-background)] px-4 py-3 text-white outline-none transition placeholder:text-gray-500 focus:border-[var(--papo-orange)]"
                   required
                 />
               </label>
 
               <button
                 type="button"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F28837] px-5 py-3 font-semibold text-[#070a14] transition hover:bg-[#ff9b50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F28837]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--papo-orange)] px-5 py-3 font-semibold text-[var(--papo-background)] transition hover:bg-[var(--papo-orange-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--papo-orange)]"
               >
                 Envoyer le message
                 <Send aria-hidden="true" className="h-4 w-4" />
@@ -329,7 +329,7 @@ export default function ContactPage() {
         className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24"
       >
         <div className="mb-6">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#F28837]">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--papo-orange)]">
             Nous trouver
           </p>
           <h2
@@ -345,12 +345,12 @@ export default function ContactPage() {
             href="https://www.google.com/maps?q=3.85876,11.50048"
             target="_blank"
             rel="noreferrer"
-            className="mt-3 inline-flex text-sm font-semibold text-[#8AE856] underline underline-offset-4 transition-colors hover:text-white"
+            className="mt-3 inline-flex text-sm font-semibold text-[var(--papo-green)] underline underline-offset-4 transition-colors hover:text-white"
           >
             Ouvrir dans Google Maps
           </Link>
         </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-[#101C2C] sm:aspect-video">
+        <div className="aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-[var(--papo-surface-raised)] sm:aspect-video">
           <iframe
             title="Carte de l’Université de Yaoundé I"
             src="https://maps.google.com/maps?q=3.85876,11.50048&z=16&output=embed"
@@ -367,7 +367,7 @@ export default function ContactPage() {
         className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24"
       >
         <div className="mb-6">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#8AE856]">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[var(--papo-green)]">
             Restons en contact
           </p>
           <h2
@@ -381,11 +381,11 @@ export default function ContactPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Link
             href="mailto:support@papo.com"
-            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[#F28837]/50 hover:bg-white/5"
+            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[var(--papo-orange)]/50 hover:bg-white/5"
           >
             <Mail
               aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#F28837]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--papo-orange)]"
             />
             <span>
               <span className="block text-sm font-semibold text-white">
@@ -399,11 +399,11 @@ export default function ContactPage() {
 
           <Link
             href="mailto:contact@papo.com"
-            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[#F28837]/50 hover:bg-white/5"
+            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[var(--papo-orange)]/50 hover:bg-white/5"
           >
             <Mail
               aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#F28837]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--papo-orange)]"
             />
             <span>
               <span className="block text-sm font-semibold text-white">
@@ -419,11 +419,11 @@ export default function ContactPage() {
             href="https://wa.me/237691161721"
             target="_blank"
             rel="noreferrer"
-            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[#8AE856]/50 hover:bg-white/5 sm:col-span-2 lg:col-span-1"
+            className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/3 p-5 transition-colors hover:border-[var(--papo-green)]/50 hover:bg-white/5 sm:col-span-2 lg:col-span-1"
           >
             <MessageCircle
               aria-hidden="true"
-              className="mt-0.5 h-5 w-5 shrink-0 text-[#8AE856]"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--papo-green)]"
             />
             <span>
               <span className="block text-sm font-semibold text-white">

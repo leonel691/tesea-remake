@@ -82,24 +82,24 @@ export default function EquipeBioPage({ params }: { params: { slug: string } }) 
 
   if (!member) {
     return (
-      <div className="min-h-screen bg-[#070a14] text-white flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--papo-background)] text-white flex items-center justify-center">
         <p>Membre introuvable.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#070a14] text-white">
+    <div className="min-h-screen bg-[var(--papo-background)] text-white">
       <Navbar />
       <main className="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
         <Link
           href="/apropos/notreeffectif"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#8AE856] mb-8 transition hover:text-white"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[var(--papo-green)] mb-8 transition hover:text-white"
         >
           ← Retour à l&apos;équipe
         </Link>
 
-        <article className="rounded-3xl border border-white/10 bg-[#0b1021] p-8 sm:p-12 shadow-2xl">
+        <article className="rounded-3xl border border-white/10 bg-[var(--papo-surface)] p-8 sm:p-12 shadow-2xl">
           <div className="relative h-64 sm:h-80 overflow-hidden rounded-2xl mb-6">
               {member.image ? (
                 <Image
@@ -109,7 +109,7 @@ export default function EquipeBioPage({ params }: { params: { slug: string } }) 
                   className="object-cover"
                 />
               ) : (
-              <div className="h-full w-full flex items-center justify-center rounded-2xl bg-[#101C2C]">
+              <div className="h-full w-full flex items-center justify-center rounded-2xl bg-[var(--papo-surface-raised)]">
                 <span className="text-6xl">👤</span>
               </div>
             )}
@@ -118,7 +118,7 @@ export default function EquipeBioPage({ params }: { params: { slug: string } }) 
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {member.name}
           </h1>
-          <p className="mt-2 text-sm font-semibold text-[#8AE856]">
+          <p className="mt-2 text-sm font-semibold text-[var(--papo-green)]">
             {member.role}
           </p>
 
